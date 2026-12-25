@@ -1,0 +1,51 @@
+# OrdersStatsCommissionType
+
+## Enum
+
+
+* `FEE` (value: `"FEE"`)
+
+* `FULFILLMENT` (value: `"FULFILLMENT"`)
+
+* `LOYALTY_PARTICIPATION_FEE` (value: `"LOYALTY_PARTICIPATION_FEE"`)
+
+* `AUCTION_PROMOTION` (value: `"AUCTION_PROMOTION"`)
+
+* `INSTALLMENT` (value: `"INSTALLMENT"`)
+
+* `DELIVERY_TO_CUSTOMER` (value: `"DELIVERY_TO_CUSTOMER"`)
+
+* `DELIVERY_TO_BUSINESS_CUSTOMER` (value: `"DELIVERY_TO_BUSINESS_CUSTOMER"`)
+
+* `ORDER_ASSEMBLY` (value: `"ORDER_ASSEMBLY"`)
+
+* `EXPRESS_DELIVERY_TO_CUSTOMER` (value: `"EXPRESS_DELIVERY_TO_CUSTOMER"`)
+
+* `AGENCY` (value: `"AGENCY"`)
+
+* `AGENCY_COMMISSION_3_PL` (value: `"AGENCY_COMMISSION_3PL"`)
+
+* `PAYMENT_TRANSFER` (value: `"PAYMENT_TRANSFER"`)
+
+* `RETURNED_ORDERS_STORAGE` (value: `"RETURNED_ORDERS_STORAGE"`)
+
+* `SORTING` (value: `"SORTING"`)
+
+* `INTAKE_SORTING` (value: `"INTAKE_SORTING"`)
+
+* `RETURN_PROCESSING` (value: `"RETURN_PROCESSING"`)
+
+* `ILLIQUID_GOODS_SALE` (value: `"ILLIQUID_GOODS_SALE"`)
+
+* `CROSSREGIONAL_DELIVERY` (value: `"CROSSREGIONAL_DELIVERY"`)
+
+* `FULFILLMENT_WITHDRAW` (value: `"FULFILLMENT_WITHDRAW"`)
+
+* `ITEM_BOOKING` (value: `"ITEM_BOOKING"`)
+
+* `SHOP_SERVICE_PLACEMENT` (value: `"SHOP_SERVICE_PLACEMENT"`)
+
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
