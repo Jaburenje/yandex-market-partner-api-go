@@ -26,8 +26,11 @@ type OfferPriceResponseDTO struct {
 	// Идентификатор карточки товара на Маркете.
 	MarketSku *int64 `json:"marketSku,omitempty"`
 	// Дата и время последнего обновления цены на товар.
-	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
+	UpdatedAt            *time.Time `json:"updatedAt,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OfferPriceResponseDTO OfferPriceResponseDTO
 
 // NewOfferPriceResponseDTO instantiates a new OfferPriceResponseDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o OfferPriceResponseDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UpdatedAt) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OfferPriceResponseDTO) UnmarshalJSON(data []byte) (err error) {
+	varOfferPriceResponseDTO := _OfferPriceResponseDTO{}
+
+	err = json.Unmarshal(data, &varOfferPriceResponseDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OfferPriceResponseDTO(varOfferPriceResponseDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "marketSku")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOfferPriceResponseDTO struct {

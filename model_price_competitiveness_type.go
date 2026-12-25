@@ -20,9 +20,10 @@ type PriceCompetitivenessType string
 
 // List of PriceCompetitivenessType
 const (
-	PRICECOMPETITIVENESSTYPE_OPTIMAL PriceCompetitivenessType = "OPTIMAL"
-	PRICECOMPETITIVENESSTYPE_AVERAGE PriceCompetitivenessType = "AVERAGE"
-	PRICECOMPETITIVENESSTYPE_LOW     PriceCompetitivenessType = "LOW"
+	PRICECOMPETITIVENESSTYPE_OPTIMAL                  PriceCompetitivenessType = "OPTIMAL"
+	PRICECOMPETITIVENESSTYPE_AVERAGE                  PriceCompetitivenessType = "AVERAGE"
+	PRICECOMPETITIVENESSTYPE_LOW                      PriceCompetitivenessType = "LOW"
+	PRICECOMPETITIVENESSTYPE_UNKNOWN_DEFAULT_OPEN_API PriceCompetitivenessType = "unknown_default_open_api"
 )
 
 // All allowed values of PriceCompetitivenessType enum
@@ -30,6 +31,7 @@ var AllowedPriceCompetitivenessTypeEnumValues = []PriceCompetitivenessType{
 	"OPTIMAL",
 	"AVERAGE",
 	"LOW",
+	"unknown_default_open_api",
 }
 
 func (v *PriceCompetitivenessType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *PriceCompetitivenessType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid PriceCompetitivenessType", value)
+	*v = PRICECOMPETITIVENESSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewPriceCompetitivenessTypeFromValue returns a pointer to a valid PriceCompetitivenessType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &GetChatsInfoDTO{}
 // GetChatsInfoDTO Список чатов.
 type GetChatsInfoDTO struct {
 	// Информация о чатах.
-	Chats  []GetChatInfoDTO                   `json:"chats"`
-	Paging *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	Chats                []GetChatInfoDTO                   `json:"chats"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetChatsInfoDTO GetChatsInfoDTO
@@ -116,6 +116,11 @@ func (o GetChatsInfoDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Paging) {
 		toSerialize["paging"] = o.Paging
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *GetChatsInfoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetChatsInfoDTO := _GetChatsInfoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetChatsInfoDTO)
+	err = json.Unmarshal(data, &varGetChatsInfoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetChatsInfoDTO(varGetChatsInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "chats")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

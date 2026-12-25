@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type MaxSaleQuantumDTO struct {
 	// Название категории.
 	Name *string `json:"name,omitempty"`
 	// Лимит на установку кванта и минимального количества товаров.
-	MaxSaleQuantum *int32 `json:"maxSaleQuantum,omitempty"`
+	MaxSaleQuantum       *int32 `json:"maxSaleQuantum,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _MaxSaleQuantumDTO MaxSaleQuantumDTO
@@ -154,6 +154,11 @@ func (o MaxSaleQuantumDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.MaxSaleQuantum) {
 		toSerialize["maxSaleQuantum"] = o.MaxSaleQuantum
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -181,15 +186,22 @@ func (o *MaxSaleQuantumDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varMaxSaleQuantumDTO := _MaxSaleQuantumDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varMaxSaleQuantumDTO)
+	err = json.Unmarshal(data, &varMaxSaleQuantumDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = MaxSaleQuantumDTO(varMaxSaleQuantumDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "maxSaleQuantum")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

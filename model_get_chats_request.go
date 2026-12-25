@@ -29,8 +29,11 @@ type GetChatsRequest struct {
 	// Фильтр по типам чатов.
 	Types []ChatType `json:"types,omitempty"`
 	// Фильтр по статусам чатов.
-	Statuses []ChatStatusType `json:"statuses,omitempty"`
+	Statuses             []ChatStatusType `json:"statuses,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetChatsRequest GetChatsRequest
 
 // NewGetChatsRequest instantiates a new GetChatsRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -242,7 +245,37 @@ func (o GetChatsRequest) ToMap() (map[string]interface{}, error) {
 	if o.Statuses != nil {
 		toSerialize["statuses"] = o.Statuses
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetChatsRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetChatsRequest := _GetChatsRequest{}
+
+	err = json.Unmarshal(data, &varGetChatsRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetChatsRequest(varGetChatsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "orderIds")
+		delete(additionalProperties, "contexts")
+		delete(additionalProperties, "contextTypes")
+		delete(additionalProperties, "types")
+		delete(additionalProperties, "statuses")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetChatsRequest struct {

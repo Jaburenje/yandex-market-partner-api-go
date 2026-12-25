@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &OfferDefaultPriceListResponseDTO{}
 // OfferDefaultPriceListResponseDTO Список цен на товары.
 type OfferDefaultPriceListResponseDTO struct {
 	// Список товаров.
-	Offers []OfferDefaultPriceResponseDTO     `json:"offers"`
-	Paging *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	Offers               []OfferDefaultPriceResponseDTO     `json:"offers"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OfferDefaultPriceListResponseDTO OfferDefaultPriceListResponseDTO
@@ -116,6 +116,11 @@ func (o OfferDefaultPriceListResponseDTO) ToMap() (map[string]interface{}, error
 	if !IsNil(o.Paging) {
 		toSerialize["paging"] = o.Paging
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *OfferDefaultPriceListResponseDTO) UnmarshalJSON(data []byte) (err error
 
 	varOfferDefaultPriceListResponseDTO := _OfferDefaultPriceListResponseDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOfferDefaultPriceListResponseDTO)
+	err = json.Unmarshal(data, &varOfferDefaultPriceListResponseDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OfferDefaultPriceListResponseDTO(varOfferDefaultPriceListResponseDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offers")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

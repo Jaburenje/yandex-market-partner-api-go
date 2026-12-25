@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -44,7 +43,8 @@ type ReturnDTO struct {
 	Items      []ReturnItemDTO `json:"items"`
 	ReturnType ReturnType      `json:"returnType"`
 	// Используется ли опция **Быстрый возврат денег за дешевый брак**.  Актуально только для `returnType=RETURN`.
-	FastReturn *bool `json:"fastReturn,omitempty"`
+	FastReturn           *bool `json:"fastReturn,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ReturnDTO ReturnDTO
@@ -533,6 +533,11 @@ func (o ReturnDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FastReturn) {
 		toSerialize["fastReturn"] = o.FastReturn
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -563,15 +568,33 @@ func (o *ReturnDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varReturnDTO := _ReturnDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varReturnDTO)
+	err = json.Unmarshal(data, &varReturnDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ReturnDTO(varReturnDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "orderId")
+		delete(additionalProperties, "creationDate")
+		delete(additionalProperties, "updateDate")
+		delete(additionalProperties, "refundStatus")
+		delete(additionalProperties, "logisticPickupPoint")
+		delete(additionalProperties, "pickupTillDate")
+		delete(additionalProperties, "shipmentRecipientType")
+		delete(additionalProperties, "shipmentStatus")
+		delete(additionalProperties, "refundAmount")
+		delete(additionalProperties, "amount")
+		delete(additionalProperties, "items")
+		delete(additionalProperties, "returnType")
+		delete(additionalProperties, "fastReturn")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

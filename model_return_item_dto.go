@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -32,7 +31,8 @@ type ReturnItemDTO struct {
 	// Список логистических позиций возврата.
 	Instances []ReturnInstanceDTO `json:"instances,omitempty"`
 	// Список трек-кодов для почтовых отправлений.
-	Tracks []TrackDTO `json:"tracks,omitempty"`
+	Tracks               []TrackDTO `json:"tracks,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ReturnItemDTO ReturnItemDTO
@@ -259,6 +259,11 @@ func (o ReturnItemDTO) ToMap() (map[string]interface{}, error) {
 	if o.Tracks != nil {
 		toSerialize["tracks"] = o.Tracks
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -287,15 +292,25 @@ func (o *ReturnItemDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varReturnItemDTO := _ReturnItemDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varReturnItemDTO)
+	err = json.Unmarshal(data, &varReturnItemDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ReturnItemDTO(varReturnItemDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "marketSku")
+		delete(additionalProperties, "shopSku")
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "decisions")
+		delete(additionalProperties, "instances")
+		delete(additionalProperties, "tracks")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

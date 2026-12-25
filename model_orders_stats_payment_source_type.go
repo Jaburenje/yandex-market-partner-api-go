@@ -20,11 +20,12 @@ type OrdersStatsPaymentSourceType string
 
 // List of OrdersStatsPaymentSourceType
 const (
-	ORDERSSTATSPAYMENTSOURCETYPE_BUYER          OrdersStatsPaymentSourceType = "BUYER"
-	ORDERSSTATSPAYMENTSOURCETYPE_CASHBACK       OrdersStatsPaymentSourceType = "CASHBACK"
-	ORDERSSTATSPAYMENTSOURCETYPE_MARKETPLACE    OrdersStatsPaymentSourceType = "MARKETPLACE"
-	ORDERSSTATSPAYMENTSOURCETYPE_MARKET_CESSION OrdersStatsPaymentSourceType = "MARKET_CESSION"
-	ORDERSSTATSPAYMENTSOURCETYPE_SPLIT          OrdersStatsPaymentSourceType = "SPLIT"
+	ORDERSSTATSPAYMENTSOURCETYPE_BUYER                    OrdersStatsPaymentSourceType = "BUYER"
+	ORDERSSTATSPAYMENTSOURCETYPE_CASHBACK                 OrdersStatsPaymentSourceType = "CASHBACK"
+	ORDERSSTATSPAYMENTSOURCETYPE_MARKETPLACE              OrdersStatsPaymentSourceType = "MARKETPLACE"
+	ORDERSSTATSPAYMENTSOURCETYPE_MARKET_CESSION           OrdersStatsPaymentSourceType = "MARKET_CESSION"
+	ORDERSSTATSPAYMENTSOURCETYPE_SPLIT                    OrdersStatsPaymentSourceType = "SPLIT"
+	ORDERSSTATSPAYMENTSOURCETYPE_UNKNOWN_DEFAULT_OPEN_API OrdersStatsPaymentSourceType = "unknown_default_open_api"
 )
 
 // All allowed values of OrdersStatsPaymentSourceType enum
@@ -34,6 +35,7 @@ var AllowedOrdersStatsPaymentSourceTypeEnumValues = []OrdersStatsPaymentSourceTy
 	"MARKETPLACE",
 	"MARKET_CESSION",
 	"SPLIT",
+	"unknown_default_open_api",
 }
 
 func (v *OrdersStatsPaymentSourceType) UnmarshalJSON(src []byte) error {
@@ -50,7 +52,8 @@ func (v *OrdersStatsPaymentSourceType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrdersStatsPaymentSourceType", value)
+	*v = ORDERSSTATSPAYMENTSOURCETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrdersStatsPaymentSourceTypeFromValue returns a pointer to a valid OrdersStatsPaymentSourceType

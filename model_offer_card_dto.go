@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -39,7 +38,8 @@ type OfferCardDTO struct {
 	// Ошибки в контенте, препятствующие размещению товара на витрине.
 	Errors []OfferErrorDTO `json:"errors,omitempty"`
 	// Связанные с контентом предупреждения, не препятствующие размещению товара на витрине.
-	Warnings []OfferErrorDTO `json:"warnings,omitempty"`
+	Warnings             []OfferErrorDTO `json:"warnings,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OfferCardDTO OfferCardDTO
@@ -451,6 +451,11 @@ func (o OfferCardDTO) ToMap() (map[string]interface{}, error) {
 	if o.Warnings != nil {
 		toSerialize["warnings"] = o.Warnings
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -478,15 +483,30 @@ func (o *OfferCardDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOfferCardDTO := _OfferCardDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOfferCardDTO)
+	err = json.Unmarshal(data, &varOfferCardDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OfferCardDTO(varOfferCardDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "mapping")
+		delete(additionalProperties, "parameterValues")
+		delete(additionalProperties, "cardStatus")
+		delete(additionalProperties, "contentRating")
+		delete(additionalProperties, "averageContentRating")
+		delete(additionalProperties, "contentRatingStatus")
+		delete(additionalProperties, "recommendations")
+		delete(additionalProperties, "groupId")
+		delete(additionalProperties, "errors")
+		delete(additionalProperties, "warnings")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

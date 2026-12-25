@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GetBusinessReportInfoRequest{}
 // GetBusinessReportInfoRequest Данные для получения информации об отчетах и документах.
 type GetBusinessReportInfoRequest struct {
 	// Уникальные идентификаторы отчетов и документов.
-	ReportIds []string `json:"reportIds"`
+	ReportIds            []string `json:"reportIds"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetBusinessReportInfoRequest GetBusinessReportInfoRequest
@@ -80,6 +80,11 @@ func (o GetBusinessReportInfoRequest) MarshalJSON() ([]byte, error) {
 func (o GetBusinessReportInfoRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["reportIds"] = o.ReportIds
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GetBusinessReportInfoRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGetBusinessReportInfoRequest := _GetBusinessReportInfoRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetBusinessReportInfoRequest)
+	err = json.Unmarshal(data, &varGetBusinessReportInfoRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetBusinessReportInfoRequest(varGetBusinessReportInfoRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reportIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

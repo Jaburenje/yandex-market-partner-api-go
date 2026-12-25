@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type ParameterValueOptionDTO struct {
 	// Значение.
 	Value string `json:"value"`
 	// Описание значения.
-	Description *string `json:"description,omitempty"`
+	Description          *string `json:"description,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ParameterValueOptionDTO ParameterValueOptionDTO
@@ -145,6 +145,11 @@ func (o ParameterValueOptionDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -173,15 +178,22 @@ func (o *ParameterValueOptionDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varParameterValueOptionDTO := _ParameterValueOptionDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varParameterValueOptionDTO)
+	err = json.Unmarshal(data, &varParameterValueOptionDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ParameterValueOptionDTO(varParameterValueOptionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "description")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

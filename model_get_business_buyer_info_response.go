@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetBusinessBuyerInfoResponse{}
 
 // GetBusinessBuyerInfoResponse struct for GetBusinessBuyerInfoResponse
 type GetBusinessBuyerInfoResponse struct {
-	Status ApiResponseStatusType  `json:"status"`
-	Result *OrderBusinessBuyerDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType  `json:"status"`
+	Result               *OrderBusinessBuyerDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetBusinessBuyerInfoResponse GetBusinessBuyerInfoResponse
@@ -115,6 +115,11 @@ func (o GetBusinessBuyerInfoResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *GetBusinessBuyerInfoResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetBusinessBuyerInfoResponse := _GetBusinessBuyerInfoResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetBusinessBuyerInfoResponse)
+	err = json.Unmarshal(data, &varGetBusinessBuyerInfoResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetBusinessBuyerInfoResponse(varGetBusinessBuyerInfoResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

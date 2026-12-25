@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &GetBidsInfoResponseDTO{}
 // GetBidsInfoResponseDTO Список товаров с указанными ставками.
 type GetBidsInfoResponseDTO struct {
 	// Страница списка товаров.
-	Bids   []SkuBidItemDTO                    `json:"bids"`
-	Paging *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	Bids                 []SkuBidItemDTO                    `json:"bids"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetBidsInfoResponseDTO GetBidsInfoResponseDTO
@@ -116,6 +116,11 @@ func (o GetBidsInfoResponseDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Paging) {
 		toSerialize["paging"] = o.Paging
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *GetBidsInfoResponseDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetBidsInfoResponseDTO := _GetBidsInfoResponseDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetBidsInfoResponseDTO)
+	err = json.Unmarshal(data, &varGetBidsInfoResponseDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetBidsInfoResponseDTO(varGetBidsInfoResponseDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "bids")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

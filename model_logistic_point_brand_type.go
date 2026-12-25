@@ -20,12 +20,14 @@ type LogisticPointBrandType string
 
 // List of LogisticPointBrandType
 const (
-	LOGISTICPOINTBRANDTYPE_MARKET LogisticPointBrandType = "MARKET"
+	LOGISTICPOINTBRANDTYPE_MARKET                   LogisticPointBrandType = "MARKET"
+	LOGISTICPOINTBRANDTYPE_UNKNOWN_DEFAULT_OPEN_API LogisticPointBrandType = "unknown_default_open_api"
 )
 
 // All allowed values of LogisticPointBrandType enum
 var AllowedLogisticPointBrandTypeEnumValues = []LogisticPointBrandType{
 	"MARKET",
+	"unknown_default_open_api",
 }
 
 func (v *LogisticPointBrandType) UnmarshalJSON(src []byte) error {
@@ -42,7 +44,8 @@ func (v *LogisticPointBrandType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid LogisticPointBrandType", value)
+	*v = LOGISTICPOINTBRANDTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewLogisticPointBrandTypeFromValue returns a pointer to a valid LogisticPointBrandType

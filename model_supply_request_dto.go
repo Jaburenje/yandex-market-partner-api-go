@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -31,10 +30,11 @@ type SupplyRequestDTO struct {
 	Counters   SupplyRequestCountersDTO   `json:"counters"`
 	ParentLink *SupplyRequestReferenceDTO `json:"parentLink,omitempty"`
 	// Ссылки на дочерние заявки.
-	ChildrenLinks   []SupplyRequestReferenceDTO `json:"childrenLinks,omitempty"`
-	TargetLocation  SupplyRequestLocationDTO    `json:"targetLocation"`
-	TransitLocation *SupplyRequestLocationDTO   `json:"transitLocation,omitempty"`
-	EtrnIdentifier  *EtrnIdentifierDTO          `json:"etrnIdentifier,omitempty"`
+	ChildrenLinks        []SupplyRequestReferenceDTO `json:"childrenLinks,omitempty"`
+	TargetLocation       SupplyRequestLocationDTO    `json:"targetLocation"`
+	TransitLocation      *SupplyRequestLocationDTO   `json:"transitLocation,omitempty"`
+	EtrnIdentifier       *EtrnIdentifierDTO          `json:"etrnIdentifier,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SupplyRequestDTO SupplyRequestDTO
@@ -389,6 +389,11 @@ func (o SupplyRequestDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EtrnIdentifier) {
 		toSerialize["etrnIdentifier"] = o.EtrnIdentifier
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -422,15 +427,30 @@ func (o *SupplyRequestDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSupplyRequestDTO := _SupplyRequestDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSupplyRequestDTO)
+	err = json.Unmarshal(data, &varSupplyRequestDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SupplyRequestDTO(varSupplyRequestDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "subtype")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "updatedAt")
+		delete(additionalProperties, "counters")
+		delete(additionalProperties, "parentLink")
+		delete(additionalProperties, "childrenLinks")
+		delete(additionalProperties, "targetLocation")
+		delete(additionalProperties, "transitLocation")
+		delete(additionalProperties, "etrnIdentifier")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

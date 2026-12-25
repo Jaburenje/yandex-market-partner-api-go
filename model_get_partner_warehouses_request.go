@@ -22,8 +22,11 @@ type GetPartnerWarehousesRequest struct {
 	// Список идентификаторов складов, которые необходимо вернуть.  Если параметр не указан, возвращаются все склады кабинета.
 	WarehouseIds []int64 `json:"warehouseIds,omitempty"`
 	// Свойства складов, которые необходимо вернуть. Если какое-то значение параметра не задано, этой информации в ответе не будет.  Передавайте параметр, только если нужна информация, которую он возвращает.
-	Components []PartnerWarehouseComponentType `json:"components,omitempty"`
+	Components           []PartnerWarehouseComponentType `json:"components,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetPartnerWarehousesRequest GetPartnerWarehousesRequest
 
 // NewGetPartnerWarehousesRequest instantiates a new GetPartnerWarehousesRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -124,7 +127,34 @@ func (o GetPartnerWarehousesRequest) ToMap() (map[string]interface{}, error) {
 	if o.Components != nil {
 		toSerialize["components"] = o.Components
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetPartnerWarehousesRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetPartnerWarehousesRequest := _GetPartnerWarehousesRequest{}
+
+	err = json.Unmarshal(data, &varGetPartnerWarehousesRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetPartnerWarehousesRequest(varGetPartnerWarehousesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "warehouseIds")
+		delete(additionalProperties, "components")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetPartnerWarehousesRequest struct {

@@ -21,8 +21,11 @@ var _ MappedNullable = &OrdersStatsCommissionDTO{}
 type OrdersStatsCommissionDTO struct {
 	Type *OrdersStatsCommissionType `json:"type,omitempty"`
 	// Сумма начисления или корректировки.  Корректировки размещения услуг магазина (`SHOP_SERVICE_PLACEMENT`) возвращаются отдельными элементами и могут быть отрицательными.  Точность — два знака после запятой.
-	Actual *float32 `json:"actual,omitempty"`
+	Actual               *float32 `json:"actual,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrdersStatsCommissionDTO OrdersStatsCommissionDTO
 
 // NewOrdersStatsCommissionDTO instantiates a new OrdersStatsCommissionDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o OrdersStatsCommissionDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Actual) {
 		toSerialize["actual"] = o.Actual
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrdersStatsCommissionDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrdersStatsCommissionDTO := _OrdersStatsCommissionDTO{}
+
+	err = json.Unmarshal(data, &varOrdersStatsCommissionDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrdersStatsCommissionDTO(varOrdersStatsCommissionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "actual")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrdersStatsCommissionDTO struct {

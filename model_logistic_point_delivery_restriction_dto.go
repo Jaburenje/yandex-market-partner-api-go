@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,6 +21,7 @@ var _ MappedNullable = &LogisticPointDeliveryRestrictionDTO{}
 // LogisticPointDeliveryRestrictionDTO Ограничения на доставку в пункт выдачи.
 type LogisticPointDeliveryRestrictionDTO struct {
 	DimensionsRestrictions LogisticPointDimensionRestrictionsDTO `json:"dimensionsRestrictions"`
+	AdditionalProperties   map[string]interface{}
 }
 
 type _LogisticPointDeliveryRestrictionDTO LogisticPointDeliveryRestrictionDTO
@@ -79,6 +79,11 @@ func (o LogisticPointDeliveryRestrictionDTO) MarshalJSON() ([]byte, error) {
 func (o LogisticPointDeliveryRestrictionDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["dimensionsRestrictions"] = o.DimensionsRestrictions
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *LogisticPointDeliveryRestrictionDTO) UnmarshalJSON(data []byte) (err er
 
 	varLogisticPointDeliveryRestrictionDTO := _LogisticPointDeliveryRestrictionDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varLogisticPointDeliveryRestrictionDTO)
+	err = json.Unmarshal(data, &varLogisticPointDeliveryRestrictionDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = LogisticPointDeliveryRestrictionDTO(varLogisticPointDeliveryRestrictionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "dimensionsRestrictions")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

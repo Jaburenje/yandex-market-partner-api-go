@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,9 +21,10 @@ var _ MappedNullable = &GenerateClosureDocumentsDetalizationRequest{}
 // GenerateClosureDocumentsDetalizationRequest Данные, необходимые для генерации отчета.
 type GenerateClosureDocumentsDetalizationRequest struct {
 	// Идентификатор кампании (магазина) — технический идентификатор, который представляет ваш магазин в системе Яндекс Маркета при работе через API. Он однозначно связывается с вашим магазином, но предназначен только для автоматизированного взаимодействия.  Его можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете. Нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:  * блок **Идентификатор кампании**; * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не путайте его с: - идентификатором магазина, который отображается в личном кабинете продавца; - рекламными кампаниями.
-	CampaignId   int64                          `json:"campaignId"`
-	MonthOfYear  ClosureDocumentsMonthOfYearDTO `json:"monthOfYear"`
-	ContractType ClosureDocumentsContractType   `json:"contractType"`
+	CampaignId           int64                          `json:"campaignId"`
+	MonthOfYear          ClosureDocumentsMonthOfYearDTO `json:"monthOfYear"`
+	ContractType         ClosureDocumentsContractType   `json:"contractType"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateClosureDocumentsDetalizationRequest GenerateClosureDocumentsDetalizationRequest
@@ -134,6 +134,11 @@ func (o GenerateClosureDocumentsDetalizationRequest) ToMap() (map[string]interfa
 	toSerialize["campaignId"] = o.CampaignId
 	toSerialize["monthOfYear"] = o.MonthOfYear
 	toSerialize["contractType"] = o.ContractType
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -163,15 +168,22 @@ func (o *GenerateClosureDocumentsDetalizationRequest) UnmarshalJSON(data []byte)
 
 	varGenerateClosureDocumentsDetalizationRequest := _GenerateClosureDocumentsDetalizationRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateClosureDocumentsDetalizationRequest)
+	err = json.Unmarshal(data, &varGenerateClosureDocumentsDetalizationRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateClosureDocumentsDetalizationRequest(varGenerateClosureDocumentsDetalizationRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "monthOfYear")
+		delete(additionalProperties, "contractType")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &SupplyRequestLocationAddressDTO{}
 // SupplyRequestLocationAddressDTO Адрес склада или ПВЗ.
 type SupplyRequestLocationAddressDTO struct {
 	// Полный адрес склада или ПВЗ.
-	FullAddress string `json:"fullAddress"`
-	Gps         GpsDTO `json:"gps"`
+	FullAddress          string `json:"fullAddress"`
+	Gps                  GpsDTO `json:"gps"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SupplyRequestLocationAddressDTO SupplyRequestLocationAddressDTO
@@ -107,6 +107,11 @@ func (o SupplyRequestLocationAddressDTO) ToMap() (map[string]interface{}, error)
 	toSerialize := map[string]interface{}{}
 	toSerialize["fullAddress"] = o.FullAddress
 	toSerialize["gps"] = o.Gps
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *SupplyRequestLocationAddressDTO) UnmarshalJSON(data []byte) (err error)
 
 	varSupplyRequestLocationAddressDTO := _SupplyRequestLocationAddressDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSupplyRequestLocationAddressDTO)
+	err = json.Unmarshal(data, &varSupplyRequestLocationAddressDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SupplyRequestLocationAddressDTO(varSupplyRequestLocationAddressDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "fullAddress")
+		delete(additionalProperties, "gps")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

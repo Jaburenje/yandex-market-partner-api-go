@@ -20,8 +20,11 @@ var _ MappedNullable = &GetPromoConstraintsDTO{}
 // GetPromoConstraintsDTO Ограничения в акции.
 type GetPromoConstraintsDTO struct {
 	// Идентификаторы складов, для которых действует акция. Товары, которые лежат на других складах, не будут продаваться по акции.  Параметр возвращается, только если в условиях акции есть ограничение по складу.
-	WarehouseIds []int64 `json:"warehouseIds,omitempty"`
+	WarehouseIds         []int64 `json:"warehouseIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetPromoConstraintsDTO GetPromoConstraintsDTO
 
 // NewGetPromoConstraintsDTO instantiates a new GetPromoConstraintsDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -86,7 +89,33 @@ func (o GetPromoConstraintsDTO) ToMap() (map[string]interface{}, error) {
 	if o.WarehouseIds != nil {
 		toSerialize["warehouseIds"] = o.WarehouseIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetPromoConstraintsDTO) UnmarshalJSON(data []byte) (err error) {
+	varGetPromoConstraintsDTO := _GetPromoConstraintsDTO{}
+
+	err = json.Unmarshal(data, &varGetPromoConstraintsDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetPromoConstraintsDTO(varGetPromoConstraintsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "warehouseIds")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetPromoConstraintsDTO struct {

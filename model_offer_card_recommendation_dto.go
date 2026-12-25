@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,6 +25,7 @@ type OfferCardRecommendationDTO struct {
 	Percent *int32 `json:"percent,omitempty"`
 	// Максимальное количество баллов рейтинга карточки, которые можно получить за выполнение рекомендаций.
 	RemainingRatingPoints *int32 `json:"remainingRatingPoints,omitempty"`
+	AdditionalProperties  map[string]interface{}
 }
 
 type _OfferCardRecommendationDTO OfferCardRecommendationDTO
@@ -153,6 +153,11 @@ func (o OfferCardRecommendationDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RemainingRatingPoints) {
 		toSerialize["remainingRatingPoints"] = o.RemainingRatingPoints
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -180,15 +185,22 @@ func (o *OfferCardRecommendationDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOfferCardRecommendationDTO := _OfferCardRecommendationDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOfferCardRecommendationDTO)
+	err = json.Unmarshal(data, &varOfferCardRecommendationDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OfferCardRecommendationDTO(varOfferCardRecommendationDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "percent")
+		delete(additionalProperties, "remainingRatingPoints")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

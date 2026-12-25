@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &UpdateDocumentsRequest{}
 // UpdateDocumentsRequest Документы для полного обновления.
 type UpdateDocumentsRequest struct {
 	// Документы для обновления. Идентификаторы документов не должны повторяться в одном запросе. Если идентификаторы повторяются, запрос не обрабатывается.
-	Documents []UpdateDocumentDTO `json:"documents"`
+	Documents            []UpdateDocumentDTO `json:"documents"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateDocumentsRequest UpdateDocumentsRequest
@@ -80,6 +80,11 @@ func (o UpdateDocumentsRequest) MarshalJSON() ([]byte, error) {
 func (o UpdateDocumentsRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["documents"] = o.Documents
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *UpdateDocumentsRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateDocumentsRequest := _UpdateDocumentsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateDocumentsRequest)
+	err = json.Unmarshal(data, &varUpdateDocumentsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateDocumentsRequest(varUpdateDocumentsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "documents")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

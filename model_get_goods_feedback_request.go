@@ -32,8 +32,11 @@ type GetGoodsFeedbackRequest struct {
 	// Фильтр по идентификатору товара.
 	OfferIds []string `json:"offerIds,omitempty"`
 	// Фильтр отзывов за баллы Плюса.
-	Paid *bool `json:"paid,omitempty"`
+	Paid                 *bool `json:"paid,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetGoodsFeedbackRequest GetGoodsFeedbackRequest
 
 // NewGetGoodsFeedbackRequest instantiates a new GetGoodsFeedbackRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -310,7 +313,39 @@ func (o GetGoodsFeedbackRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Paid) {
 		toSerialize["paid"] = o.Paid
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetGoodsFeedbackRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetGoodsFeedbackRequest := _GetGoodsFeedbackRequest{}
+
+	err = json.Unmarshal(data, &varGetGoodsFeedbackRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetGoodsFeedbackRequest(varGetGoodsFeedbackRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "feedbackIds")
+		delete(additionalProperties, "dateTimeFrom")
+		delete(additionalProperties, "dateTimeTo")
+		delete(additionalProperties, "reactionStatus")
+		delete(additionalProperties, "ratingValues")
+		delete(additionalProperties, "offerIds")
+		delete(additionalProperties, "paid")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetGoodsFeedbackRequest struct {

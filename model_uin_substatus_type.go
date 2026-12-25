@@ -23,6 +23,7 @@ const (
 	UINSUBSTATUSTYPE_UIN_MERCHANT_MISMATCH     UinSubstatusType = "UIN_MERCHANT_MISMATCH"
 	UINSUBSTATUSTYPE_UIN_MERCHANT_UNREGISTERED UinSubstatusType = "UIN_MERCHANT_UNREGISTERED"
 	UINSUBSTATUSTYPE_UIN_NO_DATA               UinSubstatusType = "UIN_NO_DATA"
+	UINSUBSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API  UinSubstatusType = "unknown_default_open_api"
 )
 
 // All allowed values of UinSubstatusType enum
@@ -30,6 +31,7 @@ var AllowedUinSubstatusTypeEnumValues = []UinSubstatusType{
 	"UIN_MERCHANT_MISMATCH",
 	"UIN_MERCHANT_UNREGISTERED",
 	"UIN_NO_DATA",
+	"unknown_default_open_api",
 }
 
 func (v *UinSubstatusType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *UinSubstatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid UinSubstatusType", value)
+	*v = UINSUBSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewUinSubstatusTypeFromValue returns a pointer to a valid UinSubstatusType

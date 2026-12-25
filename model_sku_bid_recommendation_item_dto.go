@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -30,6 +29,7 @@ type SkuBidRecommendationItemDTO struct {
 	// {% note warning \"Параметр устарел и будет отключен 12.10.2026.\" %}     {% endnote %}  Рекомендованные цены.
 	// Deprecated
 	PriceRecommendations []PriceRecommendationItemDTO `json:"priceRecommendations,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SkuBidRecommendationItemDTO SkuBidRecommendationItemDTO
@@ -188,6 +188,11 @@ func (o SkuBidRecommendationItemDTO) ToMap() (map[string]interface{}, error) {
 	if o.PriceRecommendations != nil {
 		toSerialize["priceRecommendations"] = o.PriceRecommendations
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -216,15 +221,23 @@ func (o *SkuBidRecommendationItemDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSkuBidRecommendationItemDTO := _SkuBidRecommendationItemDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSkuBidRecommendationItemDTO)
+	err = json.Unmarshal(data, &varSkuBidRecommendationItemDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SkuBidRecommendationItemDTO(varSkuBidRecommendationItemDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sku")
+		delete(additionalProperties, "bid")
+		delete(additionalProperties, "bidRecommendations")
+		delete(additionalProperties, "priceRecommendations")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

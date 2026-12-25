@@ -37,8 +37,11 @@ type GetBusinessOrdersRequest struct {
 	// **Только для модели DBS**  Фильтр для получения заказов, по которым есть запросы на отмену.  При значении `true` возвращаются только те заказы, которые находятся в статусе `DELIVERY` или `PICKUP`, и пользователи решили их отменить.
 	WaitingForCancellationApprove *bool `json:"waitingForCancellationApprove,omitempty"`
 	// Площадки-источники заказов.
-	SourcePlatforms []OrderSourcePlatformType `json:"sourcePlatforms,omitempty"`
+	SourcePlatforms      []OrderSourcePlatformType `json:"sourcePlatforms,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetBusinessOrdersRequest GetBusinessOrdersRequest
 
 // NewGetBusinessOrdersRequest instantiates a new GetBusinessOrdersRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -424,7 +427,42 @@ func (o GetBusinessOrdersRequest) ToMap() (map[string]interface{}, error) {
 	if o.SourcePlatforms != nil {
 		toSerialize["sourcePlatforms"] = o.SourcePlatforms
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetBusinessOrdersRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetBusinessOrdersRequest := _GetBusinessOrdersRequest{}
+
+	err = json.Unmarshal(data, &varGetBusinessOrdersRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetBusinessOrdersRequest(varGetBusinessOrdersRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "orderIds")
+		delete(additionalProperties, "externalOrderIds")
+		delete(additionalProperties, "programTypes")
+		delete(additionalProperties, "campaignIds")
+		delete(additionalProperties, "statuses")
+		delete(additionalProperties, "substatuses")
+		delete(additionalProperties, "dates")
+		delete(additionalProperties, "fake")
+		delete(additionalProperties, "waitingForCancellationApprove")
+		delete(additionalProperties, "sourcePlatforms")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetBusinessOrdersRequest struct {

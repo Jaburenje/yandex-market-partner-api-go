@@ -20,14 +20,16 @@ type OrderDocumentStatusType string
 
 // List of OrderDocumentStatusType
 const (
-	ORDERDOCUMENTSTATUSTYPE_READY     OrderDocumentStatusType = "READY"
-	ORDERDOCUMENTSTATUSTYPE_NOT_READY OrderDocumentStatusType = "NOT_READY"
+	ORDERDOCUMENTSTATUSTYPE_READY                    OrderDocumentStatusType = "READY"
+	ORDERDOCUMENTSTATUSTYPE_NOT_READY                OrderDocumentStatusType = "NOT_READY"
+	ORDERDOCUMENTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API OrderDocumentStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderDocumentStatusType enum
 var AllowedOrderDocumentStatusTypeEnumValues = []OrderDocumentStatusType{
 	"READY",
 	"NOT_READY",
+	"unknown_default_open_api",
 }
 
 func (v *OrderDocumentStatusType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *OrderDocumentStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderDocumentStatusType", value)
+	*v = ORDERDOCUMENTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderDocumentStatusTypeFromValue returns a pointer to a valid OrderDocumentStatusType

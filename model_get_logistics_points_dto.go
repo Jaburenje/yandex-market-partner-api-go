@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &GetLogisticsPointsDTO{}
 // GetLogisticsPointsDTO Информация о пунктах выдачи заказов.
 type GetLogisticsPointsDTO struct {
 	// Пункты выдачи заказов.
-	LogisticPoints []LogisticPointDTO                 `json:"logisticPoints"`
-	Paging         *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	LogisticPoints       []LogisticPointDTO                 `json:"logisticPoints"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetLogisticsPointsDTO GetLogisticsPointsDTO
@@ -116,6 +116,11 @@ func (o GetLogisticsPointsDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Paging) {
 		toSerialize["paging"] = o.Paging
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *GetLogisticsPointsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetLogisticsPointsDTO := _GetLogisticsPointsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetLogisticsPointsDTO)
+	err = json.Unmarshal(data, &varGetLogisticsPointsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetLogisticsPointsDTO(varGetLogisticsPointsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "logisticPoints")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

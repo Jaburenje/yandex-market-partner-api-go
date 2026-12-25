@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &ShowcaseUrlDTO{}
 type ShowcaseUrlDTO struct {
 	ShowcaseType ShowcaseType `json:"showcaseType"`
 	// Ссылка на товар.
-	ShowcaseUrl string `json:"showcaseUrl"`
+	ShowcaseUrl          string `json:"showcaseUrl"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ShowcaseUrlDTO ShowcaseUrlDTO
@@ -107,6 +107,11 @@ func (o ShowcaseUrlDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["showcaseType"] = o.ShowcaseType
 	toSerialize["showcaseUrl"] = o.ShowcaseUrl
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *ShowcaseUrlDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varShowcaseUrlDTO := _ShowcaseUrlDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varShowcaseUrlDTO)
+	err = json.Unmarshal(data, &varShowcaseUrlDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ShowcaseUrlDTO(varShowcaseUrlDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "showcaseType")
+		delete(additionalProperties, "showcaseUrl")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

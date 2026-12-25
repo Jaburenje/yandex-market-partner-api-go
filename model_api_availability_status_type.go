@@ -25,6 +25,7 @@ const (
 	APIAVAILABILITYSTATUSTYPE_DISABLED_BY_NO_ACTIVE_CONTRACT ApiAvailabilityStatusType = "DISABLED_BY_NO_ACTIVE_CONTRACT"
 	APIAVAILABILITYSTATUSTYPE_MANUALLY_DISABLED              ApiAvailabilityStatusType = "MANUALLY_DISABLED"
 	APIAVAILABILITYSTATUSTYPE_DISABLED_BY_NO_PLACEMENT_TYPE  ApiAvailabilityStatusType = "DISABLED_BY_NO_PLACEMENT_TYPE"
+	APIAVAILABILITYSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API       ApiAvailabilityStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of ApiAvailabilityStatusType enum
@@ -34,6 +35,7 @@ var AllowedApiAvailabilityStatusTypeEnumValues = []ApiAvailabilityStatusType{
 	"DISABLED_BY_NO_ACTIVE_CONTRACT",
 	"MANUALLY_DISABLED",
 	"DISABLED_BY_NO_PLACEMENT_TYPE",
+	"unknown_default_open_api",
 }
 
 func (v *ApiAvailabilityStatusType) UnmarshalJSON(src []byte) error {
@@ -50,7 +52,8 @@ func (v *ApiAvailabilityStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ApiAvailabilityStatusType", value)
+	*v = APIAVAILABILITYSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewApiAvailabilityStatusTypeFromValue returns a pointer to a valid ApiAvailabilityStatusType

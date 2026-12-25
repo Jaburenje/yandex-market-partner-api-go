@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &ProvideOrderDigitalCodesRequest{}
 // ProvideOrderDigitalCodesRequest Запрос на передачу ключей цифровых товаров.
 type ProvideOrderDigitalCodesRequest struct {
 	// Список проданных товаров.  Для товара с одинаковым `id` передавайте один элемент и массив `codes` по количеству ключей.
-	Items []OrderDigitalItemDTO `json:"items"`
+	Items                []OrderDigitalItemDTO `json:"items"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ProvideOrderDigitalCodesRequest ProvideOrderDigitalCodesRequest
@@ -80,6 +80,11 @@ func (o ProvideOrderDigitalCodesRequest) MarshalJSON() ([]byte, error) {
 func (o ProvideOrderDigitalCodesRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["items"] = o.Items
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ProvideOrderDigitalCodesRequest) UnmarshalJSON(data []byte) (err error)
 
 	varProvideOrderDigitalCodesRequest := _ProvideOrderDigitalCodesRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varProvideOrderDigitalCodesRequest)
+	err = json.Unmarshal(data, &varProvideOrderDigitalCodesRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ProvideOrderDigitalCodesRequest(varProvideOrderDigitalCodesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "items")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

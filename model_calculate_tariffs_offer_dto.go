@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -34,7 +33,8 @@ type CalculateTariffsOfferDTO struct {
 	// Вес товара в килограммах.
 	Weight float32 `json:"weight"`
 	// Квант продажи — количество единиц товара в одном товарном предложении.
-	Quantity *int32 `json:"quantity,omitempty"`
+	Quantity             *int32 `json:"quantity,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CalculateTariffsOfferDTO CalculateTariffsOfferDTO
@@ -261,6 +261,11 @@ func (o CalculateTariffsOfferDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Quantity) {
 		toSerialize["quantity"] = o.Quantity
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -293,15 +298,26 @@ func (o *CalculateTariffsOfferDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCalculateTariffsOfferDTO := _CalculateTariffsOfferDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCalculateTariffsOfferDTO)
+	err = json.Unmarshal(data, &varCalculateTariffsOfferDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CalculateTariffsOfferDTO(varCalculateTariffsOfferDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "categoryId")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "length")
+		delete(additionalProperties, "width")
+		delete(additionalProperties, "height")
+		delete(additionalProperties, "weight")
+		delete(additionalProperties, "quantity")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

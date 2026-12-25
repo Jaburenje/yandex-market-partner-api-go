@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,7 +20,8 @@ var _ MappedNullable = &CreateOrderRequest{}
 
 // CreateOrderRequest struct for CreateOrderRequest
 type CreateOrderRequest struct {
-	Order CreateOrderDTO `json:"order"`
+	Order                CreateOrderDTO `json:"order"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateOrderRequest CreateOrderRequest
@@ -79,6 +79,11 @@ func (o CreateOrderRequest) MarshalJSON() ([]byte, error) {
 func (o CreateOrderRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["order"] = o.Order
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *CreateOrderRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateOrderRequest := _CreateOrderRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateOrderRequest)
+	err = json.Unmarshal(data, &varCreateOrderRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateOrderRequest(varCreateOrderRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "order")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

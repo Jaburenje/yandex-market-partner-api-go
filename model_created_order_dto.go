@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &CreatedOrderDTO{}
 // CreatedOrderDTO Информация о созданном заказе.
 type CreatedOrderDTO struct {
 	// Идентификатор заказа.
-	Id int64 `json:"id"`
+	Id                   int64 `json:"id"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreatedOrderDTO CreatedOrderDTO
@@ -80,6 +80,11 @@ func (o CreatedOrderDTO) MarshalJSON() ([]byte, error) {
 func (o CreatedOrderDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *CreatedOrderDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCreatedOrderDTO := _CreatedOrderDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreatedOrderDTO)
+	err = json.Unmarshal(data, &varCreatedOrderDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreatedOrderDTO(varCreatedOrderDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

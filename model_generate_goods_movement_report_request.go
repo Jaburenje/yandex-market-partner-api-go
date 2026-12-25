@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,7 +27,8 @@ type GenerateGoodsMovementReportRequest struct {
 	// Конец периода, включительно.  Формат даты: `ГГГГ-ММ-ДД`.
 	DateTo string `json:"dateTo"`
 	// Ваш SKU — идентификатор товара в вашей системе.  Правила использования SKU:  * У каждого товара SKU должен быть свой.  * Уже заданный SKU нельзя освободить и использовать заново для другого товара. Каждый товар должен получать новый идентификатор, до того никогда не использовавшийся в вашем каталоге.  SKU товара можно изменить в кабинете продавца на Маркете. О том, как это сделать, читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/assortment/operations/edit-sku).  {% note warning %}  Пробельные символы в начале и конце значения автоматически удаляются. Например, `\"  SKU123  \"` и `\"SKU123\"` будут обработаны как одинаковые значения.  {% endnote %}  [Что такое SKU и как его назначать](https://yandex.ru/support/marketplace/assortment/add/index.html#fields)
-	ShopSku *string `json:"shopSku,omitempty" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
+	ShopSku              *string `json:"shopSku,omitempty" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateGoodsMovementReportRequest GenerateGoodsMovementReportRequest
@@ -173,6 +173,11 @@ func (o GenerateGoodsMovementReportRequest) ToMap() (map[string]interface{}, err
 	if !IsNil(o.ShopSku) {
 		toSerialize["shopSku"] = o.ShopSku
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -202,15 +207,23 @@ func (o *GenerateGoodsMovementReportRequest) UnmarshalJSON(data []byte) (err err
 
 	varGenerateGoodsMovementReportRequest := _GenerateGoodsMovementReportRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateGoodsMovementReportRequest)
+	err = json.Unmarshal(data, &varGenerateGoodsMovementReportRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateGoodsMovementReportRequest(varGenerateGoodsMovementReportRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		delete(additionalProperties, "shopSku")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

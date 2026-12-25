@@ -19,8 +19,11 @@ var _ MappedNullable = &CampaignSettingsDeliveryDTO{}
 
 // CampaignSettingsDeliveryDTO Информация о доставке в своем регионе магазина.
 type CampaignSettingsDeliveryDTO struct {
-	Schedule *CampaignSettingsScheduleDTO `json:"schedule,omitempty"`
+	Schedule             *CampaignSettingsScheduleDTO `json:"schedule,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CampaignSettingsDeliveryDTO CampaignSettingsDeliveryDTO
 
 // NewCampaignSettingsDeliveryDTO instantiates a new CampaignSettingsDeliveryDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o CampaignSettingsDeliveryDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Schedule) {
 		toSerialize["schedule"] = o.Schedule
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CampaignSettingsDeliveryDTO) UnmarshalJSON(data []byte) (err error) {
+	varCampaignSettingsDeliveryDTO := _CampaignSettingsDeliveryDTO{}
+
+	err = json.Unmarshal(data, &varCampaignSettingsDeliveryDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CampaignSettingsDeliveryDTO(varCampaignSettingsDeliveryDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "schedule")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCampaignSettingsDeliveryDTO struct {

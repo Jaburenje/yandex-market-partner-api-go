@@ -22,8 +22,11 @@ type GoodsFeedbackMediaDTO struct {
 	// Ссылки на фотографии.
 	Photos []string `json:"photos,omitempty"`
 	// Ссылки на видео.
-	Videos []string `json:"videos,omitempty"`
+	Videos               []string `json:"videos,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GoodsFeedbackMediaDTO GoodsFeedbackMediaDTO
 
 // NewGoodsFeedbackMediaDTO instantiates a new GoodsFeedbackMediaDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -124,7 +127,34 @@ func (o GoodsFeedbackMediaDTO) ToMap() (map[string]interface{}, error) {
 	if o.Videos != nil {
 		toSerialize["videos"] = o.Videos
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GoodsFeedbackMediaDTO) UnmarshalJSON(data []byte) (err error) {
+	varGoodsFeedbackMediaDTO := _GoodsFeedbackMediaDTO{}
+
+	err = json.Unmarshal(data, &varGoodsFeedbackMediaDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GoodsFeedbackMediaDTO(varGoodsFeedbackMediaDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "photos")
+		delete(additionalProperties, "videos")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGoodsFeedbackMediaDTO struct {

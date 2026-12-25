@@ -146,6 +146,7 @@ const (
 	ORDERSUBSTATUSTYPE_PURCHASE_GROUP_THRESHOLD_NOT_REACHED_CANCELLED   OrderSubstatusType = "PURCHASE_GROUP_THRESHOLD_NOT_REACHED_CANCELLED"
 	ORDERSUBSTATUSTYPE_PAYMENT_ATTEMPT_REPLACED                         OrderSubstatusType = "PAYMENT_ATTEMPT_REPLACED"
 	ORDERSUBSTATUSTYPE_UNKNOWN                                          OrderSubstatusType = "UNKNOWN"
+	ORDERSUBSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API                         OrderSubstatusType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderSubstatusType enum
@@ -276,6 +277,7 @@ var AllowedOrderSubstatusTypeEnumValues = []OrderSubstatusType{
 	"PURCHASE_GROUP_THRESHOLD_NOT_REACHED_CANCELLED",
 	"PAYMENT_ATTEMPT_REPLACED",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *OrderSubstatusType) UnmarshalJSON(src []byte) error {
@@ -292,7 +294,8 @@ func (v *OrderSubstatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderSubstatusType", value)
+	*v = ORDERSUBSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderSubstatusTypeFromValue returns a pointer to a valid OrderSubstatusType

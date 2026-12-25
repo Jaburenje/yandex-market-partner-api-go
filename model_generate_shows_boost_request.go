@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,8 +25,9 @@ type GenerateShowsBoostRequest struct {
 	// Начало периода, включительно.  Формат даты: `ГГГГ-ММ-ДД`.
 	DateFrom string `json:"dateFrom"`
 	// Конец периода, включительно.  Формат даты: `ГГГГ-ММ-ДД`.
-	DateTo          string                    `json:"dateTo"`
-	AttributionType StatisticsAttributionType `json:"attributionType"`
+	DateTo               string                    `json:"dateTo"`
+	AttributionType      StatisticsAttributionType `json:"attributionType"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateShowsBoostRequest GenerateShowsBoostRequest
@@ -163,6 +163,11 @@ func (o GenerateShowsBoostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["dateFrom"] = o.DateFrom
 	toSerialize["dateTo"] = o.DateTo
 	toSerialize["attributionType"] = o.AttributionType
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -193,15 +198,23 @@ func (o *GenerateShowsBoostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGenerateShowsBoostRequest := _GenerateShowsBoostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateShowsBoostRequest)
+	err = json.Unmarshal(data, &varGenerateShowsBoostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateShowsBoostRequest(varGenerateShowsBoostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "businessId")
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		delete(additionalProperties, "attributionType")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

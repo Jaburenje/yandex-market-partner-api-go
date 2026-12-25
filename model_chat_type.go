@@ -20,14 +20,16 @@ type ChatType string
 
 // List of ChatType
 const (
-	CHATTYPE_CHAT      ChatType = "CHAT"
-	CHATTYPE_ARBITRAGE ChatType = "ARBITRAGE"
+	CHATTYPE_CHAT                     ChatType = "CHAT"
+	CHATTYPE_ARBITRAGE                ChatType = "ARBITRAGE"
+	CHATTYPE_UNKNOWN_DEFAULT_OPEN_API ChatType = "unknown_default_open_api"
 )
 
 // All allowed values of ChatType enum
 var AllowedChatTypeEnumValues = []ChatType{
 	"CHAT",
 	"ARBITRAGE",
+	"unknown_default_open_api",
 }
 
 func (v *ChatType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *ChatType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ChatType", value)
+	*v = CHATTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewChatTypeFromValue returns a pointer to a valid ChatType

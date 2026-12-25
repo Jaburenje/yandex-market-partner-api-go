@@ -42,6 +42,7 @@ const (
 	ORDERPAYMENTMETHODTYPE_DIGITAL_RUBLE            OrderPaymentMethodType = "DIGITAL_RUBLE"
 	ORDERPAYMENTMETHODTYPE_CERTIFICATE              OrderPaymentMethodType = "CERTIFICATE"
 	ORDERPAYMENTMETHODTYPE_UNKNOWN                  OrderPaymentMethodType = "UNKNOWN"
+	ORDERPAYMENTMETHODTYPE_UNKNOWN_DEFAULT_OPEN_API OrderPaymentMethodType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderPaymentMethodType enum
@@ -68,6 +69,7 @@ var AllowedOrderPaymentMethodTypeEnumValues = []OrderPaymentMethodType{
 	"DIGITAL_RUBLE",
 	"CERTIFICATE",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *OrderPaymentMethodType) UnmarshalJSON(src []byte) error {
@@ -84,7 +86,8 @@ func (v *OrderPaymentMethodType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderPaymentMethodType", value)
+	*v = ORDERPAYMENTMETHODTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderPaymentMethodTypeFromValue returns a pointer to a valid OrderPaymentMethodType

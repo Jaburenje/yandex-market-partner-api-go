@@ -20,29 +20,30 @@ type DeleteOfferParameterType string
 
 // List of DeleteOfferParameterType
 const (
-	DELETEOFFERPARAMETERTYPE_ADDITIONAL_EXPENSES    DeleteOfferParameterType = "ADDITIONAL_EXPENSES"
-	DELETEOFFERPARAMETERTYPE_ADULT                  DeleteOfferParameterType = "ADULT"
-	DELETEOFFERPARAMETERTYPE_AGE                    DeleteOfferParameterType = "AGE"
-	DELETEOFFERPARAMETERTYPE_BARCODES               DeleteOfferParameterType = "BARCODES"
-	DELETEOFFERPARAMETERTYPE_BOX_COUNT              DeleteOfferParameterType = "BOX_COUNT"
-	DELETEOFFERPARAMETERTYPE_CERTIFICATES           DeleteOfferParameterType = "CERTIFICATES"
-	DELETEOFFERPARAMETERTYPE_COMMODITY_CODES        DeleteOfferParameterType = "COMMODITY_CODES"
-	DELETEOFFERPARAMETERTYPE_CONDITION              DeleteOfferParameterType = "CONDITION"
-	DELETEOFFERPARAMETERTYPE_CUSTOMS_COMMODITY_CODE DeleteOfferParameterType = "CUSTOMS_COMMODITY_CODE"
-	DELETEOFFERPARAMETERTYPE_DESCRIPTION            DeleteOfferParameterType = "DESCRIPTION"
-	DELETEOFFERPARAMETERTYPE_DOWNLOADABLE           DeleteOfferParameterType = "DOWNLOADABLE"
-	DELETEOFFERPARAMETERTYPE_GUARANTEE_PERIOD       DeleteOfferParameterType = "GUARANTEE_PERIOD"
-	DELETEOFFERPARAMETERTYPE_LIFE_TIME              DeleteOfferParameterType = "LIFE_TIME"
-	DELETEOFFERPARAMETERTYPE_MANUALS                DeleteOfferParameterType = "MANUALS"
-	DELETEOFFERPARAMETERTYPE_MANUFACTURER_COUNTRIES DeleteOfferParameterType = "MANUFACTURER_COUNTRIES"
-	DELETEOFFERPARAMETERTYPE_PARAMETERS             DeleteOfferParameterType = "PARAMETERS"
-	DELETEOFFERPARAMETERTYPE_PICTURES               DeleteOfferParameterType = "PICTURES"
-	DELETEOFFERPARAMETERTYPE_PURCHASE_PRICE         DeleteOfferParameterType = "PURCHASE_PRICE"
-	DELETEOFFERPARAMETERTYPE_SHELF_LIFE             DeleteOfferParameterType = "SHELF_LIFE"
-	DELETEOFFERPARAMETERTYPE_TAGS                   DeleteOfferParameterType = "TAGS"
-	DELETEOFFERPARAMETERTYPE_TYPE                   DeleteOfferParameterType = "TYPE"
-	DELETEOFFERPARAMETERTYPE_VENDOR_CODE            DeleteOfferParameterType = "VENDOR_CODE"
-	DELETEOFFERPARAMETERTYPE_VIDEOS                 DeleteOfferParameterType = "VIDEOS"
+	DELETEOFFERPARAMETERTYPE_ADDITIONAL_EXPENSES      DeleteOfferParameterType = "ADDITIONAL_EXPENSES"
+	DELETEOFFERPARAMETERTYPE_ADULT                    DeleteOfferParameterType = "ADULT"
+	DELETEOFFERPARAMETERTYPE_AGE                      DeleteOfferParameterType = "AGE"
+	DELETEOFFERPARAMETERTYPE_BARCODES                 DeleteOfferParameterType = "BARCODES"
+	DELETEOFFERPARAMETERTYPE_BOX_COUNT                DeleteOfferParameterType = "BOX_COUNT"
+	DELETEOFFERPARAMETERTYPE_CERTIFICATES             DeleteOfferParameterType = "CERTIFICATES"
+	DELETEOFFERPARAMETERTYPE_COMMODITY_CODES          DeleteOfferParameterType = "COMMODITY_CODES"
+	DELETEOFFERPARAMETERTYPE_CONDITION                DeleteOfferParameterType = "CONDITION"
+	DELETEOFFERPARAMETERTYPE_CUSTOMS_COMMODITY_CODE   DeleteOfferParameterType = "CUSTOMS_COMMODITY_CODE"
+	DELETEOFFERPARAMETERTYPE_DESCRIPTION              DeleteOfferParameterType = "DESCRIPTION"
+	DELETEOFFERPARAMETERTYPE_DOWNLOADABLE             DeleteOfferParameterType = "DOWNLOADABLE"
+	DELETEOFFERPARAMETERTYPE_GUARANTEE_PERIOD         DeleteOfferParameterType = "GUARANTEE_PERIOD"
+	DELETEOFFERPARAMETERTYPE_LIFE_TIME                DeleteOfferParameterType = "LIFE_TIME"
+	DELETEOFFERPARAMETERTYPE_MANUALS                  DeleteOfferParameterType = "MANUALS"
+	DELETEOFFERPARAMETERTYPE_MANUFACTURER_COUNTRIES   DeleteOfferParameterType = "MANUFACTURER_COUNTRIES"
+	DELETEOFFERPARAMETERTYPE_PARAMETERS               DeleteOfferParameterType = "PARAMETERS"
+	DELETEOFFERPARAMETERTYPE_PICTURES                 DeleteOfferParameterType = "PICTURES"
+	DELETEOFFERPARAMETERTYPE_PURCHASE_PRICE           DeleteOfferParameterType = "PURCHASE_PRICE"
+	DELETEOFFERPARAMETERTYPE_SHELF_LIFE               DeleteOfferParameterType = "SHELF_LIFE"
+	DELETEOFFERPARAMETERTYPE_TAGS                     DeleteOfferParameterType = "TAGS"
+	DELETEOFFERPARAMETERTYPE_TYPE                     DeleteOfferParameterType = "TYPE"
+	DELETEOFFERPARAMETERTYPE_VENDOR_CODE              DeleteOfferParameterType = "VENDOR_CODE"
+	DELETEOFFERPARAMETERTYPE_VIDEOS                   DeleteOfferParameterType = "VIDEOS"
+	DELETEOFFERPARAMETERTYPE_UNKNOWN_DEFAULT_OPEN_API DeleteOfferParameterType = "unknown_default_open_api"
 )
 
 // All allowed values of DeleteOfferParameterType enum
@@ -70,6 +71,7 @@ var AllowedDeleteOfferParameterTypeEnumValues = []DeleteOfferParameterType{
 	"TYPE",
 	"VENDOR_CODE",
 	"VIDEOS",
+	"unknown_default_open_api",
 }
 
 func (v *DeleteOfferParameterType) UnmarshalJSON(src []byte) error {
@@ -86,7 +88,8 @@ func (v *DeleteOfferParameterType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid DeleteOfferParameterType", value)
+	*v = DELETEOFFERPARAMETERTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewDeleteOfferParameterTypeFromValue returns a pointer to a valid DeleteOfferParameterType

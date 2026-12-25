@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type SkuBidItemDTO struct {
 	// Ваш SKU — идентификатор товара в вашей системе.  Правила использования SKU:  * У каждого товара SKU должен быть свой.  * Уже заданный SKU нельзя освободить и использовать заново для другого товара. Каждый товар должен получать новый идентификатор, до того никогда не использовавшийся в вашем каталоге.  SKU товара можно изменить в кабинете продавца на Маркете. О том, как это сделать, читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/assortment/operations/edit-sku).  {% note warning %}  Пробельные символы в начале и конце значения автоматически удаляются. Например, `\"  SKU123  \"` и `\"SKU123\"` будут обработаны как одинаковые значения.  {% endnote %}  [Что такое SKU и как его назначать](https://yandex.ru/support/marketplace/assortment/add/index.html#fields)
 	Sku string `json:"sku" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
 	// Значение ставки.
-	Bid int32 `json:"bid"`
+	Bid                  int32 `json:"bid"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SkuBidItemDTO SkuBidItemDTO
@@ -108,6 +108,11 @@ func (o SkuBidItemDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["sku"] = o.Sku
 	toSerialize["bid"] = o.Bid
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *SkuBidItemDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSkuBidItemDTO := _SkuBidItemDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSkuBidItemDTO)
+	err = json.Unmarshal(data, &varSkuBidItemDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SkuBidItemDTO(varSkuBidItemDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sku")
+		delete(additionalProperties, "bid")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

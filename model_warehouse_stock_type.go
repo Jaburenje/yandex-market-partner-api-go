@@ -20,13 +20,14 @@ type WarehouseStockType string
 
 // List of WarehouseStockType
 const (
-	WAREHOUSESTOCKTYPE_FIT         WarehouseStockType = "FIT"
-	WAREHOUSESTOCKTYPE_FREEZE      WarehouseStockType = "FREEZE"
-	WAREHOUSESTOCKTYPE_AVAILABLE   WarehouseStockType = "AVAILABLE"
-	WAREHOUSESTOCKTYPE_QUARANTINE  WarehouseStockType = "QUARANTINE"
-	WAREHOUSESTOCKTYPE_UTILIZATION WarehouseStockType = "UTILIZATION"
-	WAREHOUSESTOCKTYPE_DEFECT      WarehouseStockType = "DEFECT"
-	WAREHOUSESTOCKTYPE_EXPIRED     WarehouseStockType = "EXPIRED"
+	WAREHOUSESTOCKTYPE_FIT                      WarehouseStockType = "FIT"
+	WAREHOUSESTOCKTYPE_FREEZE                   WarehouseStockType = "FREEZE"
+	WAREHOUSESTOCKTYPE_AVAILABLE                WarehouseStockType = "AVAILABLE"
+	WAREHOUSESTOCKTYPE_QUARANTINE               WarehouseStockType = "QUARANTINE"
+	WAREHOUSESTOCKTYPE_UTILIZATION              WarehouseStockType = "UTILIZATION"
+	WAREHOUSESTOCKTYPE_DEFECT                   WarehouseStockType = "DEFECT"
+	WAREHOUSESTOCKTYPE_EXPIRED                  WarehouseStockType = "EXPIRED"
+	WAREHOUSESTOCKTYPE_UNKNOWN_DEFAULT_OPEN_API WarehouseStockType = "unknown_default_open_api"
 )
 
 // All allowed values of WarehouseStockType enum
@@ -38,6 +39,7 @@ var AllowedWarehouseStockTypeEnumValues = []WarehouseStockType{
 	"UTILIZATION",
 	"DEFECT",
 	"EXPIRED",
+	"unknown_default_open_api",
 }
 
 func (v *WarehouseStockType) UnmarshalJSON(src []byte) error {
@@ -54,7 +56,8 @@ func (v *WarehouseStockType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid WarehouseStockType", value)
+	*v = WAREHOUSESTOCKTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewWarehouseStockTypeFromValue returns a pointer to a valid WarehouseStockType

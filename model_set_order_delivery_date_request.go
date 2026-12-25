@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &SetOrderDeliveryDateRequest{}
 
 // SetOrderDeliveryDateRequest struct for SetOrderDeliveryDateRequest
 type SetOrderDeliveryDateRequest struct {
-	Dates  OrderDeliveryDateDTO        `json:"dates"`
-	Reason OrderDeliveryDateReasonType `json:"reason"`
+	Dates                OrderDeliveryDateDTO        `json:"dates"`
+	Reason               OrderDeliveryDateReasonType `json:"reason"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SetOrderDeliveryDateRequest SetOrderDeliveryDateRequest
@@ -106,6 +106,11 @@ func (o SetOrderDeliveryDateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["dates"] = o.Dates
 	toSerialize["reason"] = o.Reason
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *SetOrderDeliveryDateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varSetOrderDeliveryDateRequest := _SetOrderDeliveryDateRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSetOrderDeliveryDateRequest)
+	err = json.Unmarshal(data, &varSetOrderDeliveryDateRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SetOrderDeliveryDateRequest(varSetOrderDeliveryDateRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "dates")
+		delete(additionalProperties, "reason")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

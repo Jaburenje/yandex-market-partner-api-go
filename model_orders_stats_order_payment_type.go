@@ -20,9 +20,10 @@ type OrdersStatsOrderPaymentType string
 
 // List of OrdersStatsOrderPaymentType
 const (
-	ORDERSSTATSORDERPAYMENTTYPE_POSTPAID OrdersStatsOrderPaymentType = "POSTPAID"
-	ORDERSSTATSORDERPAYMENTTYPE_PREPAID  OrdersStatsOrderPaymentType = "PREPAID"
-	ORDERSSTATSORDERPAYMENTTYPE_UNKNOWN  OrdersStatsOrderPaymentType = "UNKNOWN"
+	ORDERSSTATSORDERPAYMENTTYPE_POSTPAID                 OrdersStatsOrderPaymentType = "POSTPAID"
+	ORDERSSTATSORDERPAYMENTTYPE_PREPAID                  OrdersStatsOrderPaymentType = "PREPAID"
+	ORDERSSTATSORDERPAYMENTTYPE_UNKNOWN                  OrdersStatsOrderPaymentType = "UNKNOWN"
+	ORDERSSTATSORDERPAYMENTTYPE_UNKNOWN_DEFAULT_OPEN_API OrdersStatsOrderPaymentType = "unknown_default_open_api"
 )
 
 // All allowed values of OrdersStatsOrderPaymentType enum
@@ -30,6 +31,7 @@ var AllowedOrdersStatsOrderPaymentTypeEnumValues = []OrdersStatsOrderPaymentType
 	"POSTPAID",
 	"PREPAID",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *OrdersStatsOrderPaymentType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *OrdersStatsOrderPaymentType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrdersStatsOrderPaymentType", value)
+	*v = ORDERSSTATSORDERPAYMENTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrdersStatsOrderPaymentTypeFromValue returns a pointer to a valid OrdersStatsOrderPaymentType

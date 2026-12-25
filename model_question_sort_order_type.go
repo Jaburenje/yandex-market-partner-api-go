@@ -20,14 +20,16 @@ type QuestionSortOrderType string
 
 // List of QuestionSortOrderType
 const (
-	QUESTIONSORTORDERTYPE_CREATED_AT_DESC QuestionSortOrderType = "CREATED_AT_DESC"
-	QUESTIONSORTORDERTYPE_CREATED_AT_ASC  QuestionSortOrderType = "CREATED_AT_ASC"
+	QUESTIONSORTORDERTYPE_CREATED_AT_DESC          QuestionSortOrderType = "CREATED_AT_DESC"
+	QUESTIONSORTORDERTYPE_CREATED_AT_ASC           QuestionSortOrderType = "CREATED_AT_ASC"
+	QUESTIONSORTORDERTYPE_UNKNOWN_DEFAULT_OPEN_API QuestionSortOrderType = "unknown_default_open_api"
 )
 
 // All allowed values of QuestionSortOrderType enum
 var AllowedQuestionSortOrderTypeEnumValues = []QuestionSortOrderType{
 	"CREATED_AT_DESC",
 	"CREATED_AT_ASC",
+	"unknown_default_open_api",
 }
 
 func (v *QuestionSortOrderType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *QuestionSortOrderType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid QuestionSortOrderType", value)
+	*v = QUESTIONSORTORDERTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewQuestionSortOrderTypeFromValue returns a pointer to a valid QuestionSortOrderType

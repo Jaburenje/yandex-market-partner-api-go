@@ -26,8 +26,11 @@ type GoodsStatsWeightDimensionsDTO struct {
 	// Высота товара в сантиметрах.
 	Height *float32 `json:"height,omitempty"`
 	// Вес товара в килограммах.
-	Weight *float32 `json:"weight,omitempty"`
+	Weight               *float32 `json:"weight,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GoodsStatsWeightDimensionsDTO GoodsStatsWeightDimensionsDTO
 
 // NewGoodsStatsWeightDimensionsDTO instantiates a new GoodsStatsWeightDimensionsDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o GoodsStatsWeightDimensionsDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Weight) {
 		toSerialize["weight"] = o.Weight
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GoodsStatsWeightDimensionsDTO) UnmarshalJSON(data []byte) (err error) {
+	varGoodsStatsWeightDimensionsDTO := _GoodsStatsWeightDimensionsDTO{}
+
+	err = json.Unmarshal(data, &varGoodsStatsWeightDimensionsDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GoodsStatsWeightDimensionsDTO(varGoodsStatsWeightDimensionsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "length")
+		delete(additionalProperties, "width")
+		delete(additionalProperties, "height")
+		delete(additionalProperties, "weight")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGoodsStatsWeightDimensionsDTO struct {

@@ -31,8 +31,11 @@ type OrderDatesFilterDTO struct {
 	// Начальная дата обновления заказа (ISO 8601).
 	UpdateDateFrom *time.Time `json:"updateDateFrom,omitempty"`
 	// Конечная дата обновления заказа (ISO 8601).
-	UpdateDateTo *time.Time `json:"updateDateTo,omitempty"`
+	UpdateDateTo         *time.Time `json:"updateDateTo,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrderDatesFilterDTO OrderDatesFilterDTO
 
 // NewOrderDatesFilterDTO instantiates a new OrderDatesFilterDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -271,7 +274,38 @@ func (o OrderDatesFilterDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UpdateDateTo) {
 		toSerialize["updateDateTo"] = o.UpdateDateTo
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrderDatesFilterDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrderDatesFilterDTO := _OrderDatesFilterDTO{}
+
+	err = json.Unmarshal(data, &varOrderDatesFilterDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrderDatesFilterDTO(varOrderDatesFilterDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "creationDateFrom")
+		delete(additionalProperties, "creationDateTo")
+		delete(additionalProperties, "shipmentDateFrom")
+		delete(additionalProperties, "shipmentDateTo")
+		delete(additionalProperties, "updateDateFrom")
+		delete(additionalProperties, "updateDateTo")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrderDatesFilterDTO struct {

@@ -36,6 +36,7 @@ const (
 	REFUNDSTATUSTYPE_PREMODERATION_DECISION_MADE    RefundStatusType = "PREMODERATION_DECISION_MADE"
 	REFUNDSTATUSTYPE_PREMODERATION_SELECT_DELIVERY  RefundStatusType = "PREMODERATION_SELECT_DELIVERY"
 	REFUNDSTATUSTYPE_UNKNOWN                        RefundStatusType = "UNKNOWN"
+	REFUNDSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API       RefundStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of RefundStatusType enum
@@ -56,6 +57,7 @@ var AllowedRefundStatusTypeEnumValues = []RefundStatusType{
 	"PREMODERATION_DECISION_MADE",
 	"PREMODERATION_SELECT_DELIVERY",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *RefundStatusType) UnmarshalJSON(src []byte) error {
@@ -72,7 +74,8 @@ func (v *RefundStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid RefundStatusType", value)
+	*v = REFUNDSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewRefundStatusTypeFromValue returns a pointer to a valid RefundStatusType

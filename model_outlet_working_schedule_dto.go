@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type OutletWorkingScheduleDTO struct {
 	// Признак, работает ли точка продаж в дни государственных праздников.  Возможные значения:  * `false` — точка продаж не работает в дни государственных праздников. * `true` — точка продаж работает в дни государственных праздников.
 	WorkInHoliday *bool `json:"workInHoliday,omitempty"`
 	// Список расписаний работы точки продаж.
-	ScheduleItems []OutletWorkingScheduleItemDTO `json:"scheduleItems"`
+	ScheduleItems        []OutletWorkingScheduleItemDTO `json:"scheduleItems"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OutletWorkingScheduleDTO OutletWorkingScheduleDTO
@@ -117,6 +117,11 @@ func (o OutletWorkingScheduleDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["workInHoliday"] = o.WorkInHoliday
 	}
 	toSerialize["scheduleItems"] = o.ScheduleItems
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -144,15 +149,21 @@ func (o *OutletWorkingScheduleDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOutletWorkingScheduleDTO := _OutletWorkingScheduleDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOutletWorkingScheduleDTO)
+	err = json.Unmarshal(data, &varOutletWorkingScheduleDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OutletWorkingScheduleDTO(varOutletWorkingScheduleDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "workInHoliday")
+		delete(additionalProperties, "scheduleItems")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -20,12 +20,13 @@ type VatRateType string
 
 // List of VatRateType
 const (
-	VATRATETYPE_VAT_22 VatRateType = "VAT_22"
-	VATRATETYPE_NO_VAT VatRateType = "NO_VAT"
-	VATRATETYPE_VAT_12 VatRateType = "VAT_12"
-	VATRATETYPE_VAT_10 VatRateType = "VAT_10"
-	VATRATETYPE_VAT_05 VatRateType = "VAT_05"
-	VATRATETYPE_VAT_07 VatRateType = "VAT_07"
+	VATRATETYPE_VAT_22                   VatRateType = "VAT_22"
+	VATRATETYPE_NO_VAT                   VatRateType = "NO_VAT"
+	VATRATETYPE_VAT_12                   VatRateType = "VAT_12"
+	VATRATETYPE_VAT_10                   VatRateType = "VAT_10"
+	VATRATETYPE_VAT_05                   VatRateType = "VAT_05"
+	VATRATETYPE_VAT_07                   VatRateType = "VAT_07"
+	VATRATETYPE_UNKNOWN_DEFAULT_OPEN_API VatRateType = "unknown_default_open_api"
 )
 
 // All allowed values of VatRateType enum
@@ -36,6 +37,7 @@ var AllowedVatRateTypeEnumValues = []VatRateType{
 	"VAT_10",
 	"VAT_05",
 	"VAT_07",
+	"unknown_default_open_api",
 }
 
 func (v *VatRateType) UnmarshalJSON(src []byte) error {
@@ -52,7 +54,8 @@ func (v *VatRateType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid VatRateType", value)
+	*v = VATRATETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewVatRateTypeFromValue returns a pointer to a valid VatRateType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,9 +21,10 @@ var _ MappedNullable = &GetDeliveryOptionsRequest{}
 // GetDeliveryOptionsRequest Запрос для получения вариантов доставки.  Используйте `pickupDelivery` для получения вариантов доставки самовывозом и `courierDelivery` для получения вариантов доставки курьером.
 type GetDeliveryOptionsRequest struct {
 	// Товары на складах, для которых нужно вернуть варианты доставки.  В рамках одного запроса все значения `offerId` должны быть уникальными. Не допускается передача двух объектов с одинаковым `offerId`.
-	Items           []GetDeliveryOptionsItemDTO   `json:"items"`
-	PickupDelivery  *PickupDeliveryParametersDTO  `json:"pickupDelivery,omitempty"`
-	CourierDelivery *CourierDeliveryParametersDTO `json:"courierDelivery,omitempty"`
+	Items                []GetDeliveryOptionsItemDTO   `json:"items"`
+	PickupDelivery       *PickupDeliveryParametersDTO  `json:"pickupDelivery,omitempty"`
+	CourierDelivery      *CourierDeliveryParametersDTO `json:"courierDelivery,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetDeliveryOptionsRequest GetDeliveryOptionsRequest
@@ -152,6 +152,11 @@ func (o GetDeliveryOptionsRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CourierDelivery) {
 		toSerialize["courierDelivery"] = o.CourierDelivery
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -179,15 +184,22 @@ func (o *GetDeliveryOptionsRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGetDeliveryOptionsRequest := _GetDeliveryOptionsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetDeliveryOptionsRequest)
+	err = json.Unmarshal(data, &varGetDeliveryOptionsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetDeliveryOptionsRequest(varGetDeliveryOptionsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "items")
+		delete(additionalProperties, "pickupDelivery")
+		delete(additionalProperties, "courierDelivery")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

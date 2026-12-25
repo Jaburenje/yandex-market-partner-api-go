@@ -20,14 +20,16 @@ type LogisticPointFeatureType string
 
 // List of LogisticPointFeatureType
 const (
-	LOGISTICPOINTFEATURETYPE_RETURN_ALLOWED  LogisticPointFeatureType = "RETURN_ALLOWED"
-	LOGISTICPOINTFEATURETYPE_FITTING_ALLOWED LogisticPointFeatureType = "FITTING_ALLOWED"
+	LOGISTICPOINTFEATURETYPE_RETURN_ALLOWED           LogisticPointFeatureType = "RETURN_ALLOWED"
+	LOGISTICPOINTFEATURETYPE_FITTING_ALLOWED          LogisticPointFeatureType = "FITTING_ALLOWED"
+	LOGISTICPOINTFEATURETYPE_UNKNOWN_DEFAULT_OPEN_API LogisticPointFeatureType = "unknown_default_open_api"
 )
 
 // All allowed values of LogisticPointFeatureType enum
 var AllowedLogisticPointFeatureTypeEnumValues = []LogisticPointFeatureType{
 	"RETURN_ALLOWED",
 	"FITTING_ALLOWED",
+	"unknown_default_open_api",
 }
 
 func (v *LogisticPointFeatureType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *LogisticPointFeatureType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid LogisticPointFeatureType", value)
+	*v = LOGISTICPOINTFEATURETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewLogisticPointFeatureTypeFromValue returns a pointer to a valid LogisticPointFeatureType

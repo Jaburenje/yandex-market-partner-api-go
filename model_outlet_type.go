@@ -20,10 +20,11 @@ type OutletType string
 
 // List of OutletType
 const (
-	OUTLETTYPE_DEPOT       OutletType = "DEPOT"
-	OUTLETTYPE_MIXED       OutletType = "MIXED"
-	OUTLETTYPE_RETAIL      OutletType = "RETAIL"
-	OUTLETTYPE_NOT_DEFINED OutletType = "NOT_DEFINED"
+	OUTLETTYPE_DEPOT                    OutletType = "DEPOT"
+	OUTLETTYPE_MIXED                    OutletType = "MIXED"
+	OUTLETTYPE_RETAIL                   OutletType = "RETAIL"
+	OUTLETTYPE_NOT_DEFINED              OutletType = "NOT_DEFINED"
+	OUTLETTYPE_UNKNOWN_DEFAULT_OPEN_API OutletType = "unknown_default_open_api"
 )
 
 // All allowed values of OutletType enum
@@ -32,6 +33,7 @@ var AllowedOutletTypeEnumValues = []OutletType{
 	"MIXED",
 	"RETAIL",
 	"NOT_DEFINED",
+	"unknown_default_open_api",
 }
 
 func (v *OutletType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *OutletType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OutletType", value)
+	*v = OUTLETTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOutletTypeFromValue returns a pointer to a valid OutletType

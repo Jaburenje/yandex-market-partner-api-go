@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type SuggestSizeTablesRequest struct {
 	// Идентификатор бренда: значение характеристики **Бренд** (`id: 7893318`).  Чтобы его узнать, воспользуйтесь запросом [POST v2/category/{categoryId}/parameters](../../reference/content/getCategoryContentParameters.md) — идентификатор придет в `parameters[].values[].id`.
 	VendorId *int64 `json:"vendorId,omitempty"`
 	// Идентификатор пола: значение характеристики **Пол** (`id: 14805991`).  Чтобы его узнать, воспользуйтесь запросом [POST v2/category/{categoryId}/parameters](../../reference/content/getCategoryContentParameters.md) — идентификатор придет в `parameters[].values[].id`.
-	GenderId *int64 `json:"genderId,omitempty"`
+	GenderId             *int64 `json:"genderId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SuggestSizeTablesRequest SuggestSizeTablesRequest
@@ -154,6 +154,11 @@ func (o SuggestSizeTablesRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.GenderId) {
 		toSerialize["genderId"] = o.GenderId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -181,15 +186,22 @@ func (o *SuggestSizeTablesRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varSuggestSizeTablesRequest := _SuggestSizeTablesRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSuggestSizeTablesRequest)
+	err = json.Unmarshal(data, &varSuggestSizeTablesRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SuggestSizeTablesRequest(varSuggestSizeTablesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "categoryId")
+		delete(additionalProperties, "vendorId")
+		delete(additionalProperties, "genderId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

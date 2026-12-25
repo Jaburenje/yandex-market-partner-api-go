@@ -31,9 +31,12 @@ type GetSupplyRequestsRequest struct {
 	// Подтипы заявок для фильтрации.
 	RequestSubtypes []SupplyRequestSubType `json:"requestSubtypes,omitempty"`
 	// Статусы заявок для фильтрации.
-	RequestStatuses []SupplyRequestStatusType `json:"requestStatuses,omitempty"`
-	Sorting         *SupplyRequestSortingDTO  `json:"sorting,omitempty"`
+	RequestStatuses      []SupplyRequestStatusType `json:"requestStatuses,omitempty"`
+	Sorting              *SupplyRequestSortingDTO  `json:"sorting,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetSupplyRequestsRequest GetSupplyRequestsRequest
 
 // NewGetSupplyRequestsRequest instantiates a new GetSupplyRequestsRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -333,7 +336,39 @@ func (o GetSupplyRequestsRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Sorting) {
 		toSerialize["sorting"] = o.Sorting
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetSupplyRequestsRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetSupplyRequestsRequest := _GetSupplyRequestsRequest{}
+
+	err = json.Unmarshal(data, &varGetSupplyRequestsRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetSupplyRequestsRequest(varGetSupplyRequestsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "requestIds")
+		delete(additionalProperties, "requestDateFrom")
+		delete(additionalProperties, "requestDateTo")
+		delete(additionalProperties, "requestTypes")
+		delete(additionalProperties, "requestSubtypes")
+		delete(additionalProperties, "requestStatuses")
+		delete(additionalProperties, "sorting")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetSupplyRequestsRequest struct {

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type LogisticPointScheduleDTO struct {
 	// График работы.
 	Schedule []ScheduleDayDTO `json:"schedule"`
 	// Расписание праздничных дней.
-	Holidays []string `json:"holidays,omitempty"`
+	Holidays             []string `json:"holidays,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _LogisticPointScheduleDTO LogisticPointScheduleDTO
@@ -118,6 +118,11 @@ func (o LogisticPointScheduleDTO) ToMap() (map[string]interface{}, error) {
 	if o.Holidays != nil {
 		toSerialize["holidays"] = o.Holidays
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -145,15 +150,21 @@ func (o *LogisticPointScheduleDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varLogisticPointScheduleDTO := _LogisticPointScheduleDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varLogisticPointScheduleDTO)
+	err = json.Unmarshal(data, &varLogisticPointScheduleDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = LogisticPointScheduleDTO(varLogisticPointScheduleDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "schedule")
+		delete(additionalProperties, "holidays")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

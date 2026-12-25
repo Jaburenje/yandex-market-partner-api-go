@@ -28,8 +28,11 @@ type PickupAddressDTO struct {
 	// Номер дома.
 	House *string `json:"house,omitempty"`
 	// Почтовый индекс.
-	Postcode *string `json:"postcode,omitempty"`
+	Postcode             *string `json:"postcode,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _PickupAddressDTO PickupAddressDTO
 
 // NewPickupAddressDTO instantiates a new PickupAddressDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -233,7 +236,37 @@ func (o PickupAddressDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Postcode) {
 		toSerialize["postcode"] = o.Postcode
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *PickupAddressDTO) UnmarshalJSON(data []byte) (err error) {
+	varPickupAddressDTO := _PickupAddressDTO{}
+
+	err = json.Unmarshal(data, &varPickupAddressDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PickupAddressDTO(varPickupAddressDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "country")
+		delete(additionalProperties, "city")
+		delete(additionalProperties, "street")
+		delete(additionalProperties, "house")
+		delete(additionalProperties, "postcode")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullablePickupAddressDTO struct {

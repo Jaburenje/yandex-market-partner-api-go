@@ -20,14 +20,16 @@ type OrdersStatsSubsidyOperationType string
 
 // List of OrdersStatsSubsidyOperationType
 const (
-	ORDERSSTATSSUBSIDYOPERATIONTYPE_ACCRUAL   OrdersStatsSubsidyOperationType = "ACCRUAL"
-	ORDERSSTATSSUBSIDYOPERATIONTYPE_DEDUCTION OrdersStatsSubsidyOperationType = "DEDUCTION"
+	ORDERSSTATSSUBSIDYOPERATIONTYPE_ACCRUAL                  OrdersStatsSubsidyOperationType = "ACCRUAL"
+	ORDERSSTATSSUBSIDYOPERATIONTYPE_DEDUCTION                OrdersStatsSubsidyOperationType = "DEDUCTION"
+	ORDERSSTATSSUBSIDYOPERATIONTYPE_UNKNOWN_DEFAULT_OPEN_API OrdersStatsSubsidyOperationType = "unknown_default_open_api"
 )
 
 // All allowed values of OrdersStatsSubsidyOperationType enum
 var AllowedOrdersStatsSubsidyOperationTypeEnumValues = []OrdersStatsSubsidyOperationType{
 	"ACCRUAL",
 	"DEDUCTION",
+	"unknown_default_open_api",
 }
 
 func (v *OrdersStatsSubsidyOperationType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *OrdersStatsSubsidyOperationType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrdersStatsSubsidyOperationType", value)
+	*v = ORDERSSTATSSUBSIDYOPERATIONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrdersStatsSubsidyOperationTypeFromValue returns a pointer to a valid OrdersStatsSubsidyOperationType

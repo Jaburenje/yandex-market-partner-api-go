@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &SaveSizeTablesResultDTO{}
 // SaveSizeTablesResultDTO Результаты сохранения таблиц размеров.
 type SaveSizeTablesResultDTO struct {
 	// Результаты по таблицам из запроса в том же порядке: `results[i]` относится к `sizeTables[i]`.
-	Results []SaveSizeTableResultDTO `json:"results"`
+	Results              []SaveSizeTableResultDTO `json:"results"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SaveSizeTablesResultDTO SaveSizeTablesResultDTO
@@ -80,6 +80,11 @@ func (o SaveSizeTablesResultDTO) MarshalJSON() ([]byte, error) {
 func (o SaveSizeTablesResultDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["results"] = o.Results
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *SaveSizeTablesResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSaveSizeTablesResultDTO := _SaveSizeTablesResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSaveSizeTablesResultDTO)
+	err = json.Unmarshal(data, &varSaveSizeTablesResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SaveSizeTablesResultDTO(varSaveSizeTablesResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "results")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

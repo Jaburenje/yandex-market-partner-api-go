@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type EnrichedOrderBoxLayoutDTO struct {
 	// Список товаров в коробке.  Если в коробке едет часть большого товара, в списке может быть только один пункт.
 	Items []OrderBoxLayoutItemDTO `json:"items"`
 	// Идентификатор коробки.
-	BoxId *int64 `json:"boxId,omitempty"`
+	BoxId                *int64 `json:"boxId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _EnrichedOrderBoxLayoutDTO EnrichedOrderBoxLayoutDTO
@@ -117,6 +117,11 @@ func (o EnrichedOrderBoxLayoutDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BoxId) {
 		toSerialize["boxId"] = o.BoxId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -144,15 +149,21 @@ func (o *EnrichedOrderBoxLayoutDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varEnrichedOrderBoxLayoutDTO := _EnrichedOrderBoxLayoutDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varEnrichedOrderBoxLayoutDTO)
+	err = json.Unmarshal(data, &varEnrichedOrderBoxLayoutDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = EnrichedOrderBoxLayoutDTO(varEnrichedOrderBoxLayoutDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "items")
+		delete(additionalProperties, "boxId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

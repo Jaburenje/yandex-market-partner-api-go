@@ -20,9 +20,10 @@ type SupplyRequestLocationType string
 
 // List of SupplyRequestLocationType
 const (
-	SUPPLYREQUESTLOCATIONTYPE_FULFILLMENT  SupplyRequestLocationType = "FULFILLMENT"
-	SUPPLYREQUESTLOCATIONTYPE_XDOC         SupplyRequestLocationType = "XDOC"
-	SUPPLYREQUESTLOCATIONTYPE_PICKUP_POINT SupplyRequestLocationType = "PICKUP_POINT"
+	SUPPLYREQUESTLOCATIONTYPE_FULFILLMENT              SupplyRequestLocationType = "FULFILLMENT"
+	SUPPLYREQUESTLOCATIONTYPE_XDOC                     SupplyRequestLocationType = "XDOC"
+	SUPPLYREQUESTLOCATIONTYPE_PICKUP_POINT             SupplyRequestLocationType = "PICKUP_POINT"
+	SUPPLYREQUESTLOCATIONTYPE_UNKNOWN_DEFAULT_OPEN_API SupplyRequestLocationType = "unknown_default_open_api"
 )
 
 // All allowed values of SupplyRequestLocationType enum
@@ -30,6 +31,7 @@ var AllowedSupplyRequestLocationTypeEnumValues = []SupplyRequestLocationType{
 	"FULFILLMENT",
 	"XDOC",
 	"PICKUP_POINT",
+	"unknown_default_open_api",
 }
 
 func (v *SupplyRequestLocationType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *SupplyRequestLocationType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid SupplyRequestLocationType", value)
+	*v = SUPPLYREQUESTLOCATIONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewSupplyRequestLocationTypeFromValue returns a pointer to a valid SupplyRequestLocationType

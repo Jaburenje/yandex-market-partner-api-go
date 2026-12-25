@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,9 +20,10 @@ var _ MappedNullable = &OrderStatusChangeDTO{}
 
 // OrderStatusChangeDTO Заказ.
 type OrderStatusChangeDTO struct {
-	Status    OrderStatusType               `json:"status"`
-	Substatus *OrderSubstatusType           `json:"substatus,omitempty"`
-	Delivery  *OrderStatusChangeDeliveryDTO `json:"delivery,omitempty"`
+	Status               OrderStatusType               `json:"status"`
+	Substatus            *OrderSubstatusType           `json:"substatus,omitempty"`
+	Delivery             *OrderStatusChangeDeliveryDTO `json:"delivery,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderStatusChangeDTO OrderStatusChangeDTO
@@ -151,6 +151,11 @@ func (o OrderStatusChangeDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Delivery) {
 		toSerialize["delivery"] = o.Delivery
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -178,15 +183,22 @@ func (o *OrderStatusChangeDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderStatusChangeDTO := _OrderStatusChangeDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderStatusChangeDTO)
+	err = json.Unmarshal(data, &varOrderStatusChangeDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderStatusChangeDTO(varOrderStatusChangeDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "substatus")
+		delete(additionalProperties, "delivery")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

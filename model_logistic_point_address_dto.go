@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -39,7 +38,8 @@ type LogisticPointAddressDTO struct {
 	// Порядковый номер километра, на котором располагается пункт выдачи.  Указывается, если в адресе нет улицы.
 	Km *int32 `json:"km,omitempty"`
 	// Дополнительная информация.
-	Additional *string `json:"additional,omitempty"`
+	Additional           *string `json:"additional,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _LogisticPointAddressDTO LogisticPointAddressDTO
@@ -394,6 +394,11 @@ func (o LogisticPointAddressDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Additional) {
 		toSerialize["additional"] = o.Additional
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -423,15 +428,29 @@ func (o *LogisticPointAddressDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varLogisticPointAddressDTO := _LogisticPointAddressDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varLogisticPointAddressDTO)
+	err = json.Unmarshal(data, &varLogisticPointAddressDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = LogisticPointAddressDTO(varLogisticPointAddressDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "fullAddress")
+		delete(additionalProperties, "gps")
+		delete(additionalProperties, "regionId")
+		delete(additionalProperties, "city")
+		delete(additionalProperties, "street")
+		delete(additionalProperties, "house")
+		delete(additionalProperties, "building")
+		delete(additionalProperties, "block")
+		delete(additionalProperties, "km")
+		delete(additionalProperties, "additional")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

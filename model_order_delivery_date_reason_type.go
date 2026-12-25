@@ -22,12 +22,14 @@ type OrderDeliveryDateReasonType string
 const (
 	ORDERDELIVERYDATEREASONTYPE_USER_MOVED_DELIVERY_DATES    OrderDeliveryDateReasonType = "USER_MOVED_DELIVERY_DATES"
 	ORDERDELIVERYDATEREASONTYPE_PARTNER_MOVED_DELIVERY_DATES OrderDeliveryDateReasonType = "PARTNER_MOVED_DELIVERY_DATES"
+	ORDERDELIVERYDATEREASONTYPE_UNKNOWN_DEFAULT_OPEN_API     OrderDeliveryDateReasonType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderDeliveryDateReasonType enum
 var AllowedOrderDeliveryDateReasonTypeEnumValues = []OrderDeliveryDateReasonType{
 	"USER_MOVED_DELIVERY_DATES",
 	"PARTNER_MOVED_DELIVERY_DATES",
+	"unknown_default_open_api",
 }
 
 func (v *OrderDeliveryDateReasonType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *OrderDeliveryDateReasonType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderDeliveryDateReasonType", value)
+	*v = ORDERDELIVERYDATEREASONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderDeliveryDateReasonTypeFromValue returns a pointer to a valid OrderDeliveryDateReasonType

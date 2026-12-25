@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetBidsInfoResponse{}
 
 // GetBidsInfoResponse description.
 type GetBidsInfoResponse struct {
-	Status ApiResponseStatusType   `json:"status"`
-	Result *GetBidsInfoResponseDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType   `json:"status"`
+	Result               *GetBidsInfoResponseDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetBidsInfoResponse GetBidsInfoResponse
@@ -115,6 +115,11 @@ func (o GetBidsInfoResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *GetBidsInfoResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetBidsInfoResponse := _GetBidsInfoResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetBidsInfoResponse)
+	err = json.Unmarshal(data, &varGetBidsInfoResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetBidsInfoResponse(varGetBidsInfoResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

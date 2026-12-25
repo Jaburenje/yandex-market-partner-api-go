@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type UpdateGoodsFeedbackCommentDTO struct {
 	// Идентификатор родительского комментария, на который нужно ответить.
 	ParentId *int64 `json:"parentId,omitempty"`
 	// Текст комментария.  Не должен содержать контакты магазина и ссылки на сайты, кроме Маркета.
-	Text string `json:"text"`
+	Text                 string `json:"text"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateGoodsFeedbackCommentDTO UpdateGoodsFeedbackCommentDTO
@@ -154,6 +154,11 @@ func (o UpdateGoodsFeedbackCommentDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["parentId"] = o.ParentId
 	}
 	toSerialize["text"] = o.Text
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -181,15 +186,22 @@ func (o *UpdateGoodsFeedbackCommentDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateGoodsFeedbackCommentDTO := _UpdateGoodsFeedbackCommentDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateGoodsFeedbackCommentDTO)
+	err = json.Unmarshal(data, &varUpdateGoodsFeedbackCommentDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateGoodsFeedbackCommentDTO(varUpdateGoodsFeedbackCommentDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "parentId")
+		delete(additionalProperties, "text")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

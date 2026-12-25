@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -82,7 +81,8 @@ type UpdateOfferDTO struct {
 	// Deprecated
 	FirstVideoAsCover *bool `json:"firstVideoAsCover,omitempty"`
 	// Параметры, которые вы ранее передали в `UpdateOfferDTO`, а теперь хотите удалить.  Если передать `adult`, `downloadable` и `firstVideoAsCover`, они не удалятся — их значение изменится на `false`.  Можно передать сразу несколько значений.  Не используйте вместе с соответствующим параметром в `UpdateOfferDTO`. Это приведет к ошибке `400`.
-	DeleteParameters []DeleteOfferParameterType `json:"deleteParameters,omitempty"`
+	DeleteParameters     []DeleteOfferParameterType `json:"deleteParameters,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateOfferDTO UpdateOfferDTO
@@ -1318,6 +1318,11 @@ func (o UpdateOfferDTO) ToMap() (map[string]interface{}, error) {
 	if o.DeleteParameters != nil {
 		toSerialize["deleteParameters"] = o.DeleteParameters
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -1345,15 +1350,53 @@ func (o *UpdateOfferDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateOfferDTO := _UpdateOfferDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateOfferDTO)
+	err = json.Unmarshal(data, &varUpdateOfferDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateOfferDTO(varUpdateOfferDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "marketCategoryId")
+		delete(additionalProperties, "category")
+		delete(additionalProperties, "pictures")
+		delete(additionalProperties, "videos")
+		delete(additionalProperties, "manuals")
+		delete(additionalProperties, "vendor")
+		delete(additionalProperties, "barcodes")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "manufacturerCountries")
+		delete(additionalProperties, "weightDimensions")
+		delete(additionalProperties, "vendorCode")
+		delete(additionalProperties, "tags")
+		delete(additionalProperties, "shelfLife")
+		delete(additionalProperties, "lifeTime")
+		delete(additionalProperties, "guaranteePeriod")
+		delete(additionalProperties, "customsCommodityCode")
+		delete(additionalProperties, "commodityCodes")
+		delete(additionalProperties, "certificates")
+		delete(additionalProperties, "boxCount")
+		delete(additionalProperties, "condition")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "downloadable")
+		delete(additionalProperties, "adult")
+		delete(additionalProperties, "markingDeclared")
+		delete(additionalProperties, "age")
+		delete(additionalProperties, "params")
+		delete(additionalProperties, "parameterValues")
+		delete(additionalProperties, "basicPrice")
+		delete(additionalProperties, "purchasePrice")
+		delete(additionalProperties, "additionalExpenses")
+		delete(additionalProperties, "firstVideoAsCover")
+		delete(additionalProperties, "deleteParameters")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &CancelReturnRequest{}
 // CancelReturnRequest struct for CancelReturnRequest
 type CancelReturnRequest struct {
 	// Идентификатор возврата.
-	ReturnId int64 `json:"returnId"`
+	ReturnId             int64 `json:"returnId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CancelReturnRequest CancelReturnRequest
@@ -80,6 +80,11 @@ func (o CancelReturnRequest) MarshalJSON() ([]byte, error) {
 func (o CancelReturnRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["returnId"] = o.ReturnId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *CancelReturnRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varCancelReturnRequest := _CancelReturnRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCancelReturnRequest)
+	err = json.Unmarshal(data, &varCancelReturnRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CancelReturnRequest(varCancelReturnRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "returnId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

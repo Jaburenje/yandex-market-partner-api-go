@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GetSupplyRequestDocumentsRequest{}
 // GetSupplyRequestDocumentsRequest struct for GetSupplyRequestDocumentsRequest
 type GetSupplyRequestDocumentsRequest struct {
 	// Идентификатор заявки.  {% note warning \"Используется только в API\" %}  По нему не получится найти заявки в кабинете продавца на Маркете. Для этого используйте `marketplaceRequestId` или `warehouseRequestId`.  {% endnote %}
-	RequestId int64 `json:"requestId"`
+	RequestId            int64 `json:"requestId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetSupplyRequestDocumentsRequest GetSupplyRequestDocumentsRequest
@@ -80,6 +80,11 @@ func (o GetSupplyRequestDocumentsRequest) MarshalJSON() ([]byte, error) {
 func (o GetSupplyRequestDocumentsRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["requestId"] = o.RequestId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GetSupplyRequestDocumentsRequest) UnmarshalJSON(data []byte) (err error
 
 	varGetSupplyRequestDocumentsRequest := _GetSupplyRequestDocumentsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetSupplyRequestDocumentsRequest)
+	err = json.Unmarshal(data, &varGetSupplyRequestDocumentsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetSupplyRequestDocumentsRequest(varGetSupplyRequestDocumentsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "requestId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

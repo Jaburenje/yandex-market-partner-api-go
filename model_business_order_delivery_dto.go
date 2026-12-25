@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -44,8 +43,9 @@ type BusinessOrderDeliveryDTO struct {
 	// **Только для модели LaaS**  Штрихкод получения заказа на ПВЗ.
 	ReceiveBarcode *string `json:"receiveBarcode,omitempty"`
 	// **Только для модели LaaS**  Код получения заказа на ПВЗ.
-	ReceiveCode  *string                         `json:"receiveCode,omitempty"`
-	DigitalGoods *DigitalGoodsDeliveryDetailsDTO `json:"digitalGoods,omitempty"`
+	ReceiveCode          *string                         `json:"receiveCode,omitempty"`
+	DigitalGoods         *DigitalGoodsDeliveryDetailsDTO `json:"digitalGoods,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BusinessOrderDeliveryDTO BusinessOrderDeliveryDTO
@@ -638,6 +638,11 @@ func (o BusinessOrderDeliveryDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DigitalGoods) {
 		toSerialize["digitalGoods"] = o.DigitalGoods
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -668,15 +673,36 @@ func (o *BusinessOrderDeliveryDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varBusinessOrderDeliveryDTO := _BusinessOrderDeliveryDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBusinessOrderDeliveryDTO)
+	err = json.Unmarshal(data, &varBusinessOrderDeliveryDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BusinessOrderDeliveryDTO(varBusinessOrderDeliveryDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "serviceName")
+		delete(additionalProperties, "deliveryServiceId")
+		delete(additionalProperties, "warehouseId")
+		delete(additionalProperties, "deliveryPartnerType")
+		delete(additionalProperties, "dispatchType")
+		delete(additionalProperties, "dates")
+		delete(additionalProperties, "shipment")
+		delete(additionalProperties, "courier")
+		delete(additionalProperties, "pickup")
+		delete(additionalProperties, "transfer")
+		delete(additionalProperties, "boxesLayout")
+		delete(additionalProperties, "tracks")
+		delete(additionalProperties, "estimated")
+		delete(additionalProperties, "receiveBarcode")
+		delete(additionalProperties, "receiveCode")
+		delete(additionalProperties, "digitalGoods")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,8 +27,9 @@ type OrderBuyerBasicInfoDTO struct {
 	// Имя.
 	FirstName *string `json:"firstName,omitempty"`
 	// Отчество.
-	MiddleName *string        `json:"middleName,omitempty"`
-	Type       OrderBuyerType `json:"type"`
+	MiddleName           *string        `json:"middleName,omitempty"`
+	Type                 OrderBuyerType `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderBuyerBasicInfoDTO OrderBuyerBasicInfoDTO
@@ -227,6 +227,11 @@ func (o OrderBuyerBasicInfoDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["middleName"] = o.MiddleName
 	}
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -254,15 +259,24 @@ func (o *OrderBuyerBasicInfoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderBuyerBasicInfoDTO := _OrderBuyerBasicInfoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderBuyerBasicInfoDTO)
+	err = json.Unmarshal(data, &varOrderBuyerBasicInfoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderBuyerBasicInfoDTO(varOrderBuyerBasicInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "lastName")
+		delete(additionalProperties, "firstName")
+		delete(additionalProperties, "middleName")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

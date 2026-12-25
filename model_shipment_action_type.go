@@ -26,6 +26,7 @@ const (
 	SHIPMENTACTIONTYPE_DOWNLOAD_DISCREPANCY_ACT        ShipmentActionType = "DOWNLOAD_DISCREPANCY_ACT"
 	SHIPMENTACTIONTYPE_DOWNLOAD_TRANSPORTATION_WAYBILL ShipmentActionType = "DOWNLOAD_TRANSPORTATION_WAYBILL"
 	SHIPMENTACTIONTYPE_CHANGE_PALLETS_COUNT            ShipmentActionType = "CHANGE_PALLETS_COUNT"
+	SHIPMENTACTIONTYPE_UNKNOWN_DEFAULT_OPEN_API        ShipmentActionType = "unknown_default_open_api"
 )
 
 // All allowed values of ShipmentActionType enum
@@ -36,6 +37,7 @@ var AllowedShipmentActionTypeEnumValues = []ShipmentActionType{
 	"DOWNLOAD_DISCREPANCY_ACT",
 	"DOWNLOAD_TRANSPORTATION_WAYBILL",
 	"CHANGE_PALLETS_COUNT",
+	"unknown_default_open_api",
 }
 
 func (v *ShipmentActionType) UnmarshalJSON(src []byte) error {
@@ -52,7 +54,8 @@ func (v *ShipmentActionType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ShipmentActionType", value)
+	*v = SHIPMENTACTIONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewShipmentActionTypeFromValue returns a pointer to a valid ShipmentActionType

@@ -29,6 +29,7 @@ const (
 	OFFERCARDSTATUSTYPE_NO_CARD_ERRORS                 OfferCardStatusType = "NO_CARD_ERRORS"
 	OFFERCARDSTATUSTYPE_NO_CARD_PROCESSING             OfferCardStatusType = "NO_CARD_PROCESSING"
 	OFFERCARDSTATUSTYPE_NO_CARD_ADD_TO_CAMPAIGN        OfferCardStatusType = "NO_CARD_ADD_TO_CAMPAIGN"
+	OFFERCARDSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API       OfferCardStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of OfferCardStatusType enum
@@ -42,6 +43,7 @@ var AllowedOfferCardStatusTypeEnumValues = []OfferCardStatusType{
 	"NO_CARD_ERRORS",
 	"NO_CARD_PROCESSING",
 	"NO_CARD_ADD_TO_CAMPAIGN",
+	"unknown_default_open_api",
 }
 
 func (v *OfferCardStatusType) UnmarshalJSON(src []byte) error {
@@ -58,7 +60,8 @@ func (v *OfferCardStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OfferCardStatusType", value)
+	*v = OFFERCARDSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOfferCardStatusTypeFromValue returns a pointer to a valid OfferCardStatusType

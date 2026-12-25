@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -46,7 +45,8 @@ type ParcelBoxLabelDTO struct {
 	// Адрес получателя.
 	DeliveryAddress *string `json:"deliveryAddress,omitempty"`
 	// Дата отгрузки в формате `dd.MM.yyyy`.
-	ShipmentDate *string `json:"shipmentDate,omitempty"`
+	ShipmentDate         *string `json:"shipmentDate,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ParcelBoxLabelDTO ParcelBoxLabelDTO
@@ -437,6 +437,11 @@ func (o ParcelBoxLabelDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ShipmentDate) {
 		toSerialize["shipmentDate"] = o.ShipmentDate
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -474,15 +479,32 @@ func (o *ParcelBoxLabelDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varParcelBoxLabelDTO := _ParcelBoxLabelDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varParcelBoxLabelDTO)
+	err = json.Unmarshal(data, &varParcelBoxLabelDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ParcelBoxLabelDTO(varParcelBoxLabelDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "supplierName")
+		delete(additionalProperties, "deliveryServiceName")
+		delete(additionalProperties, "orderId")
+		delete(additionalProperties, "orderNum")
+		delete(additionalProperties, "recipientName")
+		delete(additionalProperties, "boxId")
+		delete(additionalProperties, "fulfilmentId")
+		delete(additionalProperties, "place")
+		delete(additionalProperties, "weight")
+		delete(additionalProperties, "deliveryServiceId")
+		delete(additionalProperties, "deliveryAddress")
+		delete(additionalProperties, "shipmentDate")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

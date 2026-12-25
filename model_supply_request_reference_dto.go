@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &SupplyRequestReferenceDTO{}
 
 // SupplyRequestReferenceDTO Информация о связанных заявках.
 type SupplyRequestReferenceDTO struct {
-	Id   SupplyRequestIdDTO         `json:"id"`
-	Type SupplyRequestReferenceType `json:"type"`
+	Id                   SupplyRequestIdDTO         `json:"id"`
+	Type                 SupplyRequestReferenceType `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SupplyRequestReferenceDTO SupplyRequestReferenceDTO
@@ -106,6 +106,11 @@ func (o SupplyRequestReferenceDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *SupplyRequestReferenceDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSupplyRequestReferenceDTO := _SupplyRequestReferenceDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSupplyRequestReferenceDTO)
+	err = json.Unmarshal(data, &varSupplyRequestReferenceDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SupplyRequestReferenceDTO(varSupplyRequestReferenceDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

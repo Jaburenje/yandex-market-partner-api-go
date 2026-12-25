@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &CountryDTO{}
 type CountryDTO struct {
 	Region RegionDTO `json:"region"`
 	// Страна производства в формате ISO 3166-1 alpha-2. [Как получить](../../reference/regions/getRegionsCodes.md)
-	CountryCode string `json:"countryCode" validate:"regexp=^[A-Z]{2}$"`
+	CountryCode          string `json:"countryCode" validate:"regexp=^[A-Z]{2}$"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CountryDTO CountryDTO
@@ -107,6 +107,11 @@ func (o CountryDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["region"] = o.Region
 	toSerialize["countryCode"] = o.CountryCode
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *CountryDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCountryDTO := _CountryDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCountryDTO)
+	err = json.Unmarshal(data, &varCountryDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CountryDTO(varCountryDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "region")
+		delete(additionalProperties, "countryCode")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

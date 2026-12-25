@@ -32,8 +32,11 @@ type GetOrdersStatsRequest struct {
 	// Список статусов заказов.
 	Statuses []OrderStatsStatusType `json:"statuses,omitempty"`
 	// Фильтр для получения заказов, в которых есть хотя бы один товар с кодом идентификации в системе [«Честный ЗНАК»](https://честныйзнак.рф/) или [«ASL BELGISI»](https://aslbelgisi.uz) (для продавцов :no-translate[Market Yandex Go]):  * `true` — да. * `false` — нет. Такие коды присваиваются товарам, которые подлежат маркировке и относятся к определенным категориям.
-	HasCis *bool `json:"hasCis,omitempty"`
+	HasCis               *bool `json:"hasCis,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetOrdersStatsRequest GetOrdersStatsRequest
 
 // NewGetOrdersStatsRequest instantiates a new GetOrdersStatsRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -309,7 +312,39 @@ func (o GetOrdersStatsRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.HasCis) {
 		toSerialize["hasCis"] = o.HasCis
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetOrdersStatsRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetOrdersStatsRequest := _GetOrdersStatsRequest{}
+
+	err = json.Unmarshal(data, &varGetOrdersStatsRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetOrdersStatsRequest(varGetOrdersStatsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		delete(additionalProperties, "updateFrom")
+		delete(additionalProperties, "updateTo")
+		delete(additionalProperties, "orders")
+		delete(additionalProperties, "statuses")
+		delete(additionalProperties, "hasCis")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetOrdersStatsRequest struct {

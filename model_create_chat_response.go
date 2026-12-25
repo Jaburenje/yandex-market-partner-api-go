@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &CreateChatResponse{}
 
 // CreateChatResponse Результат создания чата.
 type CreateChatResponse struct {
-	Status ApiResponseStatusType `json:"status"`
-	Result *CreateChatResultDTO  `json:"result,omitempty"`
+	Status               ApiResponseStatusType `json:"status"`
+	Result               *CreateChatResultDTO  `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateChatResponse CreateChatResponse
@@ -115,6 +115,11 @@ func (o CreateChatResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *CreateChatResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateChatResponse := _CreateChatResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateChatResponse)
+	err = json.Unmarshal(data, &varCreateChatResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateChatResponse(varCreateChatResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -20,12 +20,13 @@ type TurnoverType string
 
 // List of TurnoverType
 const (
-	TURNOVERTYPE_LOW        TurnoverType = "LOW"
-	TURNOVERTYPE_ALMOST_LOW TurnoverType = "ALMOST_LOW"
-	TURNOVERTYPE_HIGH       TurnoverType = "HIGH"
-	TURNOVERTYPE_VERY_HIGH  TurnoverType = "VERY_HIGH"
-	TURNOVERTYPE_NO_SALES   TurnoverType = "NO_SALES"
-	TURNOVERTYPE_FREE_STORE TurnoverType = "FREE_STORE"
+	TURNOVERTYPE_LOW                      TurnoverType = "LOW"
+	TURNOVERTYPE_ALMOST_LOW               TurnoverType = "ALMOST_LOW"
+	TURNOVERTYPE_HIGH                     TurnoverType = "HIGH"
+	TURNOVERTYPE_VERY_HIGH                TurnoverType = "VERY_HIGH"
+	TURNOVERTYPE_NO_SALES                 TurnoverType = "NO_SALES"
+	TURNOVERTYPE_FREE_STORE               TurnoverType = "FREE_STORE"
+	TURNOVERTYPE_UNKNOWN_DEFAULT_OPEN_API TurnoverType = "unknown_default_open_api"
 )
 
 // All allowed values of TurnoverType enum
@@ -36,6 +37,7 @@ var AllowedTurnoverTypeEnumValues = []TurnoverType{
 	"VERY_HIGH",
 	"NO_SALES",
 	"FREE_STORE",
+	"unknown_default_open_api",
 }
 
 func (v *TurnoverType) UnmarshalJSON(src []byte) error {
@@ -52,7 +54,8 @@ func (v *TurnoverType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid TurnoverType", value)
+	*v = TURNOVERTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewTurnoverTypeFromValue returns a pointer to a valid TurnoverType

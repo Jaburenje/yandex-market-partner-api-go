@@ -27,6 +27,7 @@ const (
 	RETURNREQUESTDECISIONREASONTYPE_PRODUCT_APPEARANCE_COMPROMISED           ReturnRequestDecisionReasonType = "PRODUCT_APPEARANCE_COMPROMISED"
 	RETURNREQUESTDECISIONREASONTYPE_WARRANTY_TERMS_VIOLATED                  ReturnRequestDecisionReasonType = "WARRANTY_TERMS_VIOLATED"
 	RETURNREQUESTDECISIONREASONTYPE_DEVICE_ACTIVATED                         ReturnRequestDecisionReasonType = "DEVICE_ACTIVATED"
+	RETURNREQUESTDECISIONREASONTYPE_UNKNOWN_DEFAULT_OPEN_API                 ReturnRequestDecisionReasonType = "unknown_default_open_api"
 )
 
 // All allowed values of ReturnRequestDecisionReasonType enum
@@ -38,6 +39,7 @@ var AllowedReturnRequestDecisionReasonTypeEnumValues = []ReturnRequestDecisionRe
 	"PRODUCT_APPEARANCE_COMPROMISED",
 	"WARRANTY_TERMS_VIOLATED",
 	"DEVICE_ACTIVATED",
+	"unknown_default_open_api",
 }
 
 func (v *ReturnRequestDecisionReasonType) UnmarshalJSON(src []byte) error {
@@ -54,7 +56,8 @@ func (v *ReturnRequestDecisionReasonType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ReturnRequestDecisionReasonType", value)
+	*v = RETURNREQUESTDECISIONREASONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewReturnRequestDecisionReasonTypeFromValue returns a pointer to a valid ReturnRequestDecisionReasonType

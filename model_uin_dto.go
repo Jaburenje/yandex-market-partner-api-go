@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,9 +21,10 @@ var _ MappedNullable = &UinDTO{}
 // UinDTO Статус проверки и :no-translate[УИН].
 type UinDTO struct {
 	// УИН товара.
-	Value     string            `json:"value"`
-	Status    UinStatusType     `json:"status"`
-	Substatus *UinSubstatusType `json:"substatus,omitempty"`
+	Value                string            `json:"value"`
+	Status               UinStatusType     `json:"status"`
+	Substatus            *UinSubstatusType `json:"substatus,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UinDTO UinDTO
@@ -143,6 +143,11 @@ func (o UinDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Substatus) {
 		toSerialize["substatus"] = o.Substatus
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -171,15 +176,22 @@ func (o *UinDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varUinDTO := _UinDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUinDTO)
+	err = json.Unmarshal(data, &varUinDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UinDTO(varUinDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "substatus")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

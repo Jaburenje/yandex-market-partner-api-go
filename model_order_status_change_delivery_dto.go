@@ -19,8 +19,11 @@ var _ MappedNullable = &OrderStatusChangeDeliveryDTO{}
 
 // OrderStatusChangeDeliveryDTO Информация о доставке.
 type OrderStatusChangeDeliveryDTO struct {
-	Dates *OrderStatusChangeDeliveryDatesDTO `json:"dates,omitempty"`
+	Dates                *OrderStatusChangeDeliveryDatesDTO `json:"dates,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrderStatusChangeDeliveryDTO OrderStatusChangeDeliveryDTO
 
 // NewOrderStatusChangeDeliveryDTO instantiates a new OrderStatusChangeDeliveryDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o OrderStatusChangeDeliveryDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Dates) {
 		toSerialize["dates"] = o.Dates
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrderStatusChangeDeliveryDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrderStatusChangeDeliveryDTO := _OrderStatusChangeDeliveryDTO{}
+
+	err = json.Unmarshal(data, &varOrderStatusChangeDeliveryDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrderStatusChangeDeliveryDTO(varOrderStatusChangeDeliveryDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "dates")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrderStatusChangeDeliveryDTO struct {

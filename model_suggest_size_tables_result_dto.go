@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,8 +23,9 @@ type SuggestSizeTablesResultDTO struct {
 	// Идентификатор размерной характеристики категории. Отсутствует, если у категории нет размерной характеристики — тогда и таблиц нет.
 	SizeParameterId *int64 `json:"sizeParameterId,omitempty"`
 	// Подходящие таблицы размеров: сначала созданные бизнесом, затем брендовые, затем стандартные; внутри каждой группы — по убыванию идентификатора.
-	SizeTables []SizeTableDTO                    `json:"sizeTables"`
-	Paging     PackagingForwardScrollingPagerDTO `json:"paging"`
+	SizeTables           []SizeTableDTO                    `json:"sizeTables"`
+	Paging               PackagingForwardScrollingPagerDTO `json:"paging"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SuggestSizeTablesResultDTO SuggestSizeTablesResultDTO
@@ -144,6 +144,11 @@ func (o SuggestSizeTablesResultDTO) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["sizeTables"] = o.SizeTables
 	toSerialize["paging"] = o.Paging
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -172,15 +177,22 @@ func (o *SuggestSizeTablesResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSuggestSizeTablesResultDTO := _SuggestSizeTablesResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSuggestSizeTablesResultDTO)
+	err = json.Unmarshal(data, &varSuggestSizeTablesResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SuggestSizeTablesResultDTO(varSuggestSizeTablesResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sizeParameterId")
+		delete(additionalProperties, "sizeTables")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

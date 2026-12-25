@@ -20,8 +20,11 @@ var _ MappedNullable = &DeleteCampaignOffersDTO{}
 // DeleteCampaignOffersDTO Список товаров, которые не удалось удалить, потому что они не найдены или хранятся на складе Маркета.
 type DeleteCampaignOffersDTO struct {
 	// Список SKU.
-	NotDeletedOfferIds []string `json:"notDeletedOfferIds,omitempty"`
+	NotDeletedOfferIds   []string `json:"notDeletedOfferIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _DeleteCampaignOffersDTO DeleteCampaignOffersDTO
 
 // NewDeleteCampaignOffersDTO instantiates a new DeleteCampaignOffersDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -86,7 +89,33 @@ func (o DeleteCampaignOffersDTO) ToMap() (map[string]interface{}, error) {
 	if o.NotDeletedOfferIds != nil {
 		toSerialize["notDeletedOfferIds"] = o.NotDeletedOfferIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *DeleteCampaignOffersDTO) UnmarshalJSON(data []byte) (err error) {
+	varDeleteCampaignOffersDTO := _DeleteCampaignOffersDTO{}
+
+	err = json.Unmarshal(data, &varDeleteCampaignOffersDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = DeleteCampaignOffersDTO(varDeleteCampaignOffersDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "notDeletedOfferIds")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableDeleteCampaignOffersDTO struct {

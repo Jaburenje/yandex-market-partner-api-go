@@ -20,14 +20,16 @@ type StatisticsAttributionType string
 
 // List of StatisticsAttributionType
 const (
-	STATISTICSATTRIBUTIONTYPE_CLICKS StatisticsAttributionType = "CLICKS"
-	STATISTICSATTRIBUTIONTYPE_SHOWS  StatisticsAttributionType = "SHOWS"
+	STATISTICSATTRIBUTIONTYPE_CLICKS                   StatisticsAttributionType = "CLICKS"
+	STATISTICSATTRIBUTIONTYPE_SHOWS                    StatisticsAttributionType = "SHOWS"
+	STATISTICSATTRIBUTIONTYPE_UNKNOWN_DEFAULT_OPEN_API StatisticsAttributionType = "unknown_default_open_api"
 )
 
 // All allowed values of StatisticsAttributionType enum
 var AllowedStatisticsAttributionTypeEnumValues = []StatisticsAttributionType{
 	"CLICKS",
 	"SHOWS",
+	"unknown_default_open_api",
 }
 
 func (v *StatisticsAttributionType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *StatisticsAttributionType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid StatisticsAttributionType", value)
+	*v = STATISTICSATTRIBUTIONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewStatisticsAttributionTypeFromValue returns a pointer to a valid StatisticsAttributionType

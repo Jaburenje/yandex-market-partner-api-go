@@ -20,9 +20,10 @@ type MechanicsType string
 
 // List of MechanicsType
 const (
-	MECHANICSTYPE_DIRECT_DISCOUNT  MechanicsType = "DIRECT_DISCOUNT"
-	MECHANICSTYPE_BLUE_FLASH       MechanicsType = "BLUE_FLASH"
-	MECHANICSTYPE_MARKET_PROMOCODE MechanicsType = "MARKET_PROMOCODE"
+	MECHANICSTYPE_DIRECT_DISCOUNT          MechanicsType = "DIRECT_DISCOUNT"
+	MECHANICSTYPE_BLUE_FLASH               MechanicsType = "BLUE_FLASH"
+	MECHANICSTYPE_MARKET_PROMOCODE         MechanicsType = "MARKET_PROMOCODE"
+	MECHANICSTYPE_UNKNOWN_DEFAULT_OPEN_API MechanicsType = "unknown_default_open_api"
 )
 
 // All allowed values of MechanicsType enum
@@ -30,6 +31,7 @@ var AllowedMechanicsTypeEnumValues = []MechanicsType{
 	"DIRECT_DISCOUNT",
 	"BLUE_FLASH",
 	"MARKET_PROMOCODE",
+	"unknown_default_open_api",
 }
 
 func (v *MechanicsType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *MechanicsType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid MechanicsType", value)
+	*v = MECHANICSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewMechanicsTypeFromValue returns a pointer to a valid MechanicsType

@@ -19,8 +19,11 @@ var _ MappedNullable = &GetCategoriesRequest{}
 
 // GetCategoriesRequest Параметры запроса категорий.
 type GetCategoriesRequest struct {
-	Language *LanguageType `json:"language,omitempty"`
+	Language             *LanguageType `json:"language,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetCategoriesRequest GetCategoriesRequest
 
 // NewGetCategoriesRequest instantiates a new GetCategoriesRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o GetCategoriesRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Language) {
 		toSerialize["language"] = o.Language
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetCategoriesRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetCategoriesRequest := _GetCategoriesRequest{}
+
+	err = json.Unmarshal(data, &varGetCategoriesRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetCategoriesRequest(varGetCategoriesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "language")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetCategoriesRequest struct {

@@ -43,6 +43,7 @@ const (
 	SUPPLYREQUESTDOCUMENTTYPE_REPORT_OF_WITHDRAW_WITH_CISES        SupplyRequestDocumentType = "REPORT_OF_WITHDRAW_WITH_CISES"
 	SUPPLYREQUESTDOCUMENTTYPE_SECONDARY_ACCEPTANCE_CISES           SupplyRequestDocumentType = "SECONDARY_ACCEPTANCE_CISES"
 	SUPPLYREQUESTDOCUMENTTYPE_RNPT_FACT                            SupplyRequestDocumentType = "RNPT_FACT"
+	SUPPLYREQUESTDOCUMENTTYPE_UNKNOWN_DEFAULT_OPEN_API             SupplyRequestDocumentType = "unknown_default_open_api"
 )
 
 // All allowed values of SupplyRequestDocumentType enum
@@ -70,6 +71,7 @@ var AllowedSupplyRequestDocumentTypeEnumValues = []SupplyRequestDocumentType{
 	"REPORT_OF_WITHDRAW_WITH_CISES",
 	"SECONDARY_ACCEPTANCE_CISES",
 	"RNPT_FACT",
+	"unknown_default_open_api",
 }
 
 func (v *SupplyRequestDocumentType) UnmarshalJSON(src []byte) error {
@@ -86,7 +88,8 @@ func (v *SupplyRequestDocumentType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid SupplyRequestDocumentType", value)
+	*v = SUPPLYREQUESTDOCUMENTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewSupplyRequestDocumentTypeFromValue returns a pointer to a valid SupplyRequestDocumentType

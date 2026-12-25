@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,8 +22,9 @@ var _ MappedNullable = &GetRegionByIdResponse{}
 type GetRegionByIdResponse struct {
 	// Регион доставки.  {% note warning \"Параметр устарел и будет отключен 19.10.2026.\" %}  В массиве всегда возвращается один регион, используйте поле `region` вместо него.  {% endnote %}
 	// Deprecated
-	Regions []RegionDTO `json:"regions,omitempty"`
-	Region  RegionDTO   `json:"region"`
+	Regions              []RegionDTO `json:"regions,omitempty"`
+	Region               RegionDTO   `json:"region"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetRegionByIdResponse GetRegionByIdResponse
@@ -121,6 +121,11 @@ func (o GetRegionByIdResponse) ToMap() (map[string]interface{}, error) {
 		toSerialize["regions"] = o.Regions
 	}
 	toSerialize["region"] = o.Region
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -148,15 +153,21 @@ func (o *GetRegionByIdResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetRegionByIdResponse := _GetRegionByIdResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetRegionByIdResponse)
+	err = json.Unmarshal(data, &varGetRegionByIdResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetRegionByIdResponse(varGetRegionByIdResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "regions")
+		delete(additionalProperties, "region")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

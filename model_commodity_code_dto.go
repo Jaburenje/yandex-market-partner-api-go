@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &CommodityCodeDTO{}
 // CommodityCodeDTO Товарный код.
 type CommodityCodeDTO struct {
 	// Товарный код.
-	Code string            `json:"code"`
-	Type CommodityCodeType `json:"type"`
+	Code                 string            `json:"code"`
+	Type                 CommodityCodeType `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CommodityCodeDTO CommodityCodeDTO
@@ -107,6 +107,11 @@ func (o CommodityCodeDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["code"] = o.Code
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *CommodityCodeDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCommodityCodeDTO := _CommodityCodeDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCommodityCodeDTO)
+	err = json.Unmarshal(data, &varCommodityCodeDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CommodityCodeDTO(varCommodityCodeDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

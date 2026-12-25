@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -30,10 +29,11 @@ type GoodsFeedbackDTO struct {
 	NeedReaction bool                        `json:"needReaction"`
 	Identifiers  GoodsFeedbackIdentifiersDTO `json:"identifiers"`
 	// Имя автора отзыва.
-	Author      *string                      `json:"author,omitempty"`
-	Description *GoodsFeedbackDescriptionDTO `json:"description,omitempty"`
-	Media       *GoodsFeedbackMediaDTO       `json:"media,omitempty"`
-	Statistics  GoodsFeedbackStatisticsDTO   `json:"statistics"`
+	Author               *string                      `json:"author,omitempty"`
+	Description          *GoodsFeedbackDescriptionDTO `json:"description,omitempty"`
+	Media                *GoodsFeedbackMediaDTO       `json:"media,omitempty"`
+	Statistics           GoodsFeedbackStatisticsDTO   `json:"statistics"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GoodsFeedbackDTO GoodsFeedbackDTO
@@ -300,6 +300,11 @@ func (o GoodsFeedbackDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["media"] = o.Media
 	}
 	toSerialize["statistics"] = o.Statistics
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -331,15 +336,27 @@ func (o *GoodsFeedbackDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGoodsFeedbackDTO := _GoodsFeedbackDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGoodsFeedbackDTO)
+	err = json.Unmarshal(data, &varGoodsFeedbackDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GoodsFeedbackDTO(varGoodsFeedbackDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "feedbackId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "needReaction")
+		delete(additionalProperties, "identifiers")
+		delete(additionalProperties, "author")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "media")
+		delete(additionalProperties, "statistics")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

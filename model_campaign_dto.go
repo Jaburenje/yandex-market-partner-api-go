@@ -25,11 +25,14 @@ type CampaignDTO struct {
 	Id *int64 `json:"id,omitempty"`
 	// {% note warning \"Параметр устарел и будет отключен 05.10.2026.\" %}     {% endnote %}  Идентификатор плательщика в Яндекс Балансе.
 	// Deprecated
-	ClientId        *int64                     `json:"clientId,omitempty"`
-	Business        *BusinessDTO               `json:"business,omitempty"`
-	PlacementType   *PlacementType             `json:"placementType,omitempty"`
-	ApiAvailability *ApiAvailabilityStatusType `json:"apiAvailability,omitempty"`
+	ClientId             *int64                     `json:"clientId,omitempty"`
+	Business             *BusinessDTO               `json:"business,omitempty"`
+	PlacementType        *PlacementType             `json:"placementType,omitempty"`
+	ApiAvailability      *ApiAvailabilityStatusType `json:"apiAvailability,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CampaignDTO CampaignDTO
 
 // NewCampaignDTO instantiates a new CampaignDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -271,7 +274,38 @@ func (o CampaignDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ApiAvailability) {
 		toSerialize["apiAvailability"] = o.ApiAvailability
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CampaignDTO) UnmarshalJSON(data []byte) (err error) {
+	varCampaignDTO := _CampaignDTO{}
+
+	err = json.Unmarshal(data, &varCampaignDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CampaignDTO(varCampaignDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "clientId")
+		delete(additionalProperties, "business")
+		delete(additionalProperties, "placementType")
+		delete(additionalProperties, "apiAvailability")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCampaignDTO struct {

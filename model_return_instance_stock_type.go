@@ -20,25 +20,26 @@ type ReturnInstanceStockType string
 
 // List of ReturnInstanceStockType
 const (
-	RETURNINSTANCESTOCKTYPE_FIT                     ReturnInstanceStockType = "FIT"
-	RETURNINSTANCESTOCKTYPE_DEFECT                  ReturnInstanceStockType = "DEFECT"
-	RETURNINSTANCESTOCKTYPE_ANOMALY                 ReturnInstanceStockType = "ANOMALY"
-	RETURNINSTANCESTOCKTYPE_SURPLUS                 ReturnInstanceStockType = "SURPLUS"
-	RETURNINSTANCESTOCKTYPE_EXPIRED                 ReturnInstanceStockType = "EXPIRED"
-	RETURNINSTANCESTOCKTYPE_MISGRADING              ReturnInstanceStockType = "MISGRADING"
-	RETURNINSTANCESTOCKTYPE_UNDEFINED               ReturnInstanceStockType = "UNDEFINED"
-	RETURNINSTANCESTOCKTYPE_INCORRECT_IMEI          ReturnInstanceStockType = "INCORRECT_IMEI"
-	RETURNINSTANCESTOCKTYPE_INCORRECT_SERIAL_NUMBER ReturnInstanceStockType = "INCORRECT_SERIAL_NUMBER"
-	RETURNINSTANCESTOCKTYPE_INCORRECT_CIS           ReturnInstanceStockType = "INCORRECT_CIS"
-	RETURNINSTANCESTOCKTYPE_PART_MISSING            ReturnInstanceStockType = "PART_MISSING"
-	RETURNINSTANCESTOCKTYPE_NON_COMPLIENT           ReturnInstanceStockType = "NON_COMPLIENT"
-	RETURNINSTANCESTOCKTYPE_NOT_ACCEPTABLE          ReturnInstanceStockType = "NOT_ACCEPTABLE"
-	RETURNINSTANCESTOCKTYPE_SERVICE                 ReturnInstanceStockType = "SERVICE"
-	RETURNINSTANCESTOCKTYPE_MARKDOWN                ReturnInstanceStockType = "MARKDOWN"
-	RETURNINSTANCESTOCKTYPE_DEMO                    ReturnInstanceStockType = "DEMO"
-	RETURNINSTANCESTOCKTYPE_REPAIR                  ReturnInstanceStockType = "REPAIR"
-	RETURNINSTANCESTOCKTYPE_FIRMWARE                ReturnInstanceStockType = "FIRMWARE"
-	RETURNINSTANCESTOCKTYPE_UNKNOWN                 ReturnInstanceStockType = "UNKNOWN"
+	RETURNINSTANCESTOCKTYPE_FIT                      ReturnInstanceStockType = "FIT"
+	RETURNINSTANCESTOCKTYPE_DEFECT                   ReturnInstanceStockType = "DEFECT"
+	RETURNINSTANCESTOCKTYPE_ANOMALY                  ReturnInstanceStockType = "ANOMALY"
+	RETURNINSTANCESTOCKTYPE_SURPLUS                  ReturnInstanceStockType = "SURPLUS"
+	RETURNINSTANCESTOCKTYPE_EXPIRED                  ReturnInstanceStockType = "EXPIRED"
+	RETURNINSTANCESTOCKTYPE_MISGRADING               ReturnInstanceStockType = "MISGRADING"
+	RETURNINSTANCESTOCKTYPE_UNDEFINED                ReturnInstanceStockType = "UNDEFINED"
+	RETURNINSTANCESTOCKTYPE_INCORRECT_IMEI           ReturnInstanceStockType = "INCORRECT_IMEI"
+	RETURNINSTANCESTOCKTYPE_INCORRECT_SERIAL_NUMBER  ReturnInstanceStockType = "INCORRECT_SERIAL_NUMBER"
+	RETURNINSTANCESTOCKTYPE_INCORRECT_CIS            ReturnInstanceStockType = "INCORRECT_CIS"
+	RETURNINSTANCESTOCKTYPE_PART_MISSING             ReturnInstanceStockType = "PART_MISSING"
+	RETURNINSTANCESTOCKTYPE_NON_COMPLIENT            ReturnInstanceStockType = "NON_COMPLIENT"
+	RETURNINSTANCESTOCKTYPE_NOT_ACCEPTABLE           ReturnInstanceStockType = "NOT_ACCEPTABLE"
+	RETURNINSTANCESTOCKTYPE_SERVICE                  ReturnInstanceStockType = "SERVICE"
+	RETURNINSTANCESTOCKTYPE_MARKDOWN                 ReturnInstanceStockType = "MARKDOWN"
+	RETURNINSTANCESTOCKTYPE_DEMO                     ReturnInstanceStockType = "DEMO"
+	RETURNINSTANCESTOCKTYPE_REPAIR                   ReturnInstanceStockType = "REPAIR"
+	RETURNINSTANCESTOCKTYPE_FIRMWARE                 ReturnInstanceStockType = "FIRMWARE"
+	RETURNINSTANCESTOCKTYPE_UNKNOWN                  ReturnInstanceStockType = "UNKNOWN"
+	RETURNINSTANCESTOCKTYPE_UNKNOWN_DEFAULT_OPEN_API ReturnInstanceStockType = "unknown_default_open_api"
 )
 
 // All allowed values of ReturnInstanceStockType enum
@@ -62,6 +63,7 @@ var AllowedReturnInstanceStockTypeEnumValues = []ReturnInstanceStockType{
 	"REPAIR",
 	"FIRMWARE",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *ReturnInstanceStockType) UnmarshalJSON(src []byte) error {
@@ -78,7 +80,8 @@ func (v *ReturnInstanceStockType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ReturnInstanceStockType", value)
+	*v = RETURNINSTANCESTOCKTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewReturnInstanceStockTypeFromValue returns a pointer to a valid ReturnInstanceStockType

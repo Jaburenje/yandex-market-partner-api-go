@@ -20,12 +20,14 @@ type BusinessTraitType string
 
 // List of BusinessTraitType
 const (
-	BUSINESSTRAITTYPE_MARKET_YANDEX_GO BusinessTraitType = "MARKET_YANDEX_GO"
+	BUSINESSTRAITTYPE_MARKET_YANDEX_GO         BusinessTraitType = "MARKET_YANDEX_GO"
+	BUSINESSTRAITTYPE_UNKNOWN_DEFAULT_OPEN_API BusinessTraitType = "unknown_default_open_api"
 )
 
 // All allowed values of BusinessTraitType enum
 var AllowedBusinessTraitTypeEnumValues = []BusinessTraitType{
 	"MARKET_YANDEX_GO",
+	"unknown_default_open_api",
 }
 
 func (v *BusinessTraitType) UnmarshalJSON(src []byte) error {
@@ -42,7 +44,8 @@ func (v *BusinessTraitType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid BusinessTraitType", value)
+	*v = BUSINESSTRAITTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewBusinessTraitTypeFromValue returns a pointer to a valid BusinessTraitType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -33,7 +32,8 @@ type GetChatInfoDTO struct {
 	// Дата и время создания чата.  Формат даты: ISO 8601 со смещением относительно UTC.
 	CreatedAt time.Time `json:"createdAt"`
 	// Дата и время последнего сообщения в чате.  Формат даты: ISO 8601 со смещением относительно UTC.
-	UpdatedAt time.Time `json:"updatedAt"`
+	UpdatedAt            time.Time `json:"updatedAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetChatInfoDTO GetChatInfoDTO
@@ -259,6 +259,11 @@ func (o GetChatInfoDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["status"] = o.Status
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -291,15 +296,26 @@ func (o *GetChatInfoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetChatInfoDTO := _GetChatInfoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetChatInfoDTO)
+	err = json.Unmarshal(data, &varGetChatInfoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetChatInfoDTO(varGetChatInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "chatId")
+		delete(additionalProperties, "orderId")
+		delete(additionalProperties, "context")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetOfferRecommendationsResponse{}
 
 // GetOfferRecommendationsResponse struct for GetOfferRecommendationsResponse
 type GetOfferRecommendationsResponse struct {
-	Status ApiResponseStatusType          `json:"status"`
-	Result *OfferRecommendationsResultDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType          `json:"status"`
+	Result               *OfferRecommendationsResultDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOfferRecommendationsResponse GetOfferRecommendationsResponse
@@ -115,6 +115,11 @@ func (o GetOfferRecommendationsResponse) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *GetOfferRecommendationsResponse) UnmarshalJSON(data []byte) (err error)
 
 	varGetOfferRecommendationsResponse := _GetOfferRecommendationsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOfferRecommendationsResponse)
+	err = json.Unmarshal(data, &varGetOfferRecommendationsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOfferRecommendationsResponse(varGetOfferRecommendationsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

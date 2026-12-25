@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &GetDocumentsResultDTO{}
 // GetDocumentsResultDTO Страница документов.
 type GetDocumentsResultDTO struct {
 	// Документы на странице.
-	Documents []BusinessDocumentDTO             `json:"documents"`
-	Paging    PackagingForwardScrollingPagerDTO `json:"paging"`
+	Documents            []BusinessDocumentDTO             `json:"documents"`
+	Paging               PackagingForwardScrollingPagerDTO `json:"paging"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetDocumentsResultDTO GetDocumentsResultDTO
@@ -107,6 +107,11 @@ func (o GetDocumentsResultDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["documents"] = o.Documents
 	toSerialize["paging"] = o.Paging
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *GetDocumentsResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetDocumentsResultDTO := _GetDocumentsResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetDocumentsResultDTO)
+	err = json.Unmarshal(data, &varGetDocumentsResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetDocumentsResultDTO(varGetDocumentsResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "documents")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,9 +23,10 @@ type SupplyRequestItemDTO struct {
 	// Ваш SKU — идентификатор товара в вашей системе.  Правила использования SKU:  * У каждого товара SKU должен быть свой.  * Уже заданный SKU нельзя освободить и использовать заново для другого товара. Каждый товар должен получать новый идентификатор, до того никогда не использовавшийся в вашем каталоге.  SKU товара можно изменить в кабинете продавца на Маркете. О том, как это сделать, читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/assortment/operations/edit-sku).  {% note warning %}  Пробельные символы в начале и конце значения автоматически удаляются. Например, `\"  SKU123  \"` и `\"SKU123\"` будут обработаны как одинаковые значения.  {% endnote %}  [Что такое SKU и как его назначать](https://yandex.ru/support/marketplace/assortment/add/index.html#fields)
 	OfferId string `json:"offerId" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
 	// Название товара.
-	Name     string                       `json:"name"`
-	Price    *CurrencyValueDTO            `json:"price,omitempty"`
-	Counters SupplyRequestItemCountersDTO `json:"counters"`
+	Name                 string                       `json:"name"`
+	Price                *CurrencyValueDTO            `json:"price,omitempty"`
+	Counters             SupplyRequestItemCountersDTO `json:"counters"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SupplyRequestItemDTO SupplyRequestItemDTO
@@ -171,6 +171,11 @@ func (o SupplyRequestItemDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["price"] = o.Price
 	}
 	toSerialize["counters"] = o.Counters
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -200,15 +205,23 @@ func (o *SupplyRequestItemDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSupplyRequestItemDTO := _SupplyRequestItemDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSupplyRequestItemDTO)
+	err = json.Unmarshal(data, &varSupplyRequestItemDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SupplyRequestItemDTO(varSupplyRequestItemDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "counters")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

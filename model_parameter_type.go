@@ -20,10 +20,11 @@ type ParameterType string
 
 // List of ParameterType
 const (
-	PARAMETERTYPE_TEXT    ParameterType = "TEXT"
-	PARAMETERTYPE_ENUM    ParameterType = "ENUM"
-	PARAMETERTYPE_BOOLEAN ParameterType = "BOOLEAN"
-	PARAMETERTYPE_NUMERIC ParameterType = "NUMERIC"
+	PARAMETERTYPE_TEXT                     ParameterType = "TEXT"
+	PARAMETERTYPE_ENUM                     ParameterType = "ENUM"
+	PARAMETERTYPE_BOOLEAN                  ParameterType = "BOOLEAN"
+	PARAMETERTYPE_NUMERIC                  ParameterType = "NUMERIC"
+	PARAMETERTYPE_UNKNOWN_DEFAULT_OPEN_API ParameterType = "unknown_default_open_api"
 )
 
 // All allowed values of ParameterType enum
@@ -32,6 +33,7 @@ var AllowedParameterTypeEnumValues = []ParameterType{
 	"ENUM",
 	"BOOLEAN",
 	"NUMERIC",
+	"unknown_default_open_api",
 }
 
 func (v *ParameterType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *ParameterType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ParameterType", value)
+	*v = PARAMETERTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewParameterTypeFromValue returns a pointer to a valid ParameterType

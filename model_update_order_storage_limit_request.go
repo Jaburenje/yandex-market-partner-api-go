@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &UpdateOrderStorageLimitRequest{}
 // UpdateOrderStorageLimitRequest Запрос на обновление срока хранения заказа в ПВЗ.
 type UpdateOrderStorageLimitRequest struct {
 	// Новая дата, до которой заказ будет храниться в пункте выдачи.  Срок хранения можно увеличить не больше, чем на 30 дней.  Формат даты: `ГГГГ-ММ-ДД`.
-	NewDate string `json:"newDate"`
+	NewDate              string `json:"newDate"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateOrderStorageLimitRequest UpdateOrderStorageLimitRequest
@@ -80,6 +80,11 @@ func (o UpdateOrderStorageLimitRequest) MarshalJSON() ([]byte, error) {
 func (o UpdateOrderStorageLimitRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["newDate"] = o.NewDate
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *UpdateOrderStorageLimitRequest) UnmarshalJSON(data []byte) (err error) 
 
 	varUpdateOrderStorageLimitRequest := _UpdateOrderStorageLimitRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateOrderStorageLimitRequest)
+	err = json.Unmarshal(data, &varUpdateOrderStorageLimitRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateOrderStorageLimitRequest(varUpdateOrderStorageLimitRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "newDate")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -30,8 +30,11 @@ type FlippingPagerDTO struct {
 	// Общее количество страниц.
 	PagesCount *int32 `json:"pagesCount,omitempty"`
 	// Размер страницы.
-	PageSize *int32 `json:"pageSize,omitempty"`
+	PageSize             *int32 `json:"pageSize,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _FlippingPagerDTO FlippingPagerDTO
 
 // NewFlippingPagerDTO instantiates a new FlippingPagerDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -270,7 +273,38 @@ func (o FlippingPagerDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PageSize) {
 		toSerialize["pageSize"] = o.PageSize
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *FlippingPagerDTO) UnmarshalJSON(data []byte) (err error) {
+	varFlippingPagerDTO := _FlippingPagerDTO{}
+
+	err = json.Unmarshal(data, &varFlippingPagerDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = FlippingPagerDTO(varFlippingPagerDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "total")
+		delete(additionalProperties, "from")
+		delete(additionalProperties, "to")
+		delete(additionalProperties, "currentPage")
+		delete(additionalProperties, "pagesCount")
+		delete(additionalProperties, "pageSize")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableFlippingPagerDTO struct {

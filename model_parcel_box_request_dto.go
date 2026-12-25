@@ -21,8 +21,11 @@ var _ MappedNullable = &ParcelBoxRequestDTO{}
 type ParcelBoxRequestDTO struct {
 	// {% note warning \"Параметр устарел и будет отключен 19.10.2026.\" %}  Не используйте этот параметр.  {% endnote %}
 	// Deprecated
-	FulfilmentId *string `json:"fulfilmentId,omitempty" validate:"regexp=^[[a-zA-Z0-9]- ]*$"`
+	FulfilmentId         *string `json:"fulfilmentId,omitempty" validate:"regexp=^[[a-zA-Z0-9]- ]*$"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ParcelBoxRequestDTO ParcelBoxRequestDTO
 
 // NewParcelBoxRequestDTO instantiates a new ParcelBoxRequestDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -89,7 +92,33 @@ func (o ParcelBoxRequestDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FulfilmentId) {
 		toSerialize["fulfilmentId"] = o.FulfilmentId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ParcelBoxRequestDTO) UnmarshalJSON(data []byte) (err error) {
+	varParcelBoxRequestDTO := _ParcelBoxRequestDTO{}
+
+	err = json.Unmarshal(data, &varParcelBoxRequestDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ParcelBoxRequestDTO(varParcelBoxRequestDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "fulfilmentId")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableParcelBoxRequestDTO struct {

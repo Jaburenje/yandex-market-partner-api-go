@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -32,7 +31,8 @@ type GenerateGoodsRealizationReportRequest struct {
 	// Список моделей размещения.
 	PlacementPrograms []PlacementType `json:"placementPrograms,omitempty"`
 	// Список номеров договоров на размещение.
-	PlacementContracts []string `json:"placementContracts,omitempty"`
+	PlacementContracts   []string `json:"placementContracts,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateGoodsRealizationReportRequest GenerateGoodsRealizationReportRequest
@@ -250,6 +250,11 @@ func (o GenerateGoodsRealizationReportRequest) ToMap() (map[string]interface{}, 
 	if o.PlacementContracts != nil {
 		toSerialize["placementContracts"] = o.PlacementContracts
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -279,15 +284,25 @@ func (o *GenerateGoodsRealizationReportRequest) UnmarshalJSON(data []byte) (err 
 
 	varGenerateGoodsRealizationReportRequest := _GenerateGoodsRealizationReportRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateGoodsRealizationReportRequest)
+	err = json.Unmarshal(data, &varGenerateGoodsRealizationReportRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateGoodsRealizationReportRequest(varGenerateGoodsRealizationReportRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "year")
+		delete(additionalProperties, "month")
+		delete(additionalProperties, "inns")
+		delete(additionalProperties, "placementPrograms")
+		delete(additionalProperties, "placementContracts")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

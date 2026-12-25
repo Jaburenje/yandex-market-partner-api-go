@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GetCategoriesMaxSaleQuantumRequest{}
 // GetCategoriesMaxSaleQuantumRequest Список категорий, для которых нужно вернуть лимит на установку кванта и минимального количества товаров.
 type GetCategoriesMaxSaleQuantumRequest struct {
 	// Идентификаторы [листовых категорий](*list-categories) на Маркете.
-	MarketCategoryIds []int64 `json:"marketCategoryIds"`
+	MarketCategoryIds    []int64 `json:"marketCategoryIds"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetCategoriesMaxSaleQuantumRequest GetCategoriesMaxSaleQuantumRequest
@@ -80,6 +80,11 @@ func (o GetCategoriesMaxSaleQuantumRequest) MarshalJSON() ([]byte, error) {
 func (o GetCategoriesMaxSaleQuantumRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["marketCategoryIds"] = o.MarketCategoryIds
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GetCategoriesMaxSaleQuantumRequest) UnmarshalJSON(data []byte) (err err
 
 	varGetCategoriesMaxSaleQuantumRequest := _GetCategoriesMaxSaleQuantumRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetCategoriesMaxSaleQuantumRequest)
+	err = json.Unmarshal(data, &varGetCategoriesMaxSaleQuantumRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetCategoriesMaxSaleQuantumRequest(varGetCategoriesMaxSaleQuantumRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "marketCategoryIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

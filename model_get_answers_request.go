@@ -22,8 +22,11 @@ type GetAnswersRequest struct {
 	// Идентификатор вопроса.
 	QuestionId *int64 `json:"questionId,omitempty"`
 	// Идентификаторы ответов.
-	AnswerIds []int64 `json:"answerIds,omitempty"`
+	AnswerIds            []int64 `json:"answerIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetAnswersRequest GetAnswersRequest
 
 // NewGetAnswersRequest instantiates a new GetAnswersRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -123,7 +126,34 @@ func (o GetAnswersRequest) ToMap() (map[string]interface{}, error) {
 	if o.AnswerIds != nil {
 		toSerialize["answerIds"] = o.AnswerIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetAnswersRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetAnswersRequest := _GetAnswersRequest{}
+
+	err = json.Unmarshal(data, &varGetAnswersRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetAnswersRequest(varGetAnswersRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "questionId")
+		delete(additionalProperties, "answerIds")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetAnswersRequest struct {

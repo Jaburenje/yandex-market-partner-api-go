@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetSizeChartsResponse{}
 
 // GetSizeChartsResponse Ответ с размерными сетками и обмерами.
 type GetSizeChartsResponse struct {
-	Status ApiResponseStatusType  `json:"status"`
-	Result GetSizeChartsResultDTO `json:"result"`
+	Status               ApiResponseStatusType  `json:"status"`
+	Result               GetSizeChartsResultDTO `json:"result"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetSizeChartsResponse GetSizeChartsResponse
@@ -106,6 +106,11 @@ func (o GetSizeChartsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["result"] = o.Result
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GetSizeChartsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetSizeChartsResponse := _GetSizeChartsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetSizeChartsResponse)
+	err = json.Unmarshal(data, &varGetSizeChartsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetSizeChartsResponse(varGetSizeChartsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

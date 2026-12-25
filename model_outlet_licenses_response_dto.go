@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &OutletLicensesResponseDTO{}
 // OutletLicensesResponseDTO Ответ на запрос информации о лицензиях для точек продаж.
 type OutletLicensesResponseDTO struct {
 	// Список лицензий.
-	Licenses []FullOutletLicenseDTO `json:"licenses"`
+	Licenses             []FullOutletLicenseDTO `json:"licenses"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OutletLicensesResponseDTO OutletLicensesResponseDTO
@@ -80,6 +80,11 @@ func (o OutletLicensesResponseDTO) MarshalJSON() ([]byte, error) {
 func (o OutletLicensesResponseDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["licenses"] = o.Licenses
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *OutletLicensesResponseDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOutletLicensesResponseDTO := _OutletLicensesResponseDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOutletLicensesResponseDTO)
+	err = json.Unmarshal(data, &varOutletLicensesResponseDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OutletLicensesResponseDTO(varOutletLicensesResponseDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "licenses")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

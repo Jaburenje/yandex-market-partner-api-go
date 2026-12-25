@@ -22,8 +22,11 @@ type GetDefaultPricesRequest struct {
 	// Идентификаторы товаров, информация о которых нужна.
 	OfferIds []string `json:"offerIds,omitempty"`
 	// Находится ли товар в архиве.
-	Archived *bool `json:"archived,omitempty"`
+	Archived             *bool `json:"archived,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetDefaultPricesRequest GetDefaultPricesRequest
 
 // NewGetDefaultPricesRequest instantiates a new GetDefaultPricesRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -123,7 +126,34 @@ func (o GetDefaultPricesRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Archived) {
 		toSerialize["archived"] = o.Archived
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetDefaultPricesRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetDefaultPricesRequest := _GetDefaultPricesRequest{}
+
+	err = json.Unmarshal(data, &varGetDefaultPricesRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetDefaultPricesRequest(varGetDefaultPricesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerIds")
+		delete(additionalProperties, "archived")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetDefaultPricesRequest struct {

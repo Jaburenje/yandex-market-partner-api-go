@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -30,7 +29,8 @@ type LogisticPointDTO struct {
 	// Свойства пункта выдачи.
 	Features []LogisticPointFeatureType `json:"features,omitempty"`
 	// Срок хранения заказа в пункте выдачи.  Указывается в днях.
-	StoragePeriod int64 `json:"storagePeriod"`
+	StoragePeriod        int64 `json:"storagePeriod"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _LogisticPointDTO LogisticPointDTO
@@ -254,6 +254,11 @@ func (o LogisticPointDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["features"] = o.Features
 	}
 	toSerialize["storagePeriod"] = o.StoragePeriod
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -286,15 +291,26 @@ func (o *LogisticPointDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varLogisticPointDTO := _LogisticPointDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varLogisticPointDTO)
+	err = json.Unmarshal(data, &varLogisticPointDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = LogisticPointDTO(varLogisticPointDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "logisticPointId")
+		delete(additionalProperties, "brand")
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "workingSchedule")
+		delete(additionalProperties, "deliveryRestrictions")
+		delete(additionalProperties, "features")
+		delete(additionalProperties, "storagePeriod")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

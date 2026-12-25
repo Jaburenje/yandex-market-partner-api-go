@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &SuggestSizeTablesResponse{}
 
 // SuggestSizeTablesResponse Ответ с подходящими таблицами размеров.
 type SuggestSizeTablesResponse struct {
-	Status ApiResponseStatusType       `json:"status"`
-	Result *SuggestSizeTablesResultDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType       `json:"status"`
+	Result               *SuggestSizeTablesResultDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SuggestSizeTablesResponse SuggestSizeTablesResponse
@@ -115,6 +115,11 @@ func (o SuggestSizeTablesResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *SuggestSizeTablesResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varSuggestSizeTablesResponse := _SuggestSizeTablesResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSuggestSizeTablesResponse)
+	err = json.Unmarshal(data, &varSuggestSizeTablesResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SuggestSizeTablesResponse(varSuggestSizeTablesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

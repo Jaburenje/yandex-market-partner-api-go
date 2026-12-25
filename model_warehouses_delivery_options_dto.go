@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,7 +24,8 @@ type WarehousesDeliveryOptionsDTO struct {
 	WarehouseId     int64                       `json:"warehouseId"`
 	DeliveryOptions WarehouseDeliveryOptionsDTO `json:"deliveryOptions"`
 	// Товары в заказе.
-	Items []BasicOrderItemDTO `json:"items"`
+	Items                []BasicOrderItemDTO `json:"items"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WarehousesDeliveryOptionsDTO WarehousesDeliveryOptionsDTO
@@ -135,6 +135,11 @@ func (o WarehousesDeliveryOptionsDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["warehouseId"] = o.WarehouseId
 	toSerialize["deliveryOptions"] = o.DeliveryOptions
 	toSerialize["items"] = o.Items
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -164,15 +169,22 @@ func (o *WarehousesDeliveryOptionsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varWarehousesDeliveryOptionsDTO := _WarehousesDeliveryOptionsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWarehousesDeliveryOptionsDTO)
+	err = json.Unmarshal(data, &varWarehousesDeliveryOptionsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WarehousesDeliveryOptionsDTO(varWarehousesDeliveryOptionsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "warehouseId")
+		delete(additionalProperties, "deliveryOptions")
+		delete(additionalProperties, "items")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

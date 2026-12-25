@@ -20,14 +20,16 @@ type SizeTableColumnType string
 
 // List of SizeTableColumnType
 const (
-	SIZETABLECOLUMNTYPE_SIZE_CHART  SizeTableColumnType = "SIZE_CHART"
-	SIZETABLECOLUMNTYPE_MEASUREMENT SizeTableColumnType = "MEASUREMENT"
+	SIZETABLECOLUMNTYPE_SIZE_CHART               SizeTableColumnType = "SIZE_CHART"
+	SIZETABLECOLUMNTYPE_MEASUREMENT              SizeTableColumnType = "MEASUREMENT"
+	SIZETABLECOLUMNTYPE_UNKNOWN_DEFAULT_OPEN_API SizeTableColumnType = "unknown_default_open_api"
 )
 
 // All allowed values of SizeTableColumnType enum
 var AllowedSizeTableColumnTypeEnumValues = []SizeTableColumnType{
 	"SIZE_CHART",
 	"MEASUREMENT",
+	"unknown_default_open_api",
 }
 
 func (v *SizeTableColumnType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *SizeTableColumnType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid SizeTableColumnType", value)
+	*v = SIZETABLECOLUMNTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewSizeTableColumnTypeFromValue returns a pointer to a valid SizeTableColumnType

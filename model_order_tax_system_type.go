@@ -20,16 +20,17 @@ type OrderTaxSystemType string
 
 // List of OrderTaxSystemType
 const (
-	ORDERTAXSYSTEMTYPE_OSN             OrderTaxSystemType = "OSN"
-	ORDERTAXSYSTEMTYPE_USN             OrderTaxSystemType = "USN"
-	ORDERTAXSYSTEMTYPE_USN_MINUS_COST  OrderTaxSystemType = "USN_MINUS_COST"
-	ORDERTAXSYSTEMTYPE_ENVD            OrderTaxSystemType = "ENVD"
-	ORDERTAXSYSTEMTYPE_ECHN            OrderTaxSystemType = "ECHN"
-	ORDERTAXSYSTEMTYPE_PSN             OrderTaxSystemType = "PSN"
-	ORDERTAXSYSTEMTYPE_NPD             OrderTaxSystemType = "NPD"
-	ORDERTAXSYSTEMTYPE_AUSN            OrderTaxSystemType = "AUSN"
-	ORDERTAXSYSTEMTYPE_AUSN_MINUS_COST OrderTaxSystemType = "AUSN_MINUS_COST"
-	ORDERTAXSYSTEMTYPE_UNKNOWN_VALUE   OrderTaxSystemType = "UNKNOWN_VALUE"
+	ORDERTAXSYSTEMTYPE_OSN                      OrderTaxSystemType = "OSN"
+	ORDERTAXSYSTEMTYPE_USN                      OrderTaxSystemType = "USN"
+	ORDERTAXSYSTEMTYPE_USN_MINUS_COST           OrderTaxSystemType = "USN_MINUS_COST"
+	ORDERTAXSYSTEMTYPE_ENVD                     OrderTaxSystemType = "ENVD"
+	ORDERTAXSYSTEMTYPE_ECHN                     OrderTaxSystemType = "ECHN"
+	ORDERTAXSYSTEMTYPE_PSN                      OrderTaxSystemType = "PSN"
+	ORDERTAXSYSTEMTYPE_NPD                      OrderTaxSystemType = "NPD"
+	ORDERTAXSYSTEMTYPE_AUSN                     OrderTaxSystemType = "AUSN"
+	ORDERTAXSYSTEMTYPE_AUSN_MINUS_COST          OrderTaxSystemType = "AUSN_MINUS_COST"
+	ORDERTAXSYSTEMTYPE_UNKNOWN_VALUE            OrderTaxSystemType = "UNKNOWN_VALUE"
+	ORDERTAXSYSTEMTYPE_UNKNOWN_DEFAULT_OPEN_API OrderTaxSystemType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderTaxSystemType enum
@@ -44,6 +45,7 @@ var AllowedOrderTaxSystemTypeEnumValues = []OrderTaxSystemType{
 	"AUSN",
 	"AUSN_MINUS_COST",
 	"UNKNOWN_VALUE",
+	"unknown_default_open_api",
 }
 
 func (v *OrderTaxSystemType) UnmarshalJSON(src []byte) error {
@@ -60,7 +62,8 @@ func (v *OrderTaxSystemType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderTaxSystemType", value)
+	*v = ORDERTAXSYSTEMTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderTaxSystemTypeFromValue returns a pointer to a valid OrderTaxSystemType

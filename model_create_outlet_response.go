@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &CreateOutletResponse{}
 
 // CreateOutletResponse Ответ на запрос о создании точки продаж.
 type CreateOutletResponse struct {
-	Status ApiResponseStatusType `json:"status"`
-	Result *OutletResponseDTO    `json:"result,omitempty"`
+	Status               ApiResponseStatusType `json:"status"`
+	Result               *OutletResponseDTO    `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateOutletResponse CreateOutletResponse
@@ -115,6 +115,11 @@ func (o CreateOutletResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *CreateOutletResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateOutletResponse := _CreateOutletResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateOutletResponse)
+	err = json.Unmarshal(data, &varCreateOutletResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateOutletResponse(varCreateOutletResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

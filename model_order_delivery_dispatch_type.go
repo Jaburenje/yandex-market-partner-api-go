@@ -20,10 +20,11 @@ type OrderDeliveryDispatchType string
 
 // List of OrderDeliveryDispatchType
 const (
-	ORDERDELIVERYDISPATCHTYPE_UNKNOWN               OrderDeliveryDispatchType = "UNKNOWN"
-	ORDERDELIVERYDISPATCHTYPE_BUYER                 OrderDeliveryDispatchType = "BUYER"
-	ORDERDELIVERYDISPATCHTYPE_MARKET_BRANDED_OUTLET OrderDeliveryDispatchType = "MARKET_BRANDED_OUTLET"
-	ORDERDELIVERYDISPATCHTYPE_SHOP_OUTLET           OrderDeliveryDispatchType = "SHOP_OUTLET"
+	ORDERDELIVERYDISPATCHTYPE_UNKNOWN                  OrderDeliveryDispatchType = "UNKNOWN"
+	ORDERDELIVERYDISPATCHTYPE_BUYER                    OrderDeliveryDispatchType = "BUYER"
+	ORDERDELIVERYDISPATCHTYPE_MARKET_BRANDED_OUTLET    OrderDeliveryDispatchType = "MARKET_BRANDED_OUTLET"
+	ORDERDELIVERYDISPATCHTYPE_SHOP_OUTLET              OrderDeliveryDispatchType = "SHOP_OUTLET"
+	ORDERDELIVERYDISPATCHTYPE_UNKNOWN_DEFAULT_OPEN_API OrderDeliveryDispatchType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderDeliveryDispatchType enum
@@ -32,6 +33,7 @@ var AllowedOrderDeliveryDispatchTypeEnumValues = []OrderDeliveryDispatchType{
 	"BUYER",
 	"MARKET_BRANDED_OUTLET",
 	"SHOP_OUTLET",
+	"unknown_default_open_api",
 }
 
 func (v *OrderDeliveryDispatchType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *OrderDeliveryDispatchType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderDeliveryDispatchType", value)
+	*v = ORDERDELIVERYDISPATCHTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderDeliveryDispatchTypeFromValue returns a pointer to a valid OrderDeliveryDispatchType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &ChatContextDTO{}
 type ChatContextDTO struct {
 	Type ChatContextIdentifiableType `json:"type"`
 	// Идентификатор заказа или возврата.
-	Id int64 `json:"id"`
+	Id                   int64 `json:"id"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ChatContextDTO ChatContextDTO
@@ -107,6 +107,11 @@ func (o ChatContextDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
 	toSerialize["id"] = o.Id
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *ChatContextDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varChatContextDTO := _ChatContextDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varChatContextDTO)
+	err = json.Unmarshal(data, &varChatContextDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ChatContextDTO(varChatContextDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "id")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

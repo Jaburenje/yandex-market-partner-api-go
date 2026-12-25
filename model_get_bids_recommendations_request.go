@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GetBidsRecommendationsRequest{}
 // GetBidsRecommendationsRequest description.
 type GetBidsRecommendationsRequest struct {
 	// Список товаров, для которых нужно получить рекомендации по ставкам.
-	Skus []string `json:"skus"`
+	Skus                 []string `json:"skus"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetBidsRecommendationsRequest GetBidsRecommendationsRequest
@@ -80,6 +80,11 @@ func (o GetBidsRecommendationsRequest) MarshalJSON() ([]byte, error) {
 func (o GetBidsRecommendationsRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["skus"] = o.Skus
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GetBidsRecommendationsRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGetBidsRecommendationsRequest := _GetBidsRecommendationsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetBidsRecommendationsRequest)
+	err = json.Unmarshal(data, &varGetBidsRecommendationsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetBidsRecommendationsRequest(varGetBidsRecommendationsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "skus")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

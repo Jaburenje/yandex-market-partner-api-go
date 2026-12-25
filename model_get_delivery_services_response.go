@@ -19,8 +19,11 @@ var _ MappedNullable = &GetDeliveryServicesResponse{}
 
 // GetDeliveryServicesResponse Ответ на запрос списка служб доставки.
 type GetDeliveryServicesResponse struct {
-	Result *DeliveryServicesDTO `json:"result,omitempty"`
+	Result               *DeliveryServicesDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetDeliveryServicesResponse GetDeliveryServicesResponse
 
 // NewGetDeliveryServicesResponse instantiates a new GetDeliveryServicesResponse object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o GetDeliveryServicesResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetDeliveryServicesResponse) UnmarshalJSON(data []byte) (err error) {
+	varGetDeliveryServicesResponse := _GetDeliveryServicesResponse{}
+
+	err = json.Unmarshal(data, &varGetDeliveryServicesResponse)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetDeliveryServicesResponse(varGetDeliveryServicesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetDeliveryServicesResponse struct {

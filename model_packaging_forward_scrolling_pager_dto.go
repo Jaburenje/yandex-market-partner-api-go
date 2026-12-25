@@ -20,8 +20,11 @@ var _ MappedNullable = &PackagingForwardScrollingPagerDTO{}
 // PackagingForwardScrollingPagerDTO Идентификатор следующей страницы.
 type PackagingForwardScrollingPagerDTO struct {
 	// Идентификатор следующей страницы результатов.
-	NextPageToken *string `json:"nextPageToken,omitempty"`
+	NextPageToken        *string `json:"nextPageToken,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _PackagingForwardScrollingPagerDTO PackagingForwardScrollingPagerDTO
 
 // NewPackagingForwardScrollingPagerDTO instantiates a new PackagingForwardScrollingPagerDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -85,7 +88,33 @@ func (o PackagingForwardScrollingPagerDTO) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.NextPageToken) {
 		toSerialize["nextPageToken"] = o.NextPageToken
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *PackagingForwardScrollingPagerDTO) UnmarshalJSON(data []byte) (err error) {
+	varPackagingForwardScrollingPagerDTO := _PackagingForwardScrollingPagerDTO{}
+
+	err = json.Unmarshal(data, &varPackagingForwardScrollingPagerDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PackagingForwardScrollingPagerDTO(varPackagingForwardScrollingPagerDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "nextPageToken")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullablePackagingForwardScrollingPagerDTO struct {

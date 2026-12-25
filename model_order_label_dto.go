@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -27,7 +26,8 @@ type OrderLabelDTO struct {
 	PlacesNumber int32  `json:"placesNumber"`
 	Url          string `json:"url"`
 	// Информация на ярлыке.
-	ParcelBoxLabels []ParcelBoxLabelDTO `json:"parcelBoxLabels"`
+	ParcelBoxLabels      []ParcelBoxLabelDTO `json:"parcelBoxLabels"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderLabelDTO OrderLabelDTO
@@ -163,6 +163,11 @@ func (o OrderLabelDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["placesNumber"] = o.PlacesNumber
 	toSerialize["url"] = o.Url
 	toSerialize["parcelBoxLabels"] = o.ParcelBoxLabels
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -193,15 +198,23 @@ func (o *OrderLabelDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderLabelDTO := _OrderLabelDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderLabelDTO)
+	err = json.Unmarshal(data, &varOrderLabelDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderLabelDTO(varOrderLabelDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "orderId")
+		delete(additionalProperties, "placesNumber")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "parcelBoxLabels")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

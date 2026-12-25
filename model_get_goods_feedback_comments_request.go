@@ -22,8 +22,11 @@ type GetGoodsFeedbackCommentsRequest struct {
 	// Идентификатор отзыва.
 	FeedbackId *int64 `json:"feedbackId,omitempty"`
 	// Идентификаторы комментариев.  ⚠️ Не используйте это поле одновременно с другими фильтрами. Если вы хотите воспользоваться ими, оставьте поле пустым.
-	CommentIds []int64 `json:"commentIds,omitempty"`
+	CommentIds           []int64 `json:"commentIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetGoodsFeedbackCommentsRequest GetGoodsFeedbackCommentsRequest
 
 // NewGetGoodsFeedbackCommentsRequest instantiates a new GetGoodsFeedbackCommentsRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -123,7 +126,34 @@ func (o GetGoodsFeedbackCommentsRequest) ToMap() (map[string]interface{}, error)
 	if o.CommentIds != nil {
 		toSerialize["commentIds"] = o.CommentIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetGoodsFeedbackCommentsRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetGoodsFeedbackCommentsRequest := _GetGoodsFeedbackCommentsRequest{}
+
+	err = json.Unmarshal(data, &varGetGoodsFeedbackCommentsRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetGoodsFeedbackCommentsRequest(varGetGoodsFeedbackCommentsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "feedbackId")
+		delete(additionalProperties, "commentIds")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetGoodsFeedbackCommentsRequest struct {

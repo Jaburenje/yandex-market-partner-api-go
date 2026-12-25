@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &DeleteCampaignOffersRequest{}
 // DeleteCampaignOffersRequest Фильтрации удаляемых товаров по `offerIds`.
 type DeleteCampaignOffersRequest struct {
 	// Идентификаторы товаров в каталоге.
-	OfferIds []string `json:"offerIds"`
+	OfferIds             []string `json:"offerIds"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeleteCampaignOffersRequest DeleteCampaignOffersRequest
@@ -80,6 +80,11 @@ func (o DeleteCampaignOffersRequest) MarshalJSON() ([]byte, error) {
 func (o DeleteCampaignOffersRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["offerIds"] = o.OfferIds
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *DeleteCampaignOffersRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varDeleteCampaignOffersRequest := _DeleteCampaignOffersRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeleteCampaignOffersRequest)
+	err = json.Unmarshal(data, &varDeleteCampaignOffersRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeleteCampaignOffersRequest(varDeleteCampaignOffersRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

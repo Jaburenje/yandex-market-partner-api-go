@@ -20,10 +20,11 @@ type QuestionsTextContentAuthorType string
 
 // List of QuestionsTextContentAuthorType
 const (
-	QUESTIONSTEXTCONTENTAUTHORTYPE_USER     QuestionsTextContentAuthorType = "USER"
-	QUESTIONSTEXTCONTENTAUTHORTYPE_BUSINESS QuestionsTextContentAuthorType = "BUSINESS"
-	QUESTIONSTEXTCONTENTAUTHORTYPE_VENDOR   QuestionsTextContentAuthorType = "VENDOR"
-	QUESTIONSTEXTCONTENTAUTHORTYPE_BRAND    QuestionsTextContentAuthorType = "BRAND"
+	QUESTIONSTEXTCONTENTAUTHORTYPE_USER                     QuestionsTextContentAuthorType = "USER"
+	QUESTIONSTEXTCONTENTAUTHORTYPE_BUSINESS                 QuestionsTextContentAuthorType = "BUSINESS"
+	QUESTIONSTEXTCONTENTAUTHORTYPE_VENDOR                   QuestionsTextContentAuthorType = "VENDOR"
+	QUESTIONSTEXTCONTENTAUTHORTYPE_BRAND                    QuestionsTextContentAuthorType = "BRAND"
+	QUESTIONSTEXTCONTENTAUTHORTYPE_UNKNOWN_DEFAULT_OPEN_API QuestionsTextContentAuthorType = "unknown_default_open_api"
 )
 
 // All allowed values of QuestionsTextContentAuthorType enum
@@ -32,6 +33,7 @@ var AllowedQuestionsTextContentAuthorTypeEnumValues = []QuestionsTextContentAuth
 	"BUSINESS",
 	"VENDOR",
 	"BRAND",
+	"unknown_default_open_api",
 }
 
 func (v *QuestionsTextContentAuthorType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *QuestionsTextContentAuthorType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid QuestionsTextContentAuthorType", value)
+	*v = QUESTIONSTEXTCONTENTAUTHORTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewQuestionsTextContentAuthorTypeFromValue returns a pointer to a valid QuestionsTextContentAuthorType

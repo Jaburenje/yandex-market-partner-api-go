@@ -20,9 +20,10 @@ type SupplyRequestType string
 
 // List of SupplyRequestType
 const (
-	SUPPLYREQUESTTYPE_SUPPLY      SupplyRequestType = "SUPPLY"
-	SUPPLYREQUESTTYPE_WITHDRAW    SupplyRequestType = "WITHDRAW"
-	SUPPLYREQUESTTYPE_UTILIZATION SupplyRequestType = "UTILIZATION"
+	SUPPLYREQUESTTYPE_SUPPLY                   SupplyRequestType = "SUPPLY"
+	SUPPLYREQUESTTYPE_WITHDRAW                 SupplyRequestType = "WITHDRAW"
+	SUPPLYREQUESTTYPE_UTILIZATION              SupplyRequestType = "UTILIZATION"
+	SUPPLYREQUESTTYPE_UNKNOWN_DEFAULT_OPEN_API SupplyRequestType = "unknown_default_open_api"
 )
 
 // All allowed values of SupplyRequestType enum
@@ -30,6 +31,7 @@ var AllowedSupplyRequestTypeEnumValues = []SupplyRequestType{
 	"SUPPLY",
 	"WITHDRAW",
 	"UTILIZATION",
+	"unknown_default_open_api",
 }
 
 func (v *SupplyRequestType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *SupplyRequestType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid SupplyRequestType", value)
+	*v = SUPPLYREQUESTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewSupplyRequestTypeFromValue returns a pointer to a valid SupplyRequestType

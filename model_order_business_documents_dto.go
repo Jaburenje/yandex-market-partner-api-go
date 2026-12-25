@@ -19,12 +19,15 @@ var _ MappedNullable = &OrderBusinessDocumentsDTO{}
 
 // OrderBusinessDocumentsDTO Информация о документах.
 type OrderBusinessDocumentsDTO struct {
-	Upd        *DocumentDTO `json:"upd,omitempty"`
-	Ukd        *DocumentDTO `json:"ukd,omitempty"`
-	TorgTwelve *DocumentDTO `json:"torgTwelve,omitempty"`
-	Sf         *DocumentDTO `json:"sf,omitempty"`
-	Ksf        *DocumentDTO `json:"ksf,omitempty"`
+	Upd                  *DocumentDTO `json:"upd,omitempty"`
+	Ukd                  *DocumentDTO `json:"ukd,omitempty"`
+	TorgTwelve           *DocumentDTO `json:"torgTwelve,omitempty"`
+	Sf                   *DocumentDTO `json:"sf,omitempty"`
+	Ksf                  *DocumentDTO `json:"ksf,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrderBusinessDocumentsDTO OrderBusinessDocumentsDTO
 
 // NewOrderBusinessDocumentsDTO instantiates a new OrderBusinessDocumentsDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -228,7 +231,37 @@ func (o OrderBusinessDocumentsDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Ksf) {
 		toSerialize["ksf"] = o.Ksf
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrderBusinessDocumentsDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrderBusinessDocumentsDTO := _OrderBusinessDocumentsDTO{}
+
+	err = json.Unmarshal(data, &varOrderBusinessDocumentsDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrderBusinessDocumentsDTO(varOrderBusinessDocumentsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "upd")
+		delete(additionalProperties, "ukd")
+		delete(additionalProperties, "torgTwelve")
+		delete(additionalProperties, "sf")
+		delete(additionalProperties, "ksf")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrderBusinessDocumentsDTO struct {

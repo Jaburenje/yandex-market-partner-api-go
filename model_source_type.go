@@ -20,14 +20,16 @@ type SourceType string
 
 // List of SourceType
 const (
-	SOURCETYPE_SELLER     SourceType = "SELLER"
-	SOURCETYPE_ADVERTISER SourceType = "ADVERTISER"
+	SOURCETYPE_SELLER                   SourceType = "SELLER"
+	SOURCETYPE_ADVERTISER               SourceType = "ADVERTISER"
+	SOURCETYPE_UNKNOWN_DEFAULT_OPEN_API SourceType = "unknown_default_open_api"
 )
 
 // All allowed values of SourceType enum
 var AllowedSourceTypeEnumValues = []SourceType{
 	"SELLER",
 	"ADVERTISER",
+	"unknown_default_open_api",
 }
 
 func (v *SourceType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *SourceType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid SourceType", value)
+	*v = SOURCETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewSourceTypeFromValue returns a pointer to a valid SourceType

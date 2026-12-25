@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &UpdateSizeTablesRequest{}
 // UpdateSizeTablesRequest Таблицы размеров для полного обновления.
 type UpdateSizeTablesRequest struct {
 	// Таблицы размеров с новым содержимым. Обрабатываются по порядку, каждая независимо от остальных.  Идентификаторы таблиц не должны повторяться в одном запросе. Если идентификаторы повторяются, запрос не обрабатывается.  Суммарно во всех таблицах — не больше 5000 ячеек. Если ячеек больше, запрос не обрабатывается.
-	SizeTables []UpdateSizeTableDTO `json:"sizeTables"`
+	SizeTables           []UpdateSizeTableDTO `json:"sizeTables"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateSizeTablesRequest UpdateSizeTablesRequest
@@ -80,6 +80,11 @@ func (o UpdateSizeTablesRequest) MarshalJSON() ([]byte, error) {
 func (o UpdateSizeTablesRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["sizeTables"] = o.SizeTables
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *UpdateSizeTablesRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateSizeTablesRequest := _UpdateSizeTablesRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateSizeTablesRequest)
+	err = json.Unmarshal(data, &varUpdateSizeTablesRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateSizeTablesRequest(varUpdateSizeTablesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sizeTables")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

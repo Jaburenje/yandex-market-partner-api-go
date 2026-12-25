@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,7 +20,8 @@ var _ MappedNullable = &EmptyApiResponse{}
 
 // EmptyApiResponse Пустой ответ сервера.
 type EmptyApiResponse struct {
-	Status ApiResponseStatusType `json:"status"`
+	Status               ApiResponseStatusType `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _EmptyApiResponse EmptyApiResponse
@@ -79,6 +79,11 @@ func (o EmptyApiResponse) MarshalJSON() ([]byte, error) {
 func (o EmptyApiResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *EmptyApiResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varEmptyApiResponse := _EmptyApiResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varEmptyApiResponse)
+	err = json.Unmarshal(data, &varEmptyApiResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = EmptyApiResponse(varEmptyApiResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

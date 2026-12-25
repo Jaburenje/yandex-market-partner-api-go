@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &UpdateOfferMappingDTO{}
 
 // UpdateOfferMappingDTO Информация о товаре.
 type UpdateOfferMappingDTO struct {
-	Offer   UpdateOfferDTO    `json:"offer"`
-	Mapping *UpdateMappingDTO `json:"mapping,omitempty"`
+	Offer                UpdateOfferDTO    `json:"offer"`
+	Mapping              *UpdateMappingDTO `json:"mapping,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateOfferMappingDTO UpdateOfferMappingDTO
@@ -115,6 +115,11 @@ func (o UpdateOfferMappingDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Mapping) {
 		toSerialize["mapping"] = o.Mapping
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *UpdateOfferMappingDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateOfferMappingDTO := _UpdateOfferMappingDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateOfferMappingDTO)
+	err = json.Unmarshal(data, &varUpdateOfferMappingDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateOfferMappingDTO(varUpdateOfferMappingDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offer")
+		delete(additionalProperties, "mapping")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

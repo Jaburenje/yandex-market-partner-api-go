@@ -20,11 +20,12 @@ type CisStatusType string
 
 // List of CisStatusType
 const (
-	CISSTATUSTYPE_OK                CisStatusType = "OK"
-	CISSTATUSTYPE_FAILED            CisStatusType = "FAILED"
-	CISSTATUSTYPE_IN_PROGRESS       CisStatusType = "IN_PROGRESS"
-	CISSTATUSTYPE_INVALID           CisStatusType = "INVALID"
-	CISSTATUSTYPE_NOT_ON_VALIDATION CisStatusType = "NOT_ON_VALIDATION"
+	CISSTATUSTYPE_OK                       CisStatusType = "OK"
+	CISSTATUSTYPE_FAILED                   CisStatusType = "FAILED"
+	CISSTATUSTYPE_IN_PROGRESS              CisStatusType = "IN_PROGRESS"
+	CISSTATUSTYPE_INVALID                  CisStatusType = "INVALID"
+	CISSTATUSTYPE_NOT_ON_VALIDATION        CisStatusType = "NOT_ON_VALIDATION"
+	CISSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API CisStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of CisStatusType enum
@@ -34,6 +35,7 @@ var AllowedCisStatusTypeEnumValues = []CisStatusType{
 	"IN_PROGRESS",
 	"INVALID",
 	"NOT_ON_VALIDATION",
+	"unknown_default_open_api",
 }
 
 func (v *CisStatusType) UnmarshalJSON(src []byte) error {
@@ -50,7 +52,8 @@ func (v *CisStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid CisStatusType", value)
+	*v = CISSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewCisStatusTypeFromValue returns a pointer to a valid CisStatusType

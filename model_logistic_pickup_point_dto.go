@@ -28,8 +28,11 @@ type LogisticPickupPointDTO struct {
 	Instruction *string            `json:"instruction,omitempty"`
 	Type        *LogisticPointType `json:"type,omitempty"`
 	// Идентификатор логистического партнера, к которому относится логистическая точка.
-	LogisticPartnerId *int64 `json:"logisticPartnerId,omitempty"`
+	LogisticPartnerId    *int64 `json:"logisticPartnerId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _LogisticPickupPointDTO LogisticPickupPointDTO
 
 // NewLogisticPickupPointDTO instantiates a new LogisticPickupPointDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -268,7 +271,38 @@ func (o LogisticPickupPointDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.LogisticPartnerId) {
 		toSerialize["logisticPartnerId"] = o.LogisticPartnerId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *LogisticPickupPointDTO) UnmarshalJSON(data []byte) (err error) {
+	varLogisticPickupPointDTO := _LogisticPickupPointDTO{}
+
+	err = json.Unmarshal(data, &varLogisticPickupPointDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = LogisticPickupPointDTO(varLogisticPickupPointDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "instruction")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "logisticPartnerId")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableLogisticPickupPointDTO struct {

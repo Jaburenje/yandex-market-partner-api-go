@@ -24,8 +24,11 @@ type GoodsFeedbackDescriptionDTO struct {
 	// Описание минусов товара в отзыве.
 	Disadvantages *string `json:"disadvantages,omitempty"`
 	// Комментарий в отзыве.
-	Comment *string `json:"comment,omitempty"`
+	Comment              *string `json:"comment,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GoodsFeedbackDescriptionDTO GoodsFeedbackDescriptionDTO
 
 // NewGoodsFeedbackDescriptionDTO instantiates a new GoodsFeedbackDescriptionDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o GoodsFeedbackDescriptionDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Comment) {
 		toSerialize["comment"] = o.Comment
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GoodsFeedbackDescriptionDTO) UnmarshalJSON(data []byte) (err error) {
+	varGoodsFeedbackDescriptionDTO := _GoodsFeedbackDescriptionDTO{}
+
+	err = json.Unmarshal(data, &varGoodsFeedbackDescriptionDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GoodsFeedbackDescriptionDTO(varGoodsFeedbackDescriptionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "advantages")
+		delete(additionalProperties, "disadvantages")
+		delete(additionalProperties, "comment")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGoodsFeedbackDescriptionDTO struct {

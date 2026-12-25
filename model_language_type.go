@@ -20,14 +20,16 @@ type LanguageType string
 
 // List of LanguageType
 const (
-	LANGUAGETYPE_RU LanguageType = "RU"
-	LANGUAGETYPE_EN LanguageType = "EN"
+	LANGUAGETYPE_RU                       LanguageType = "RU"
+	LANGUAGETYPE_EN                       LanguageType = "EN"
+	LANGUAGETYPE_UNKNOWN_DEFAULT_OPEN_API LanguageType = "unknown_default_open_api"
 )
 
 // All allowed values of LanguageType enum
 var AllowedLanguageTypeEnumValues = []LanguageType{
 	"RU",
 	"EN",
+	"unknown_default_open_api",
 }
 
 func (v *LanguageType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *LanguageType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid LanguageType", value)
+	*v = LANGUAGETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewLanguageTypeFromValue returns a pointer to a valid LanguageType

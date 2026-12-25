@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -39,7 +38,8 @@ type OutletAddressDTO struct {
 	Km *int32 `json:"km,omitempty"`
 	// {% note warning \"Параметр устарел и будет отключен 19.10.2026.\" %}  В ответах города и населенные пункты возвращаются в параметре `regionId`.  {% endnote %}
 	// Deprecated
-	City *string `json:"city,omitempty"`
+	City                 *string `json:"city,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OutletAddressDTO OutletAddressDTO
@@ -380,6 +380,11 @@ func (o OutletAddressDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.City) {
 		toSerialize["city"] = o.City
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -407,15 +412,28 @@ func (o *OutletAddressDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOutletAddressDTO := _OutletAddressDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOutletAddressDTO)
+	err = json.Unmarshal(data, &varOutletAddressDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OutletAddressDTO(varOutletAddressDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "regionId")
+		delete(additionalProperties, "street")
+		delete(additionalProperties, "number")
+		delete(additionalProperties, "building")
+		delete(additionalProperties, "estate")
+		delete(additionalProperties, "block")
+		delete(additionalProperties, "additional")
+		delete(additionalProperties, "km")
+		delete(additionalProperties, "city")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

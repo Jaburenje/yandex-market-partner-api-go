@@ -20,14 +20,16 @@ type ReportLanguageType string
 
 // List of ReportLanguageType
 const (
-	REPORTLANGUAGETYPE_RU ReportLanguageType = "RU"
-	REPORTLANGUAGETYPE_EN ReportLanguageType = "EN"
+	REPORTLANGUAGETYPE_RU                       ReportLanguageType = "RU"
+	REPORTLANGUAGETYPE_EN                       ReportLanguageType = "EN"
+	REPORTLANGUAGETYPE_UNKNOWN_DEFAULT_OPEN_API ReportLanguageType = "unknown_default_open_api"
 )
 
 // All allowed values of ReportLanguageType enum
 var AllowedReportLanguageTypeEnumValues = []ReportLanguageType{
 	"RU",
 	"EN",
+	"unknown_default_open_api",
 }
 
 func (v *ReportLanguageType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *ReportLanguageType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ReportLanguageType", value)
+	*v = REPORTLANGUAGETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewReportLanguageTypeFromValue returns a pointer to a valid ReportLanguageType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type GetCategoriesMaxSaleQuantumDTO struct {
 	// Категории и лимит на установку кванта и минимального количества товаров.
 	Results []MaxSaleQuantumDTO `json:"results"`
 	// Ошибки, которые появились из-за переданных категорий.
-	Errors []CategoryErrorDTO `json:"errors,omitempty"`
+	Errors               []CategoryErrorDTO `json:"errors,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetCategoriesMaxSaleQuantumDTO GetCategoriesMaxSaleQuantumDTO
@@ -118,6 +118,11 @@ func (o GetCategoriesMaxSaleQuantumDTO) ToMap() (map[string]interface{}, error) 
 	if o.Errors != nil {
 		toSerialize["errors"] = o.Errors
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -145,15 +150,21 @@ func (o *GetCategoriesMaxSaleQuantumDTO) UnmarshalJSON(data []byte) (err error) 
 
 	varGetCategoriesMaxSaleQuantumDTO := _GetCategoriesMaxSaleQuantumDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetCategoriesMaxSaleQuantumDTO)
+	err = json.Unmarshal(data, &varGetCategoriesMaxSaleQuantumDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetCategoriesMaxSaleQuantumDTO(varGetCategoriesMaxSaleQuantumDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "results")
+		delete(additionalProperties, "errors")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

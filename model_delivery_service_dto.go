@@ -22,8 +22,11 @@ type DeliveryServiceDTO struct {
 	// Идентификатор службы доставки.
 	Id *int64 `json:"id,omitempty"`
 	// Название службы доставки.
-	Name *string `json:"name,omitempty"`
+	Name                 *string `json:"name,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _DeliveryServiceDTO DeliveryServiceDTO
 
 // NewDeliveryServiceDTO instantiates a new DeliveryServiceDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o DeliveryServiceDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *DeliveryServiceDTO) UnmarshalJSON(data []byte) (err error) {
+	varDeliveryServiceDTO := _DeliveryServiceDTO{}
+
+	err = json.Unmarshal(data, &varDeliveryServiceDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = DeliveryServiceDTO(varDeliveryServiceDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableDeliveryServiceDTO struct {

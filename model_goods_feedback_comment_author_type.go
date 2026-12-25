@@ -20,9 +20,10 @@ type GoodsFeedbackCommentAuthorType string
 
 // List of GoodsFeedbackCommentAuthorType
 const (
-	GOODSFEEDBACKCOMMENTAUTHORTYPE_USER     GoodsFeedbackCommentAuthorType = "USER"
-	GOODSFEEDBACKCOMMENTAUTHORTYPE_BUSINESS GoodsFeedbackCommentAuthorType = "BUSINESS"
-	GOODSFEEDBACKCOMMENTAUTHORTYPE_BRAND    GoodsFeedbackCommentAuthorType = "BRAND"
+	GOODSFEEDBACKCOMMENTAUTHORTYPE_USER                     GoodsFeedbackCommentAuthorType = "USER"
+	GOODSFEEDBACKCOMMENTAUTHORTYPE_BUSINESS                 GoodsFeedbackCommentAuthorType = "BUSINESS"
+	GOODSFEEDBACKCOMMENTAUTHORTYPE_BRAND                    GoodsFeedbackCommentAuthorType = "BRAND"
+	GOODSFEEDBACKCOMMENTAUTHORTYPE_UNKNOWN_DEFAULT_OPEN_API GoodsFeedbackCommentAuthorType = "unknown_default_open_api"
 )
 
 // All allowed values of GoodsFeedbackCommentAuthorType enum
@@ -30,6 +31,7 @@ var AllowedGoodsFeedbackCommentAuthorTypeEnumValues = []GoodsFeedbackCommentAuth
 	"USER",
 	"BUSINESS",
 	"BRAND",
+	"unknown_default_open_api",
 }
 
 func (v *GoodsFeedbackCommentAuthorType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *GoodsFeedbackCommentAuthorType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid GoodsFeedbackCommentAuthorType", value)
+	*v = GOODSFEEDBACKCOMMENTAUTHORTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewGoodsFeedbackCommentAuthorTypeFromValue returns a pointer to a valid GoodsFeedbackCommentAuthorType

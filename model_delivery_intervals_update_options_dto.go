@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,6 +22,7 @@ var _ MappedNullable = &DeliveryIntervalsUpdateOptionsDTO{}
 type DeliveryIntervalsUpdateOptionsDTO struct {
 	// Интервалы дат и времени.  Если доступных интервалов нет, возвращается пустой массив.
 	AvailableDeliveryIntervals []DeliveryIntervalsUpdateOptionDTO `json:"availableDeliveryIntervals"`
+	AdditionalProperties       map[string]interface{}
 }
 
 type _DeliveryIntervalsUpdateOptionsDTO DeliveryIntervalsUpdateOptionsDTO
@@ -80,6 +80,11 @@ func (o DeliveryIntervalsUpdateOptionsDTO) MarshalJSON() ([]byte, error) {
 func (o DeliveryIntervalsUpdateOptionsDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["availableDeliveryIntervals"] = o.AvailableDeliveryIntervals
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *DeliveryIntervalsUpdateOptionsDTO) UnmarshalJSON(data []byte) (err erro
 
 	varDeliveryIntervalsUpdateOptionsDTO := _DeliveryIntervalsUpdateOptionsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeliveryIntervalsUpdateOptionsDTO)
+	err = json.Unmarshal(data, &varDeliveryIntervalsUpdateOptionsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeliveryIntervalsUpdateOptionsDTO(varDeliveryIntervalsUpdateOptionsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "availableDeliveryIntervals")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &CalculateTariffsResponseDTO{}
 // CalculateTariffsResponseDTO Расчет стоимости услуг.
 type CalculateTariffsResponseDTO struct {
 	// Стоимость услуг.
-	Offers []CalculateTariffsOfferInfoDTO `json:"offers"`
+	Offers               []CalculateTariffsOfferInfoDTO `json:"offers"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CalculateTariffsResponseDTO CalculateTariffsResponseDTO
@@ -80,6 +80,11 @@ func (o CalculateTariffsResponseDTO) MarshalJSON() ([]byte, error) {
 func (o CalculateTariffsResponseDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["offers"] = o.Offers
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *CalculateTariffsResponseDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCalculateTariffsResponseDTO := _CalculateTariffsResponseDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCalculateTariffsResponseDTO)
+	err = json.Unmarshal(data, &varCalculateTariffsResponseDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CalculateTariffsResponseDTO(varCalculateTariffsResponseDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offers")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

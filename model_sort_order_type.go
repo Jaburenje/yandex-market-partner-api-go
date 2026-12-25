@@ -20,14 +20,16 @@ type SortOrderType string
 
 // List of SortOrderType
 const (
-	SORTORDERTYPE_ASC  SortOrderType = "ASC"
-	SORTORDERTYPE_DESC SortOrderType = "DESC"
+	SORTORDERTYPE_ASC                      SortOrderType = "ASC"
+	SORTORDERTYPE_DESC                     SortOrderType = "DESC"
+	SORTORDERTYPE_UNKNOWN_DEFAULT_OPEN_API SortOrderType = "unknown_default_open_api"
 )
 
 // All allowed values of SortOrderType enum
 var AllowedSortOrderTypeEnumValues = []SortOrderType{
 	"ASC",
 	"DESC",
+	"unknown_default_open_api",
 }
 
 func (v *SortOrderType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *SortOrderType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid SortOrderType", value)
+	*v = SORTORDERTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewSortOrderTypeFromValue returns a pointer to a valid SortOrderType

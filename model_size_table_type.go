@@ -20,14 +20,16 @@ type SizeTableType string
 
 // List of SizeTableType
 const (
-	SIZETABLETYPE_CUSTOM   SizeTableType = "CUSTOM"
-	SIZETABLETYPE_STANDARD SizeTableType = "STANDARD"
+	SIZETABLETYPE_CUSTOM                   SizeTableType = "CUSTOM"
+	SIZETABLETYPE_STANDARD                 SizeTableType = "STANDARD"
+	SIZETABLETYPE_UNKNOWN_DEFAULT_OPEN_API SizeTableType = "unknown_default_open_api"
 )
 
 // All allowed values of SizeTableType enum
 var AllowedSizeTableTypeEnumValues = []SizeTableType{
 	"CUSTOM",
 	"STANDARD",
+	"unknown_default_open_api",
 }
 
 func (v *SizeTableType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *SizeTableType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid SizeTableType", value)
+	*v = SIZETABLETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewSizeTableTypeFromValue returns a pointer to a valid SizeTableType

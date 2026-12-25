@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type TariffDTO struct {
 	Amount   float32      `json:"amount"`
 	Currency CurrencyType `json:"currency"`
 	// Параметры расчета тарифа.
-	Parameters []TariffParameterDTO `json:"parameters"`
+	Parameters           []TariffParameterDTO `json:"parameters"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _TariffDTO TariffDTO
@@ -162,6 +162,11 @@ func (o TariffDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["amount"] = o.Amount
 	toSerialize["currency"] = o.Currency
 	toSerialize["parameters"] = o.Parameters
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -192,15 +197,23 @@ func (o *TariffDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varTariffDTO := _TariffDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varTariffDTO)
+	err = json.Unmarshal(data, &varTariffDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = TariffDTO(varTariffDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "amount")
+		delete(additionalProperties, "currency")
+		delete(additionalProperties, "parameters")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

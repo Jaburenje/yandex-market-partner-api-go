@@ -20,14 +20,16 @@ type WarehouseComponentType string
 
 // List of WarehouseComponentType
 const (
-	WAREHOUSECOMPONENTTYPE_ADDRESS WarehouseComponentType = "ADDRESS"
-	WAREHOUSECOMPONENTTYPE_STATUS  WarehouseComponentType = "STATUS"
+	WAREHOUSECOMPONENTTYPE_ADDRESS                  WarehouseComponentType = "ADDRESS"
+	WAREHOUSECOMPONENTTYPE_STATUS                   WarehouseComponentType = "STATUS"
+	WAREHOUSECOMPONENTTYPE_UNKNOWN_DEFAULT_OPEN_API WarehouseComponentType = "unknown_default_open_api"
 )
 
 // All allowed values of WarehouseComponentType enum
 var AllowedWarehouseComponentTypeEnumValues = []WarehouseComponentType{
 	"ADDRESS",
 	"STATUS",
+	"unknown_default_open_api",
 }
 
 func (v *WarehouseComponentType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *WarehouseComponentType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid WarehouseComponentType", value)
+	*v = WAREHOUSECOMPONENTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewWarehouseComponentTypeFromValue returns a pointer to a valid WarehouseComponentType

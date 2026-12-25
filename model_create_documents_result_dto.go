@@ -22,8 +22,11 @@ type CreateDocumentsResultDTO struct {
 	// Документы, созданные этим запросом.
 	Documents []BusinessDocumentDTO `json:"documents,omitempty"`
 	// Ошибки документов, которые не удалось создать.
-	Errors []CreateDocumentErrorDTO `json:"errors,omitempty"`
+	Errors               []CreateDocumentErrorDTO `json:"errors,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CreateDocumentsResultDTO CreateDocumentsResultDTO
 
 // NewCreateDocumentsResultDTO instantiates a new CreateDocumentsResultDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -124,7 +127,34 @@ func (o CreateDocumentsResultDTO) ToMap() (map[string]interface{}, error) {
 	if o.Errors != nil {
 		toSerialize["errors"] = o.Errors
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CreateDocumentsResultDTO) UnmarshalJSON(data []byte) (err error) {
+	varCreateDocumentsResultDTO := _CreateDocumentsResultDTO{}
+
+	err = json.Unmarshal(data, &varCreateDocumentsResultDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CreateDocumentsResultDTO(varCreateDocumentsResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "documents")
+		delete(additionalProperties, "errors")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCreateDocumentsResultDTO struct {

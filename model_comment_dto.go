@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -35,8 +34,9 @@ type CommentDTO struct {
 	// Идентификатор ответа на вопрос.
 	AnswerId int64 `json:"answerId"`
 	// Дата создания комментария.
-	CreatedAt time.Time `json:"createdAt"`
-	Votes     *VotesDTO `json:"votes,omitempty"`
+	CreatedAt            time.Time `json:"createdAt"`
+	Votes                *VotesDTO `json:"votes,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CommentDTO CommentDTO
@@ -338,6 +338,11 @@ func (o CommentDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Votes) {
 		toSerialize["votes"] = o.Votes
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -369,15 +374,28 @@ func (o *CommentDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCommentDTO := _CommentDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCommentDTO)
+	err = json.Unmarshal(data, &varCommentDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CommentDTO(varCommentDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "text")
+		delete(additionalProperties, "canModify")
+		delete(additionalProperties, "parentId")
+		delete(additionalProperties, "author")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "answerId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "votes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

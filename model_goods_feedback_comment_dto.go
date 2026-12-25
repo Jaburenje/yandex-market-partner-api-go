@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -32,7 +31,8 @@ type GoodsFeedbackCommentDTO struct {
 	Author   *GoodsFeedbackCommentAuthorDTO `json:"author,omitempty"`
 	Status   GoodsFeedbackCommentStatusType `json:"status"`
 	// Идентификатор отзыва.
-	FeedbackId int64 `json:"feedbackId"`
+	FeedbackId           int64 `json:"feedbackId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GoodsFeedbackCommentDTO GoodsFeedbackCommentDTO
@@ -273,6 +273,11 @@ func (o GoodsFeedbackCommentDTO) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["status"] = o.Status
 	toSerialize["feedbackId"] = o.FeedbackId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -303,15 +308,26 @@ func (o *GoodsFeedbackCommentDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGoodsFeedbackCommentDTO := _GoodsFeedbackCommentDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGoodsFeedbackCommentDTO)
+	err = json.Unmarshal(data, &varGoodsFeedbackCommentDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GoodsFeedbackCommentDTO(varGoodsFeedbackCommentDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "text")
+		delete(additionalProperties, "canModify")
+		delete(additionalProperties, "parentId")
+		delete(additionalProperties, "author")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "feedbackId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

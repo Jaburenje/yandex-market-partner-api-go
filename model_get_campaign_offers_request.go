@@ -28,8 +28,11 @@ type GetCampaignOffersRequest struct {
 	// Фильтр по брендам.
 	VendorNames []string `json:"vendorNames,omitempty"`
 	// Фильтр по тегам.
-	Tags []string `json:"tags,omitempty"`
+	Tags                 []string `json:"tags,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetCampaignOffersRequest GetCampaignOffersRequest
 
 // NewGetCampaignOffersRequest instantiates a new GetCampaignOffersRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -238,7 +241,37 @@ func (o GetCampaignOffersRequest) ToMap() (map[string]interface{}, error) {
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetCampaignOffersRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetCampaignOffersRequest := _GetCampaignOffersRequest{}
+
+	err = json.Unmarshal(data, &varGetCampaignOffersRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetCampaignOffersRequest(varGetCampaignOffersRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerIds")
+		delete(additionalProperties, "statuses")
+		delete(additionalProperties, "categoryIds")
+		delete(additionalProperties, "vendorNames")
+		delete(additionalProperties, "tags")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetCampaignOffersRequest struct {

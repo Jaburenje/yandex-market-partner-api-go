@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -29,7 +28,8 @@ type OrderItemPromoDTO struct {
 	// Идентификатор акции поставщика.
 	ShopPromoId *string `json:"shopPromoId,omitempty"`
 	// Идентификатор акции в рамках соглашения на оказание услуг по продвижению сервиса между Маркетом и продавцом.
-	MarketPromoId *string `json:"marketPromoId,omitempty"`
+	MarketPromoId        *string `json:"marketPromoId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderItemPromoDTO OrderItemPromoDTO
@@ -218,6 +218,11 @@ func (o OrderItemPromoDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.MarketPromoId) {
 		toSerialize["marketPromoId"] = o.MarketPromoId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -246,15 +251,24 @@ func (o *OrderItemPromoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderItemPromoDTO := _OrderItemPromoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderItemPromoDTO)
+	err = json.Unmarshal(data, &varOrderItemPromoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderItemPromoDTO(varOrderItemPromoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "discount")
+		delete(additionalProperties, "subsidy")
+		delete(additionalProperties, "shopPromoId")
+		delete(additionalProperties, "marketPromoId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

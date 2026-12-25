@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -40,7 +39,8 @@ type GenerateUnitedMarketplaceServicesReportRequest struct {
 	// Список ИНН, которые нужны в отчете.
 	Inns []string `json:"inns,omitempty"`
 	// Список идентификаторов кампании тех магазинов, которые нужны в отчете.
-	CampaignIds []int64 `json:"campaignIds,omitempty"`
+	CampaignIds          []int64 `json:"campaignIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateUnitedMarketplaceServicesReportRequest GenerateUnitedMarketplaceServicesReportRequest
@@ -416,6 +416,11 @@ func (o GenerateUnitedMarketplaceServicesReportRequest) ToMap() (map[string]inte
 	if o.CampaignIds != nil {
 		toSerialize["campaignIds"] = o.CampaignIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -443,15 +448,29 @@ func (o *GenerateUnitedMarketplaceServicesReportRequest) UnmarshalJSON(data []by
 
 	varGenerateUnitedMarketplaceServicesReportRequest := _GenerateUnitedMarketplaceServicesReportRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateUnitedMarketplaceServicesReportRequest)
+	err = json.Unmarshal(data, &varGenerateUnitedMarketplaceServicesReportRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateUnitedMarketplaceServicesReportRequest(varGenerateUnitedMarketplaceServicesReportRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "businessId")
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		delete(additionalProperties, "yearFrom")
+		delete(additionalProperties, "monthFrom")
+		delete(additionalProperties, "yearTo")
+		delete(additionalProperties, "monthTo")
+		delete(additionalProperties, "placementPrograms")
+		delete(additionalProperties, "inns")
+		delete(additionalProperties, "campaignIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &UpdateExternalOrderIdRequest{}
 // UpdateExternalOrderIdRequest Список заказов.
 type UpdateExternalOrderIdRequest struct {
 	// Внешний идентификатор заказа.
-	ExternalOrderId string `json:"externalOrderId"`
+	ExternalOrderId      string `json:"externalOrderId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateExternalOrderIdRequest UpdateExternalOrderIdRequest
@@ -80,6 +80,11 @@ func (o UpdateExternalOrderIdRequest) MarshalJSON() ([]byte, error) {
 func (o UpdateExternalOrderIdRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["externalOrderId"] = o.ExternalOrderId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *UpdateExternalOrderIdRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateExternalOrderIdRequest := _UpdateExternalOrderIdRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateExternalOrderIdRequest)
+	err = json.Unmarshal(data, &varUpdateExternalOrderIdRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateExternalOrderIdRequest(varUpdateExternalOrderIdRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "externalOrderId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

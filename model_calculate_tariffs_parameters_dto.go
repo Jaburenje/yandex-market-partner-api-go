@@ -24,9 +24,12 @@ type CalculateTariffsParametersDTO struct {
 	SellingProgram *SellingProgramType   `json:"sellingProgram,omitempty"`
 	Frequency      *PaymentFrequencyType `json:"frequency,omitempty"`
 	// Отсрочка выплат в неделях.  Если передаете `paymentDelayWeeks`, обязательно укажите `frequency`.  Для ежедневных выплат (`DAILY`) в России и для любого графика выплат на Market Yandex Go в Узбекистане передайте `0` или пропустите параметр.  Для еженедельных выплат (`WEEKLY`) в России укажите `1`, `2` или `4`. Это правило действует и при продажах из-за рубежа в Россию по модели `FBS` или `FBY`.
-	PaymentDelayWeeks *int32        `json:"paymentDelayWeeks,omitempty"`
-	Currency          *CurrencyType `json:"currency,omitempty"`
+	PaymentDelayWeeks    *int32        `json:"paymentDelayWeeks,omitempty"`
+	Currency             *CurrencyType `json:"currency,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CalculateTariffsParametersDTO CalculateTariffsParametersDTO
 
 // NewCalculateTariffsParametersDTO instantiates a new CalculateTariffsParametersDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -230,7 +233,37 @@ func (o CalculateTariffsParametersDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Currency) {
 		toSerialize["currency"] = o.Currency
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CalculateTariffsParametersDTO) UnmarshalJSON(data []byte) (err error) {
+	varCalculateTariffsParametersDTO := _CalculateTariffsParametersDTO{}
+
+	err = json.Unmarshal(data, &varCalculateTariffsParametersDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CalculateTariffsParametersDTO(varCalculateTariffsParametersDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "sellingProgram")
+		delete(additionalProperties, "frequency")
+		delete(additionalProperties, "paymentDelayWeeks")
+		delete(additionalProperties, "currency")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCalculateTariffsParametersDTO struct {

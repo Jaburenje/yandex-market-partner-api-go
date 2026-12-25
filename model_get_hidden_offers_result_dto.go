@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &GetHiddenOffersResultDTO{}
 type GetHiddenOffersResultDTO struct {
 	Paging *PackagingScrollingPagerDTO `json:"paging,omitempty"`
 	// Список скрытых товаров.
-	HiddenOffers []HiddenOfferDTO `json:"hiddenOffers"`
+	HiddenOffers         []HiddenOfferDTO `json:"hiddenOffers"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetHiddenOffersResultDTO GetHiddenOffersResultDTO
@@ -116,6 +116,11 @@ func (o GetHiddenOffersResultDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["paging"] = o.Paging
 	}
 	toSerialize["hiddenOffers"] = o.HiddenOffers
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *GetHiddenOffersResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetHiddenOffersResultDTO := _GetHiddenOffersResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetHiddenOffersResultDTO)
+	err = json.Unmarshal(data, &varGetHiddenOffersResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetHiddenOffersResultDTO(varGetHiddenOffersResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "paging")
+		delete(additionalProperties, "hiddenOffers")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

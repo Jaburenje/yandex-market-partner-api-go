@@ -39,6 +39,7 @@ const (
 	CHANNELTYPE_YANDEX_ECOSYSTEM_CHANNELS ChannelType = "YANDEX_ECOSYSTEM_CHANNELS"
 	CHANNELTYPE_PARTNERS_MAIN_BANNER      ChannelType = "PARTNERS_MAIN_BANNER"
 	CHANNELTYPE_OTHER                     ChannelType = "OTHER"
+	CHANNELTYPE_UNKNOWN_DEFAULT_OPEN_API  ChannelType = "unknown_default_open_api"
 )
 
 // All allowed values of ChannelType enum
@@ -62,6 +63,7 @@ var AllowedChannelTypeEnumValues = []ChannelType{
 	"YANDEX_ECOSYSTEM_CHANNELS",
 	"PARTNERS_MAIN_BANNER",
 	"OTHER",
+	"unknown_default_open_api",
 }
 
 func (v *ChannelType) UnmarshalJSON(src []byte) error {
@@ -78,7 +80,8 @@ func (v *ChannelType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ChannelType", value)
+	*v = CHANNELTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewChannelTypeFromValue returns a pointer to a valid ChannelType

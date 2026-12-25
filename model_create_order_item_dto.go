@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,8 +23,9 @@ type CreateOrderItemDTO struct {
 	// Ваш SKU — идентификатор товара в вашей системе.  Правила использования SKU:  * У каждого товара SKU должен быть свой.  * Уже заданный SKU нельзя освободить и использовать заново для другого товара. Каждый товар должен получать новый идентификатор, до того никогда не использовавшийся в вашем каталоге.  SKU товара можно изменить в кабинете продавца на Маркете. О том, как это сделать, читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/assortment/operations/edit-sku).  {% note warning %}  Пробельные символы в начале и конце значения автоматически удаляются. Например, `\"  SKU123  \"` и `\"SKU123\"` будут обработаны как одинаковые значения.  {% endnote %}  [Что такое SKU и как его назначать](https://yandex.ru/support/marketplace/assortment/add/index.html#fields)
 	OfferId string `json:"offerId" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
 	// Количество единиц товара.
-	Count int32        `json:"count"`
-	Price BasePriceDTO `json:"price"`
+	Count                int32        `json:"count"`
+	Price                BasePriceDTO `json:"price"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateOrderItemDTO CreateOrderItemDTO
@@ -135,6 +135,11 @@ func (o CreateOrderItemDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["offerId"] = o.OfferId
 	toSerialize["count"] = o.Count
 	toSerialize["price"] = o.Price
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -164,15 +169,22 @@ func (o *CreateOrderItemDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateOrderItemDTO := _CreateOrderItemDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateOrderItemDTO)
+	err = json.Unmarshal(data, &varCreateOrderItemDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateOrderItemDTO(varCreateOrderItemDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "price")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

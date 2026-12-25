@@ -19,9 +19,12 @@ var _ MappedNullable = &PriceCompetitivenessThresholdsDTO{}
 
 // PriceCompetitivenessThresholdsDTO Максимальные значения цены, при которых она является привлекательной или умеренной.
 type PriceCompetitivenessThresholdsDTO struct {
-	OptimalPrice *BasePriceDTO `json:"optimalPrice,omitempty"`
-	AveragePrice *BasePriceDTO `json:"averagePrice,omitempty"`
+	OptimalPrice         *BasePriceDTO `json:"optimalPrice,omitempty"`
+	AveragePrice         *BasePriceDTO `json:"averagePrice,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _PriceCompetitivenessThresholdsDTO PriceCompetitivenessThresholdsDTO
 
 // NewPriceCompetitivenessThresholdsDTO instantiates a new PriceCompetitivenessThresholdsDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o PriceCompetitivenessThresholdsDTO) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.AveragePrice) {
 		toSerialize["averagePrice"] = o.AveragePrice
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *PriceCompetitivenessThresholdsDTO) UnmarshalJSON(data []byte) (err error) {
+	varPriceCompetitivenessThresholdsDTO := _PriceCompetitivenessThresholdsDTO{}
+
+	err = json.Unmarshal(data, &varPriceCompetitivenessThresholdsDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PriceCompetitivenessThresholdsDTO(varPriceCompetitivenessThresholdsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "optimalPrice")
+		delete(additionalProperties, "averagePrice")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullablePriceCompetitivenessThresholdsDTO struct {

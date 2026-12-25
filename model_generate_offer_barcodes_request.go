@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type GenerateOfferBarcodesRequest struct {
 	// Список товаров, для которых нужно сгенерировать штрихкоды.
 	OfferIds []string `json:"offerIds"`
 	// Для каких товаров нужно сгенерировать штрихкоды:  * `false` — для всех, которые переданы в запросе. * `true` — только для тех, у которых их нет.
-	SkipIfExists *bool `json:"skipIfExists,omitempty"`
+	SkipIfExists         *bool `json:"skipIfExists,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateOfferBarcodesRequest GenerateOfferBarcodesRequest
@@ -121,6 +121,11 @@ func (o GenerateOfferBarcodesRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SkipIfExists) {
 		toSerialize["skipIfExists"] = o.SkipIfExists
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -148,15 +153,21 @@ func (o *GenerateOfferBarcodesRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGenerateOfferBarcodesRequest := _GenerateOfferBarcodesRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateOfferBarcodesRequest)
+	err = json.Unmarshal(data, &varGenerateOfferBarcodesRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateOfferBarcodesRequest(varGenerateOfferBarcodesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerIds")
+		delete(additionalProperties, "skipIfExists")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

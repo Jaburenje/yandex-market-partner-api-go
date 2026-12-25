@@ -20,14 +20,16 @@ type OrderCancellationReasonType string
 
 // List of OrderCancellationReasonType
 const (
-	ORDERCANCELLATIONREASONTYPE_ORDER_DELIVERED   OrderCancellationReasonType = "ORDER_DELIVERED"
-	ORDERCANCELLATIONREASONTYPE_ORDER_IN_DELIVERY OrderCancellationReasonType = "ORDER_IN_DELIVERY"
+	ORDERCANCELLATIONREASONTYPE_ORDER_DELIVERED          OrderCancellationReasonType = "ORDER_DELIVERED"
+	ORDERCANCELLATIONREASONTYPE_ORDER_IN_DELIVERY        OrderCancellationReasonType = "ORDER_IN_DELIVERY"
+	ORDERCANCELLATIONREASONTYPE_UNKNOWN_DEFAULT_OPEN_API OrderCancellationReasonType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderCancellationReasonType enum
 var AllowedOrderCancellationReasonTypeEnumValues = []OrderCancellationReasonType{
 	"ORDER_DELIVERED",
 	"ORDER_IN_DELIVERY",
+	"unknown_default_open_api",
 }
 
 func (v *OrderCancellationReasonType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *OrderCancellationReasonType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderCancellationReasonType", value)
+	*v = ORDERCANCELLATIONREASONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderCancellationReasonTypeFromValue returns a pointer to a valid OrderCancellationReasonType

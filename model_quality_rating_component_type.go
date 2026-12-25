@@ -20,14 +20,15 @@ type QualityRatingComponentType string
 
 // List of QualityRatingComponentType
 const (
-	QUALITYRATINGCOMPONENTTYPE_DBS_CANCELLATION_RATE  QualityRatingComponentType = "DBS_CANCELLATION_RATE"
-	QUALITYRATINGCOMPONENTTYPE_DBS_LATE_DELIVERY_RATE QualityRatingComponentType = "DBS_LATE_DELIVERY_RATE"
-	QUALITYRATINGCOMPONENTTYPE_FBS_CANCELLATION_RATE  QualityRatingComponentType = "FBS_CANCELLATION_RATE"
-	QUALITYRATINGCOMPONENTTYPE_FBS_LATE_SHIP_RATE     QualityRatingComponentType = "FBS_LATE_SHIP_RATE"
-	QUALITYRATINGCOMPONENTTYPE_FBY_LATE_DELIVERY_RATE QualityRatingComponentType = "FBY_LATE_DELIVERY_RATE"
-	QUALITYRATINGCOMPONENTTYPE_FBY_CANCELLATION_RATE  QualityRatingComponentType = "FBY_CANCELLATION_RATE"
-	QUALITYRATINGCOMPONENTTYPE_FBY_DELIVERY_DIFF_RATE QualityRatingComponentType = "FBY_DELIVERY_DIFF_RATE"
-	QUALITYRATINGCOMPONENTTYPE_FBY_LATE_EDITING_RATE  QualityRatingComponentType = "FBY_LATE_EDITING_RATE"
+	QUALITYRATINGCOMPONENTTYPE_DBS_CANCELLATION_RATE    QualityRatingComponentType = "DBS_CANCELLATION_RATE"
+	QUALITYRATINGCOMPONENTTYPE_DBS_LATE_DELIVERY_RATE   QualityRatingComponentType = "DBS_LATE_DELIVERY_RATE"
+	QUALITYRATINGCOMPONENTTYPE_FBS_CANCELLATION_RATE    QualityRatingComponentType = "FBS_CANCELLATION_RATE"
+	QUALITYRATINGCOMPONENTTYPE_FBS_LATE_SHIP_RATE       QualityRatingComponentType = "FBS_LATE_SHIP_RATE"
+	QUALITYRATINGCOMPONENTTYPE_FBY_LATE_DELIVERY_RATE   QualityRatingComponentType = "FBY_LATE_DELIVERY_RATE"
+	QUALITYRATINGCOMPONENTTYPE_FBY_CANCELLATION_RATE    QualityRatingComponentType = "FBY_CANCELLATION_RATE"
+	QUALITYRATINGCOMPONENTTYPE_FBY_DELIVERY_DIFF_RATE   QualityRatingComponentType = "FBY_DELIVERY_DIFF_RATE"
+	QUALITYRATINGCOMPONENTTYPE_FBY_LATE_EDITING_RATE    QualityRatingComponentType = "FBY_LATE_EDITING_RATE"
+	QUALITYRATINGCOMPONENTTYPE_UNKNOWN_DEFAULT_OPEN_API QualityRatingComponentType = "unknown_default_open_api"
 )
 
 // All allowed values of QualityRatingComponentType enum
@@ -40,6 +41,7 @@ var AllowedQualityRatingComponentTypeEnumValues = []QualityRatingComponentType{
 	"FBY_CANCELLATION_RATE",
 	"FBY_DELIVERY_DIFF_RATE",
 	"FBY_LATE_EDITING_RATE",
+	"unknown_default_open_api",
 }
 
 func (v *QualityRatingComponentType) UnmarshalJSON(src []byte) error {
@@ -56,7 +58,8 @@ func (v *QualityRatingComponentType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid QualityRatingComponentType", value)
+	*v = QUALITYRATINGCOMPONENTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewQualityRatingComponentTypeFromValue returns a pointer to a valid QualityRatingComponentType

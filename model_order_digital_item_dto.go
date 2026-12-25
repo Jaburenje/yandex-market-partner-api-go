@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,7 +27,8 @@ type OrderDigitalItemDTO struct {
 	// Инструкция по активации.  Для форматирования текста можно использовать теги HTML:  * \\<h>, \\<h1>, \\<h2> и так далее — для заголовков; * \\<br> и \\<p> — для переноса строки; * \\<ol> — для нумерованного списка; * \\<ul> — для маркированного списка; * \\<li> — для создания элементов списка (должен находиться внутри \\<ol> или \\<ul>); * \\<div> — поддерживается, но не влияет на отображение текста.
 	Slip string `json:"slip"`
 	// Дата, до которой нужно активировать ключи. Если ключи действуют бессрочно, укажите любую дату в отдаленном будущем.  Формат даты: `ГГГГ-ММ-ДД`.
-	ActivateTill string `json:"activate_till"`
+	ActivateTill         string `json:"activate_till"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderDigitalItemDTO OrderDigitalItemDTO
@@ -174,6 +174,11 @@ func (o OrderDigitalItemDTO) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["slip"] = o.Slip
 	toSerialize["activate_till"] = o.ActivateTill
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -203,15 +208,23 @@ func (o *OrderDigitalItemDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderDigitalItemDTO := _OrderDigitalItemDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderDigitalItemDTO)
+	err = json.Unmarshal(data, &varOrderDigitalItemDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderDigitalItemDTO(varOrderDigitalItemDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "codes")
+		delete(additionalProperties, "slip")
+		delete(additionalProperties, "activate_till")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

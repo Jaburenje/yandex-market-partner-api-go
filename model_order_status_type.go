@@ -20,18 +20,19 @@ type OrderStatusType string
 
 // List of OrderStatusType
 const (
-	ORDERSTATUSTYPE_PLACING            OrderStatusType = "PLACING"
-	ORDERSTATUSTYPE_RESERVED           OrderStatusType = "RESERVED"
-	ORDERSTATUSTYPE_UNPAID             OrderStatusType = "UNPAID"
-	ORDERSTATUSTYPE_PROCESSING         OrderStatusType = "PROCESSING"
-	ORDERSTATUSTYPE_DELIVERY           OrderStatusType = "DELIVERY"
-	ORDERSTATUSTYPE_PICKUP             OrderStatusType = "PICKUP"
-	ORDERSTATUSTYPE_DELIVERED          OrderStatusType = "DELIVERED"
-	ORDERSTATUSTYPE_CANCELLED          OrderStatusType = "CANCELLED"
-	ORDERSTATUSTYPE_PENDING            OrderStatusType = "PENDING"
-	ORDERSTATUSTYPE_PARTIALLY_RETURNED OrderStatusType = "PARTIALLY_RETURNED"
-	ORDERSTATUSTYPE_RETURNED           OrderStatusType = "RETURNED"
-	ORDERSTATUSTYPE_UNKNOWN            OrderStatusType = "UNKNOWN"
+	ORDERSTATUSTYPE_PLACING                  OrderStatusType = "PLACING"
+	ORDERSTATUSTYPE_RESERVED                 OrderStatusType = "RESERVED"
+	ORDERSTATUSTYPE_UNPAID                   OrderStatusType = "UNPAID"
+	ORDERSTATUSTYPE_PROCESSING               OrderStatusType = "PROCESSING"
+	ORDERSTATUSTYPE_DELIVERY                 OrderStatusType = "DELIVERY"
+	ORDERSTATUSTYPE_PICKUP                   OrderStatusType = "PICKUP"
+	ORDERSTATUSTYPE_DELIVERED                OrderStatusType = "DELIVERED"
+	ORDERSTATUSTYPE_CANCELLED                OrderStatusType = "CANCELLED"
+	ORDERSTATUSTYPE_PENDING                  OrderStatusType = "PENDING"
+	ORDERSTATUSTYPE_PARTIALLY_RETURNED       OrderStatusType = "PARTIALLY_RETURNED"
+	ORDERSTATUSTYPE_RETURNED                 OrderStatusType = "RETURNED"
+	ORDERSTATUSTYPE_UNKNOWN                  OrderStatusType = "UNKNOWN"
+	ORDERSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API OrderStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderStatusType enum
@@ -48,6 +49,7 @@ var AllowedOrderStatusTypeEnumValues = []OrderStatusType{
 	"PARTIALLY_RETURNED",
 	"RETURNED",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *OrderStatusType) UnmarshalJSON(src []byte) error {
@@ -64,7 +66,8 @@ func (v *OrderStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderStatusType", value)
+	*v = ORDERSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderStatusTypeFromValue returns a pointer to a valid OrderStatusType

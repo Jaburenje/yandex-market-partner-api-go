@@ -20,14 +20,16 @@ type FeedbackReactionStatusType string
 
 // List of FeedbackReactionStatusType
 const (
-	FEEDBACKREACTIONSTATUSTYPE_ALL           FeedbackReactionStatusType = "ALL"
-	FEEDBACKREACTIONSTATUSTYPE_NEED_REACTION FeedbackReactionStatusType = "NEED_REACTION"
+	FEEDBACKREACTIONSTATUSTYPE_ALL                      FeedbackReactionStatusType = "ALL"
+	FEEDBACKREACTIONSTATUSTYPE_NEED_REACTION            FeedbackReactionStatusType = "NEED_REACTION"
+	FEEDBACKREACTIONSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API FeedbackReactionStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of FeedbackReactionStatusType enum
 var AllowedFeedbackReactionStatusTypeEnumValues = []FeedbackReactionStatusType{
 	"ALL",
 	"NEED_REACTION",
+	"unknown_default_open_api",
 }
 
 func (v *FeedbackReactionStatusType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *FeedbackReactionStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid FeedbackReactionStatusType", value)
+	*v = FEEDBACKREACTIONSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewFeedbackReactionStatusTypeFromValue returns a pointer to a valid FeedbackReactionStatusType

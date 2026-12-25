@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,6 +23,7 @@ type OfferRecommendationsResultDTO struct {
 	Paging *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
 	// Страница списка товаров.
 	OfferRecommendations []OfferRecommendationDTO `json:"offerRecommendations"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OfferRecommendationsResultDTO OfferRecommendationsResultDTO
@@ -116,6 +116,11 @@ func (o OfferRecommendationsResultDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["paging"] = o.Paging
 	}
 	toSerialize["offerRecommendations"] = o.OfferRecommendations
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *OfferRecommendationsResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOfferRecommendationsResultDTO := _OfferRecommendationsResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOfferRecommendationsResultDTO)
+	err = json.Unmarshal(data, &varOfferRecommendationsResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OfferRecommendationsResultDTO(varOfferRecommendationsResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "paging")
+		delete(additionalProperties, "offerRecommendations")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

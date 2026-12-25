@@ -43,8 +43,11 @@ type OrdersStatsItemDTO struct {
 	// Порог для скидок с Маркетом на момент оформления заказа. [Что это такое?](https://yandex.ru/support/marketplace/marketing/smart-pricing.html#sponsored-discounts)  Точность — два знака после запятой.
 	CofinanceThreshold *float32 `json:"cofinanceThreshold,omitempty"`
 	// Скидка с Маркетом. [Что это такое?](https://yandex.ru/support/marketplace/marketing/smart-pricing.html#sponsored-discounts)  Точность — два знака после запятой.
-	CofinanceValue *float32 `json:"cofinanceValue,omitempty"`
+	CofinanceValue       *float32 `json:"cofinanceValue,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrdersStatsItemDTO OrdersStatsItemDTO
 
 // NewOrdersStatsItemDTO instantiates a new OrdersStatsItemDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -566,7 +569,46 @@ func (o OrdersStatsItemDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CofinanceValue) {
 		toSerialize["cofinanceValue"] = o.CofinanceValue
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrdersStatsItemDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrdersStatsItemDTO := _OrdersStatsItemDTO{}
+
+	err = json.Unmarshal(data, &varOrdersStatsItemDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrdersStatsItemDTO(varOrdersStatsItemDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerName")
+		delete(additionalProperties, "shopServiceType")
+		delete(additionalProperties, "marketSku")
+		delete(additionalProperties, "shopSku")
+		delete(additionalProperties, "orderType")
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "prices")
+		delete(additionalProperties, "warehouse")
+		delete(additionalProperties, "details")
+		delete(additionalProperties, "cisList")
+		delete(additionalProperties, "initialCount")
+		delete(additionalProperties, "bidFee")
+		delete(additionalProperties, "cofinanceThreshold")
+		delete(additionalProperties, "cofinanceValue")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrdersStatsItemDTO struct {

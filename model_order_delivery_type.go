@@ -20,11 +20,12 @@ type OrderDeliveryType string
 
 // List of OrderDeliveryType
 const (
-	ORDERDELIVERYTYPE_DELIVERY OrderDeliveryType = "DELIVERY"
-	ORDERDELIVERYTYPE_PICKUP   OrderDeliveryType = "PICKUP"
-	ORDERDELIVERYTYPE_POST     OrderDeliveryType = "POST"
-	ORDERDELIVERYTYPE_DIGITAL  OrderDeliveryType = "DIGITAL"
-	ORDERDELIVERYTYPE_UNKNOWN  OrderDeliveryType = "UNKNOWN"
+	ORDERDELIVERYTYPE_DELIVERY                 OrderDeliveryType = "DELIVERY"
+	ORDERDELIVERYTYPE_PICKUP                   OrderDeliveryType = "PICKUP"
+	ORDERDELIVERYTYPE_POST                     OrderDeliveryType = "POST"
+	ORDERDELIVERYTYPE_DIGITAL                  OrderDeliveryType = "DIGITAL"
+	ORDERDELIVERYTYPE_UNKNOWN                  OrderDeliveryType = "UNKNOWN"
+	ORDERDELIVERYTYPE_UNKNOWN_DEFAULT_OPEN_API OrderDeliveryType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderDeliveryType enum
@@ -34,6 +35,7 @@ var AllowedOrderDeliveryTypeEnumValues = []OrderDeliveryType{
 	"POST",
 	"DIGITAL",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *OrderDeliveryType) UnmarshalJSON(src []byte) error {
@@ -50,7 +52,8 @@ func (v *OrderDeliveryType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderDeliveryType", value)
+	*v = ORDERDELIVERYTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderDeliveryTypeFromValue returns a pointer to a valid OrderDeliveryType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &VerifyOrderEacResponse{}
 
 // VerifyOrderEacResponse struct for VerifyOrderEacResponse
 type VerifyOrderEacResponse struct {
-	Status ApiResponseStatusType     `json:"status"`
-	Result *EacVerificationResultDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType     `json:"status"`
+	Result               *EacVerificationResultDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VerifyOrderEacResponse VerifyOrderEacResponse
@@ -115,6 +115,11 @@ func (o VerifyOrderEacResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *VerifyOrderEacResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varVerifyOrderEacResponse := _VerifyOrderEacResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVerifyOrderEacResponse)
+	err = json.Unmarshal(data, &varVerifyOrderEacResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VerifyOrderEacResponse(varVerifyOrderEacResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

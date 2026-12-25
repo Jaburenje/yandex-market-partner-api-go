@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &TurnoverDTO{}
 type TurnoverDTO struct {
 	Turnover TurnoverType `json:"turnover"`
 	// Значение в днях.
-	TurnoverDays *float64 `json:"turnoverDays,omitempty"`
+	TurnoverDays         *float64 `json:"turnoverDays,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _TurnoverDTO TurnoverDTO
@@ -116,6 +116,11 @@ func (o TurnoverDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TurnoverDays) {
 		toSerialize["turnoverDays"] = o.TurnoverDays
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *TurnoverDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varTurnoverDTO := _TurnoverDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varTurnoverDTO)
+	err = json.Unmarshal(data, &varTurnoverDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = TurnoverDTO(varTurnoverDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "turnover")
+		delete(additionalProperties, "turnoverDays")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

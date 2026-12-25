@@ -22,8 +22,11 @@ type PalletsCountDTO struct {
 	// Количество палет, которое заявил продавец.
 	Planned *int32 `json:"planned,omitempty"`
 	// Количество палет, которое приняли в сортировочном центре.
-	Fact *int32 `json:"fact,omitempty"`
+	Fact                 *int32 `json:"fact,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _PalletsCountDTO PalletsCountDTO
 
 // NewPalletsCountDTO instantiates a new PalletsCountDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o PalletsCountDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Fact) {
 		toSerialize["fact"] = o.Fact
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *PalletsCountDTO) UnmarshalJSON(data []byte) (err error) {
+	varPalletsCountDTO := _PalletsCountDTO{}
+
+	err = json.Unmarshal(data, &varPalletsCountDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PalletsCountDTO(varPalletsCountDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "planned")
+		delete(additionalProperties, "fact")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullablePalletsCountDTO struct {

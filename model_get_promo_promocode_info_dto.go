@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type GetPromoPromocodeInfoDTO struct {
 	// Промокод.
 	Promocode string `json:"promocode"`
 	// Процент скидки по промокоду.
-	Discount int32 `json:"discount"`
+	Discount             int32 `json:"discount"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetPromoPromocodeInfoDTO GetPromoPromocodeInfoDTO
@@ -108,6 +108,11 @@ func (o GetPromoPromocodeInfoDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["promocode"] = o.Promocode
 	toSerialize["discount"] = o.Discount
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *GetPromoPromocodeInfoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetPromoPromocodeInfoDTO := _GetPromoPromocodeInfoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPromoPromocodeInfoDTO)
+	err = json.Unmarshal(data, &varGetPromoPromocodeInfoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPromoPromocodeInfoDTO(varGetPromoPromocodeInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "promocode")
+		delete(additionalProperties, "discount")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

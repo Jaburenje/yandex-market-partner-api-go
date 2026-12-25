@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &OperationDTO{}
 // OperationDTO Информация об операции.
 type OperationDTO struct {
 	// Идентификатор операции.
-	Id   string        `json:"id"`
-	Type OperationType `json:"type"`
+	Id                   string        `json:"id"`
+	Type                 OperationType `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OperationDTO OperationDTO
@@ -107,6 +107,11 @@ func (o OperationDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *OperationDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOperationDTO := _OperationDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOperationDTO)
+	err = json.Unmarshal(data, &varOperationDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OperationDTO(varOperationDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type GetQualityRatingRequest struct {
 	// Конец периода.  Формат даты: `ГГГГ‑ММ‑ДД`.  Не может быть позже текущей даты.
 	DateTo *string `json:"dateTo,omitempty"`
 	// Список идентификаторов кампаний магазинов.
-	CampaignIds []int64 `json:"campaignIds"`
+	CampaignIds          []int64 `json:"campaignIds"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetQualityRatingRequest GetQualityRatingRequest
@@ -154,6 +154,11 @@ func (o GetQualityRatingRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["dateTo"] = o.DateTo
 	}
 	toSerialize["campaignIds"] = o.CampaignIds
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -181,15 +186,22 @@ func (o *GetQualityRatingRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGetQualityRatingRequest := _GetQualityRatingRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetQualityRatingRequest)
+	err = json.Unmarshal(data, &varGetQualityRatingRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetQualityRatingRequest(varGetQualityRatingRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		delete(additionalProperties, "campaignIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

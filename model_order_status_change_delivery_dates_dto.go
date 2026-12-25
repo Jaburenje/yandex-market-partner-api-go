@@ -20,8 +20,11 @@ var _ MappedNullable = &OrderStatusChangeDeliveryDatesDTO{}
 // OrderStatusChangeDeliveryDatesDTO Диапазон дат доставки.
 type OrderStatusChangeDeliveryDatesDTO struct {
 	// **Только для модели DBS**  Фактическая дата доставки. <br><br> Когда передавать параметр `realDeliveryDate`:  * Не передавайте параметр, если:   * переводите заказ в любой статус, кроме `PICKUP` или `DELIVERED`;   * меняете статус заказа на `PICKUP` или `DELIVERED` в день доставки — будет указана дата выполнения запроса. * Передавайте дату доставки, если переводите заказ в статус `PICKUP` или `DELIVERED` не в день доставки. Нельзя указывать дату доставки в будущем.    {% note warning \"Передача статуса после установленного срока снижает индекс качества\" %}    О сроках читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/quality/tech#dbs).    {% endnote %}      Формат даты: `ГГГГ-ММ-ДД`.
-	RealDeliveryDate *string `json:"realDeliveryDate,omitempty"`
+	RealDeliveryDate     *string `json:"realDeliveryDate,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrderStatusChangeDeliveryDatesDTO OrderStatusChangeDeliveryDatesDTO
 
 // NewOrderStatusChangeDeliveryDatesDTO instantiates a new OrderStatusChangeDeliveryDatesDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -85,7 +88,33 @@ func (o OrderStatusChangeDeliveryDatesDTO) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.RealDeliveryDate) {
 		toSerialize["realDeliveryDate"] = o.RealDeliveryDate
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrderStatusChangeDeliveryDatesDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrderStatusChangeDeliveryDatesDTO := _OrderStatusChangeDeliveryDatesDTO{}
+
+	err = json.Unmarshal(data, &varOrderStatusChangeDeliveryDatesDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrderStatusChangeDeliveryDatesDTO(varOrderStatusChangeDeliveryDatesDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "realDeliveryDate")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrderStatusChangeDeliveryDatesDTO struct {

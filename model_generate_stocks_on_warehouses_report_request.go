@@ -32,8 +32,11 @@ type GenerateStocksOnWarehousesReportRequest struct {
 	// Фильтр по наличию остатков (кроме моделей FBY и LaaS).
 	HasStocks *bool `json:"hasStocks,omitempty"`
 	// Фильтр по магазинам для отчета по кабинету (кроме моделей FBY и LaaS).  Передавайте вместе с `businessId`.
-	CampaignIds []int64 `json:"campaignIds,omitempty"`
+	CampaignIds          []int64 `json:"campaignIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GenerateStocksOnWarehousesReportRequest GenerateStocksOnWarehousesReportRequest
 
 // NewGenerateStocksOnWarehousesReportRequest instantiates a new GenerateStocksOnWarehousesReportRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -310,7 +313,39 @@ func (o GenerateStocksOnWarehousesReportRequest) ToMap() (map[string]interface{}
 	if o.CampaignIds != nil {
 		toSerialize["campaignIds"] = o.CampaignIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GenerateStocksOnWarehousesReportRequest) UnmarshalJSON(data []byte) (err error) {
+	varGenerateStocksOnWarehousesReportRequest := _GenerateStocksOnWarehousesReportRequest{}
+
+	err = json.Unmarshal(data, &varGenerateStocksOnWarehousesReportRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GenerateStocksOnWarehousesReportRequest(varGenerateStocksOnWarehousesReportRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "businessId")
+		delete(additionalProperties, "warehouseIds")
+		delete(additionalProperties, "reportDate")
+		delete(additionalProperties, "categoryIds")
+		delete(additionalProperties, "hasStocks")
+		delete(additionalProperties, "campaignIds")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGenerateStocksOnWarehousesReportRequest struct {

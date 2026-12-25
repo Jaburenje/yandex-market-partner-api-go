@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &SendMessageToChatRequest{}
 // SendMessageToChatRequest В какой чат нужно отправить сообщение и текст сообщения.
 type SendMessageToChatRequest struct {
 	// Текст сообщения.
-	Message string `json:"message"`
+	Message              string `json:"message"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SendMessageToChatRequest SendMessageToChatRequest
@@ -80,6 +80,11 @@ func (o SendMessageToChatRequest) MarshalJSON() ([]byte, error) {
 func (o SendMessageToChatRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["message"] = o.Message
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *SendMessageToChatRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varSendMessageToChatRequest := _SendMessageToChatRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSendMessageToChatRequest)
+	err = json.Unmarshal(data, &varSendMessageToChatRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SendMessageToChatRequest(varSendMessageToChatRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

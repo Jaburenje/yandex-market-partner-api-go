@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type CategoryParameterUnitDTO struct {
 	// Единица измерения по умолчанию.
 	DefaultUnitId int64 `json:"defaultUnitId"`
 	// Допустимые единицы измерения.
-	Units []UnitDTO `json:"units"`
+	Units                []UnitDTO `json:"units"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CategoryParameterUnitDTO CategoryParameterUnitDTO
@@ -108,6 +108,11 @@ func (o CategoryParameterUnitDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["defaultUnitId"] = o.DefaultUnitId
 	toSerialize["units"] = o.Units
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *CategoryParameterUnitDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCategoryParameterUnitDTO := _CategoryParameterUnitDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCategoryParameterUnitDTO)
+	err = json.Unmarshal(data, &varCategoryParameterUnitDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CategoryParameterUnitDTO(varCategoryParameterUnitDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "defaultUnitId")
+		delete(additionalProperties, "units")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

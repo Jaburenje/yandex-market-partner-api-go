@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type OrderItemModificationDTO struct {
 	// Новое количество товара.
 	Count int32 `json:"count"`
 	// Информация о маркировке единиц товара.  Передавайте в запросе все единицы товара, который подлежит маркировке.  Обязательный параметр, если в заказе от бизнеса есть товары, подлежащие маркировке в системе [«Честный ЗНАК»](https://честныйзнак.рф/) или [«ASL BELGISI»](https://aslbelgisi.uz) (для продавцов :no-translate[Market Yandex Go]).
-	Instances []BriefOrderItemInstanceDTO `json:"instances,omitempty"`
+	Instances            []BriefOrderItemInstanceDTO `json:"instances,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderItemModificationDTO OrderItemModificationDTO
@@ -146,6 +146,11 @@ func (o OrderItemModificationDTO) ToMap() (map[string]interface{}, error) {
 	if o.Instances != nil {
 		toSerialize["instances"] = o.Instances
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -174,15 +179,22 @@ func (o *OrderItemModificationDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderItemModificationDTO := _OrderItemModificationDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderItemModificationDTO)
+	err = json.Unmarshal(data, &varOrderItemModificationDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderItemModificationDTO(varOrderItemModificationDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "instances")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type PartialCompensationBoundsDTO struct {
 	MinAmount BasePriceDTO `json:"minAmount"`
 	MaxAmount BasePriceDTO `json:"maxAmount"`
 	// Верхний предел доли суммы позиции, которую можно компенсировать (в процентах).
-	MaxPercent int64 `json:"maxPercent"`
+	MaxPercent           int64 `json:"maxPercent"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PartialCompensationBoundsDTO PartialCompensationBoundsDTO
@@ -134,6 +134,11 @@ func (o PartialCompensationBoundsDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["minAmount"] = o.MinAmount
 	toSerialize["maxAmount"] = o.MaxAmount
 	toSerialize["maxPercent"] = o.MaxPercent
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -163,15 +168,22 @@ func (o *PartialCompensationBoundsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varPartialCompensationBoundsDTO := _PartialCompensationBoundsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPartialCompensationBoundsDTO)
+	err = json.Unmarshal(data, &varPartialCompensationBoundsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PartialCompensationBoundsDTO(varPartialCompensationBoundsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "minAmount")
+		delete(additionalProperties, "maxAmount")
+		delete(additionalProperties, "maxPercent")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

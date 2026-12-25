@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &CurrencyValueDTO{}
 // CurrencyValueDTO Валюта и ее значение.
 type CurrencyValueDTO struct {
 	// Значение.
-	Value      float32      `json:"value"`
-	CurrencyId CurrencyType `json:"currencyId"`
+	Value                float32      `json:"value"`
+	CurrencyId           CurrencyType `json:"currencyId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CurrencyValueDTO CurrencyValueDTO
@@ -107,6 +107,11 @@ func (o CurrencyValueDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["value"] = o.Value
 	toSerialize["currencyId"] = o.CurrencyId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *CurrencyValueDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCurrencyValueDTO := _CurrencyValueDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCurrencyValueDTO)
+	err = json.Unmarshal(data, &varCurrencyValueDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CurrencyValueDTO(varCurrencyValueDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "currencyId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -20,14 +20,16 @@ type OfferSellingProgramStatusType string
 
 // List of OfferSellingProgramStatusType
 const (
-	OFFERSELLINGPROGRAMSTATUSTYPE_FINE   OfferSellingProgramStatusType = "FINE"
-	OFFERSELLINGPROGRAMSTATUSTYPE_REJECT OfferSellingProgramStatusType = "REJECT"
+	OFFERSELLINGPROGRAMSTATUSTYPE_FINE                     OfferSellingProgramStatusType = "FINE"
+	OFFERSELLINGPROGRAMSTATUSTYPE_REJECT                   OfferSellingProgramStatusType = "REJECT"
+	OFFERSELLINGPROGRAMSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API OfferSellingProgramStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of OfferSellingProgramStatusType enum
 var AllowedOfferSellingProgramStatusTypeEnumValues = []OfferSellingProgramStatusType{
 	"FINE",
 	"REJECT",
+	"unknown_default_open_api",
 }
 
 func (v *OfferSellingProgramStatusType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *OfferSellingProgramStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OfferSellingProgramStatusType", value)
+	*v = OFFERSELLINGPROGRAMSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOfferSellingProgramStatusTypeFromValue returns a pointer to a valid OfferSellingProgramStatusType

@@ -20,9 +20,10 @@ type RecipientType string
 
 // List of RecipientType
 const (
-	RECIPIENTTYPE_SHOP             RecipientType = "SHOP"
-	RECIPIENTTYPE_DELIVERY_SERVICE RecipientType = "DELIVERY_SERVICE"
-	RECIPIENTTYPE_POST             RecipientType = "POST"
+	RECIPIENTTYPE_SHOP                     RecipientType = "SHOP"
+	RECIPIENTTYPE_DELIVERY_SERVICE         RecipientType = "DELIVERY_SERVICE"
+	RECIPIENTTYPE_POST                     RecipientType = "POST"
+	RECIPIENTTYPE_UNKNOWN_DEFAULT_OPEN_API RecipientType = "unknown_default_open_api"
 )
 
 // All allowed values of RecipientType enum
@@ -30,6 +31,7 @@ var AllowedRecipientTypeEnumValues = []RecipientType{
 	"SHOP",
 	"DELIVERY_SERVICE",
 	"POST",
+	"unknown_default_open_api",
 }
 
 func (v *RecipientType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *RecipientType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid RecipientType", value)
+	*v = RECIPIENTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewRecipientTypeFromValue returns a pointer to a valid RecipientType

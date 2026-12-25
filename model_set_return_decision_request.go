@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,8 +24,9 @@ type SetReturnDecisionRequest struct {
 	ReturnItemId int64                     `json:"returnItemId"`
 	DecisionType ReturnRequestDecisionType `json:"decisionType"`
 	// Комментарий к решению. Укажите:  * для `REFUND_MONEY_INCLUDING_SHIPMENT`— стоимость обратной пересылки.  * для `REPAIR` — когда вы устраните недостатки товара.  * для `DECLINE_REFUND` — причину отказа.  * для `OTHER_DECISION` — какое решение вы предлагаете.
-	Comment      *string       `json:"comment,omitempty"`
-	Compensation *BasePriceDTO `json:"compensation,omitempty"`
+	Comment              *string       `json:"comment,omitempty"`
+	Compensation         *BasePriceDTO `json:"compensation,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SetReturnDecisionRequest SetReturnDecisionRequest
@@ -180,6 +180,11 @@ func (o SetReturnDecisionRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Compensation) {
 		toSerialize["compensation"] = o.Compensation
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -208,15 +213,23 @@ func (o *SetReturnDecisionRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varSetReturnDecisionRequest := _SetReturnDecisionRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSetReturnDecisionRequest)
+	err = json.Unmarshal(data, &varSetReturnDecisionRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SetReturnDecisionRequest(varSetReturnDecisionRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "returnItemId")
+		delete(additionalProperties, "decisionType")
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "compensation")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

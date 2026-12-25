@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &UpdateCampaignOffersRequest{}
 // UpdateCampaignOffersRequest Запрос на обновление предложений товаров магазина.
 type UpdateCampaignOffersRequest struct {
 	// Параметры размещения товаров в заданном магазине.
-	Offers []UpdateCampaignOfferDTO `json:"offers"`
+	Offers               []UpdateCampaignOfferDTO `json:"offers"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateCampaignOffersRequest UpdateCampaignOffersRequest
@@ -80,6 +80,11 @@ func (o UpdateCampaignOffersRequest) MarshalJSON() ([]byte, error) {
 func (o UpdateCampaignOffersRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["offers"] = o.Offers
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *UpdateCampaignOffersRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateCampaignOffersRequest := _UpdateCampaignOffersRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateCampaignOffersRequest)
+	err = json.Unmarshal(data, &varUpdateCampaignOffersRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateCampaignOffersRequest(varUpdateCampaignOffersRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offers")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

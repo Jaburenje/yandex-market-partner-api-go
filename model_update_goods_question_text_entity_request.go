@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,8 +23,9 @@ type UpdateGoodsQuestionTextEntityRequest struct {
 	EntityId       *TypedQuestionsTextEntityIdDTO `json:"entityId,omitempty"`
 	ParentEntityId *TypedQuestionsTextEntityIdDTO `json:"parentEntityId,omitempty"`
 	// Текстовое содержимое.
-	Text          *string                          `json:"text,omitempty"`
-	OperationType QuestionsTextEntityOperationType `json:"operationType"`
+	Text                 *string                          `json:"text,omitempty"`
+	OperationType        QuestionsTextEntityOperationType `json:"operationType"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateGoodsQuestionTextEntityRequest UpdateGoodsQuestionTextEntityRequest
@@ -188,6 +188,11 @@ func (o UpdateGoodsQuestionTextEntityRequest) ToMap() (map[string]interface{}, e
 		toSerialize["text"] = o.Text
 	}
 	toSerialize["operationType"] = o.OperationType
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -215,15 +220,23 @@ func (o *UpdateGoodsQuestionTextEntityRequest) UnmarshalJSON(data []byte) (err e
 
 	varUpdateGoodsQuestionTextEntityRequest := _UpdateGoodsQuestionTextEntityRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateGoodsQuestionTextEntityRequest)
+	err = json.Unmarshal(data, &varUpdateGoodsQuestionTextEntityRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateGoodsQuestionTextEntityRequest(varUpdateGoodsQuestionTextEntityRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "entityId")
+		delete(additionalProperties, "parentEntityId")
+		delete(additionalProperties, "text")
+		delete(additionalProperties, "operationType")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

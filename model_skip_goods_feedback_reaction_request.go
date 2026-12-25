@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &SkipGoodsFeedbackReactionRequest{}
 // SkipGoodsFeedbackReactionRequest Идентификаторы отзывов.
 type SkipGoodsFeedbackReactionRequest struct {
 	// Список идентификаторов отзывов, на которые магазин не будет отвечать.
-	FeedbackIds []int64 `json:"feedbackIds"`
+	FeedbackIds          []int64 `json:"feedbackIds"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SkipGoodsFeedbackReactionRequest SkipGoodsFeedbackReactionRequest
@@ -80,6 +80,11 @@ func (o SkipGoodsFeedbackReactionRequest) MarshalJSON() ([]byte, error) {
 func (o SkipGoodsFeedbackReactionRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["feedbackIds"] = o.FeedbackIds
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *SkipGoodsFeedbackReactionRequest) UnmarshalJSON(data []byte) (err error
 
 	varSkipGoodsFeedbackReactionRequest := _SkipGoodsFeedbackReactionRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSkipGoodsFeedbackReactionRequest)
+	err = json.Unmarshal(data, &varSkipGoodsFeedbackReactionRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SkipGoodsFeedbackReactionRequest(varSkipGoodsFeedbackReactionRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "feedbackIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

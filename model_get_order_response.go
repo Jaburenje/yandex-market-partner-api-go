@@ -19,8 +19,11 @@ var _ MappedNullable = &GetOrderResponse{}
 
 // GetOrderResponse struct for GetOrderResponse
 type GetOrderResponse struct {
-	Order *OrderDTO `json:"order,omitempty"`
+	Order                *OrderDTO `json:"order,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetOrderResponse GetOrderResponse
 
 // NewGetOrderResponse instantiates a new GetOrderResponse object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o GetOrderResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Order) {
 		toSerialize["order"] = o.Order
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetOrderResponse) UnmarshalJSON(data []byte) (err error) {
+	varGetOrderResponse := _GetOrderResponse{}
+
+	err = json.Unmarshal(data, &varGetOrderResponse)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetOrderResponse(varGetOrderResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "order")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetOrderResponse struct {

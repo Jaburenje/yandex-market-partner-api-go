@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GetBusinessReportInfoResultDTO{}
 // GetBusinessReportInfoResultDTO Результаты получения информации об отчетах и документах.
 type GetBusinessReportInfoResultDTO struct {
 	// По одному элементу на каждый уникальный идентификатор из запроса. Порядок произвольный.
-	Reports []BusinessReportInfoResultDTO `json:"reports"`
+	Reports              []BusinessReportInfoResultDTO `json:"reports"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetBusinessReportInfoResultDTO GetBusinessReportInfoResultDTO
@@ -80,6 +80,11 @@ func (o GetBusinessReportInfoResultDTO) MarshalJSON() ([]byte, error) {
 func (o GetBusinessReportInfoResultDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["reports"] = o.Reports
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GetBusinessReportInfoResultDTO) UnmarshalJSON(data []byte) (err error) 
 
 	varGetBusinessReportInfoResultDTO := _GetBusinessReportInfoResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetBusinessReportInfoResultDTO)
+	err = json.Unmarshal(data, &varGetBusinessReportInfoResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetBusinessReportInfoResultDTO(varGetBusinessReportInfoResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reports")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

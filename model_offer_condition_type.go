@@ -20,12 +20,13 @@ type OfferConditionType string
 
 // List of OfferConditionType
 const (
-	OFFERCONDITIONTYPE_PREOWNED       OfferConditionType = "PREOWNED"
-	OFFERCONDITIONTYPE_SHOWCASESAMPLE OfferConditionType = "SHOWCASESAMPLE"
-	OFFERCONDITIONTYPE_REFURBISHED    OfferConditionType = "REFURBISHED"
-	OFFERCONDITIONTYPE_REDUCTION      OfferConditionType = "REDUCTION"
-	OFFERCONDITIONTYPE_RENOVATED      OfferConditionType = "RENOVATED"
-	OFFERCONDITIONTYPE_NOT_SPECIFIED  OfferConditionType = "NOT_SPECIFIED"
+	OFFERCONDITIONTYPE_PREOWNED                 OfferConditionType = "PREOWNED"
+	OFFERCONDITIONTYPE_SHOWCASESAMPLE           OfferConditionType = "SHOWCASESAMPLE"
+	OFFERCONDITIONTYPE_REFURBISHED              OfferConditionType = "REFURBISHED"
+	OFFERCONDITIONTYPE_REDUCTION                OfferConditionType = "REDUCTION"
+	OFFERCONDITIONTYPE_RENOVATED                OfferConditionType = "RENOVATED"
+	OFFERCONDITIONTYPE_NOT_SPECIFIED            OfferConditionType = "NOT_SPECIFIED"
+	OFFERCONDITIONTYPE_UNKNOWN_DEFAULT_OPEN_API OfferConditionType = "unknown_default_open_api"
 )
 
 // All allowed values of OfferConditionType enum
@@ -36,6 +37,7 @@ var AllowedOfferConditionTypeEnumValues = []OfferConditionType{
 	"REDUCTION",
 	"RENOVATED",
 	"NOT_SPECIFIED",
+	"unknown_default_open_api",
 }
 
 func (v *OfferConditionType) UnmarshalJSON(src []byte) error {
@@ -52,7 +54,8 @@ func (v *OfferConditionType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OfferConditionType", value)
+	*v = OFFERCONDITIONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOfferConditionTypeFromValue returns a pointer to a valid OfferConditionType

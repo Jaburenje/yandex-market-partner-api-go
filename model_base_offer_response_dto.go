@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -72,7 +71,8 @@ type BaseOfferResponseDTO struct {
 	Age             *AgeDTO `json:"age,omitempty"`
 	// {% note warning \"Параметр устарел и будет отключен 12.10.2026.\" %}  При передаче характеристик используйте `parameterValues`.  {% endnote %}  Характеристики, которые есть только у товаров конкретной категории — например, диаметр колес велосипеда или материал подошвы обуви.
 	// Deprecated
-	Params []OfferParamDTO `json:"params,omitempty"`
+	Params               []OfferParamDTO `json:"params,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BaseOfferResponseDTO BaseOfferResponseDTO
@@ -1093,6 +1093,11 @@ func (o BaseOfferResponseDTO) ToMap() (map[string]interface{}, error) {
 	if o.Params != nil {
 		toSerialize["params"] = o.Params
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -1120,15 +1125,47 @@ func (o *BaseOfferResponseDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varBaseOfferResponseDTO := _BaseOfferResponseDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBaseOfferResponseDTO)
+	err = json.Unmarshal(data, &varBaseOfferResponseDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BaseOfferResponseDTO(varBaseOfferResponseDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "marketCategoryId")
+		delete(additionalProperties, "category")
+		delete(additionalProperties, "pictures")
+		delete(additionalProperties, "videos")
+		delete(additionalProperties, "manuals")
+		delete(additionalProperties, "vendor")
+		delete(additionalProperties, "barcodes")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "manufacturerCountries")
+		delete(additionalProperties, "weightDimensions")
+		delete(additionalProperties, "vendorCode")
+		delete(additionalProperties, "tags")
+		delete(additionalProperties, "shelfLife")
+		delete(additionalProperties, "lifeTime")
+		delete(additionalProperties, "guaranteePeriod")
+		delete(additionalProperties, "customsCommodityCode")
+		delete(additionalProperties, "commodityCodes")
+		delete(additionalProperties, "certificates")
+		delete(additionalProperties, "boxCount")
+		delete(additionalProperties, "condition")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "downloadable")
+		delete(additionalProperties, "adult")
+		delete(additionalProperties, "markingDeclared")
+		delete(additionalProperties, "age")
+		delete(additionalProperties, "params")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

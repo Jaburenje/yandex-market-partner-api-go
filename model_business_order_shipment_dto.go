@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type BusinessOrderShipmentDTO struct {
 	// Дата отгрузки.  Формат даты: `ГГГГ-ММ-ДД`.
 	ShipmentDate string `json:"shipmentDate"`
 	// Время отгрузки.
-	ShipmentTime NullableString `json:"shipmentTime,omitempty"`
+	ShipmentTime         NullableString `json:"shipmentTime,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BusinessOrderShipmentDTO BusinessOrderShipmentDTO
@@ -176,6 +176,11 @@ func (o BusinessOrderShipmentDTO) ToMap() (map[string]interface{}, error) {
 	if o.ShipmentTime.IsSet() {
 		toSerialize["shipmentTime"] = o.ShipmentTime.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -203,15 +208,22 @@ func (o *BusinessOrderShipmentDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varBusinessOrderShipmentDTO := _BusinessOrderShipmentDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBusinessOrderShipmentDTO)
+	err = json.Unmarshal(data, &varBusinessOrderShipmentDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BusinessOrderShipmentDTO(varBusinessOrderShipmentDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "shipmentDate")
+		delete(additionalProperties, "shipmentTime")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

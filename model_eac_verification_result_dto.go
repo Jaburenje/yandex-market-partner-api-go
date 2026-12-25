@@ -21,8 +21,11 @@ var _ MappedNullable = &EacVerificationResultDTO{}
 type EacVerificationResultDTO struct {
 	VerificationResult *EacVerificationStatusType `json:"verificationResult,omitempty"`
 	// Количество оставшихся попыток проверки кода.  Возвращается, если магазин отправил некорректный код.  Когда все попытки будут исчерпаны, код обновится.
-	AttemptsLeft *int32 `json:"attemptsLeft,omitempty"`
+	AttemptsLeft         *int32 `json:"attemptsLeft,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _EacVerificationResultDTO EacVerificationResultDTO
 
 // NewEacVerificationResultDTO instantiates a new EacVerificationResultDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o EacVerificationResultDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AttemptsLeft) {
 		toSerialize["attemptsLeft"] = o.AttemptsLeft
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *EacVerificationResultDTO) UnmarshalJSON(data []byte) (err error) {
+	varEacVerificationResultDTO := _EacVerificationResultDTO{}
+
+	err = json.Unmarshal(data, &varEacVerificationResultDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = EacVerificationResultDTO(varEacVerificationResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "verificationResult")
+		delete(additionalProperties, "attemptsLeft")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableEacVerificationResultDTO struct {

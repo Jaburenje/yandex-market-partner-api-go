@@ -20,8 +20,11 @@ var _ MappedNullable = &AddOffersToArchiveDTO{}
 // AddOffersToArchiveDTO Товары, которые не удалось поместить в архив.
 type AddOffersToArchiveDTO struct {
 	// Список товаров, которые не удалось поместить в архив.
-	NotArchivedOffers []AddOffersToArchiveErrorDTO `json:"notArchivedOffers,omitempty"`
+	NotArchivedOffers    []AddOffersToArchiveErrorDTO `json:"notArchivedOffers,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _AddOffersToArchiveDTO AddOffersToArchiveDTO
 
 // NewAddOffersToArchiveDTO instantiates a new AddOffersToArchiveDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -86,7 +89,33 @@ func (o AddOffersToArchiveDTO) ToMap() (map[string]interface{}, error) {
 	if o.NotArchivedOffers != nil {
 		toSerialize["notArchivedOffers"] = o.NotArchivedOffers
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *AddOffersToArchiveDTO) UnmarshalJSON(data []byte) (err error) {
+	varAddOffersToArchiveDTO := _AddOffersToArchiveDTO{}
+
+	err = json.Unmarshal(data, &varAddOffersToArchiveDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = AddOffersToArchiveDTO(varAddOffersToArchiveDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "notArchivedOffers")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableAddOffersToArchiveDTO struct {

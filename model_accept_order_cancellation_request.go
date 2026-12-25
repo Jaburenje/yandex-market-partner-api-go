@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &AcceptOrderCancellationRequest{}
 // AcceptOrderCancellationRequest struct for AcceptOrderCancellationRequest
 type AcceptOrderCancellationRequest struct {
 	// Решение об отмене заказа:  * `true` — заказ отменяется, служба доставки узнала об отмене до передачи заказа покупателю. * `false` — заказ не отменяется, так как он уже доставлен покупателю курьером или передан в пункт выдачи заказов.
-	Accepted bool                         `json:"accepted"`
-	Reason   *OrderCancellationReasonType `json:"reason,omitempty"`
+	Accepted             bool                         `json:"accepted"`
+	Reason               *OrderCancellationReasonType `json:"reason,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AcceptOrderCancellationRequest AcceptOrderCancellationRequest
@@ -116,6 +116,11 @@ func (o AcceptOrderCancellationRequest) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.Reason) {
 		toSerialize["reason"] = o.Reason
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *AcceptOrderCancellationRequest) UnmarshalJSON(data []byte) (err error) 
 
 	varAcceptOrderCancellationRequest := _AcceptOrderCancellationRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAcceptOrderCancellationRequest)
+	err = json.Unmarshal(data, &varAcceptOrderCancellationRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AcceptOrderCancellationRequest(varAcceptOrderCancellationRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "accepted")
+		delete(additionalProperties, "reason")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

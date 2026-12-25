@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,9 +25,10 @@ type CreateReturnDTO struct {
 	// Идентификатор заказа, по которому нужно сделать возврат.
 	OrderId int64 `json:"orderId"`
 	// Список товаров в возврате.
-	Items        []CreateReturnItemDTO `json:"items"`
-	Customer     CustomerDTO           `json:"customer"`
-	ReturnOption CreateReturnOptionDTO `json:"returnOption"`
+	Items                []CreateReturnItemDTO `json:"items"`
+	Customer             CustomerDTO           `json:"customer"`
+	ReturnOption         CreateReturnOptionDTO `json:"returnOption"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateReturnDTO CreateReturnDTO
@@ -190,6 +190,11 @@ func (o CreateReturnDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["items"] = o.Items
 	toSerialize["customer"] = o.Customer
 	toSerialize["returnOption"] = o.ReturnOption
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -221,15 +226,24 @@ func (o *CreateReturnDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateReturnDTO := _CreateReturnDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateReturnDTO)
+	err = json.Unmarshal(data, &varCreateReturnDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateReturnDTO(varCreateReturnDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "externalReturnId")
+		delete(additionalProperties, "orderId")
+		delete(additionalProperties, "items")
+		delete(additionalProperties, "customer")
+		delete(additionalProperties, "returnOption")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

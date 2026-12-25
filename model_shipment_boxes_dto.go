@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &ShipmentBoxesDTO{}
 // ShipmentBoxesDTO В ответе Маркет возвращает переданный вами список грузовых мест. Не обращайте на это поле внимания.
 type ShipmentBoxesDTO struct {
 	// Список грузовых мест. По его длине Маркет определил количество мест.
-	Boxes []ParcelBoxDTO `json:"boxes"`
+	Boxes                []ParcelBoxDTO `json:"boxes"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ShipmentBoxesDTO ShipmentBoxesDTO
@@ -80,6 +80,11 @@ func (o ShipmentBoxesDTO) MarshalJSON() ([]byte, error) {
 func (o ShipmentBoxesDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["boxes"] = o.Boxes
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ShipmentBoxesDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varShipmentBoxesDTO := _ShipmentBoxesDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varShipmentBoxesDTO)
+	err = json.Unmarshal(data, &varShipmentBoxesDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ShipmentBoxesDTO(varShipmentBoxesDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "boxes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

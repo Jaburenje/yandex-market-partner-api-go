@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -58,7 +57,8 @@ type OrderItemDTO struct {
 	// Список необходимых маркировок товара.
 	RequiredInstanceTypes []OrderItemInstanceType `json:"requiredInstanceTypes,omitempty"`
 	// Признаки товара.
-	Tags []OrderItemTagType `json:"tags,omitempty"`
+	Tags                 []OrderItemTagType `json:"tags,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderItemDTO OrderItemDTO
@@ -672,6 +672,11 @@ func (o OrderItemDTO) ToMap() (map[string]interface{}, error) {
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -705,15 +710,37 @@ func (o *OrderItemDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderItemDTO := _OrderItemDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderItemDTO)
+	err = json.Unmarshal(data, &varOrderItemDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderItemDTO(varOrderItemDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "offerName")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "buyerPrice")
+		delete(additionalProperties, "buyerPriceBeforeDiscount")
+		delete(additionalProperties, "priceBeforeDiscount")
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "vat")
+		delete(additionalProperties, "shopSku")
+		delete(additionalProperties, "subsidy")
+		delete(additionalProperties, "partnerWarehouseId")
+		delete(additionalProperties, "promos")
+		delete(additionalProperties, "instances")
+		delete(additionalProperties, "details")
+		delete(additionalProperties, "subsidies")
+		delete(additionalProperties, "requiredInstanceTypes")
+		delete(additionalProperties, "tags")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

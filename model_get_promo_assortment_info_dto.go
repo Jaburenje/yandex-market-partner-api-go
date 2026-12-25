@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type GetPromoAssortmentInfoDTO struct {
 	// Количество доступных товаров в акции.  Параметр возвращается только для текущих и будущих акций.
 	PotentialOffers *int32 `json:"potentialOffers,omitempty"`
 	// Есть ли изменения в ассортименте, которые еще не применились. Сохранение изменений занимает некоторое время.  Параметр возвращается только для текущих и будущих акций.
-	Processing *bool `json:"processing,omitempty"`
+	Processing           *bool `json:"processing,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetPromoAssortmentInfoDTO GetPromoAssortmentInfoDTO
@@ -154,6 +154,11 @@ func (o GetPromoAssortmentInfoDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Processing) {
 		toSerialize["processing"] = o.Processing
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -181,15 +186,22 @@ func (o *GetPromoAssortmentInfoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetPromoAssortmentInfoDTO := _GetPromoAssortmentInfoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPromoAssortmentInfoDTO)
+	err = json.Unmarshal(data, &varGetPromoAssortmentInfoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPromoAssortmentInfoDTO(varGetPromoAssortmentInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "activeOffers")
+		delete(additionalProperties, "potentialOffers")
+		delete(additionalProperties, "processing")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

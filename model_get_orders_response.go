@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,8 +22,9 @@ var _ MappedNullable = &GetOrdersResponse{}
 type GetOrdersResponse struct {
 	Pager *FlippingPagerDTO `json:"pager,omitempty"`
 	// Модель заказа.
-	Orders []OrderDTO                         `json:"orders"`
-	Paging *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	Orders               []OrderDTO                         `json:"orders"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOrdersResponse GetOrdersResponse
@@ -152,6 +152,11 @@ func (o GetOrdersResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Paging) {
 		toSerialize["paging"] = o.Paging
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -179,15 +184,22 @@ func (o *GetOrdersResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetOrdersResponse := _GetOrdersResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOrdersResponse)
+	err = json.Unmarshal(data, &varGetOrdersResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOrdersResponse(varGetOrdersResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "pager")
+		delete(additionalProperties, "orders")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

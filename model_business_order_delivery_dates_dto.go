@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -30,7 +29,8 @@ type BusinessOrderDeliveryDatesDTO struct {
 	// Конец интервала времени доставки.  Передается только вместе с параметром `type=DELIVERY`.  Формат времени: 24-часовой, `ЧЧ:ММ`. Вместо `ММ` всегда указывайте `00` (исключение — `23:59`).  Максимальное значение: `23:59`.
 	ToTime *string `json:"toTime,omitempty"`
 	// Дата, когда товар доставлен до пункта выдачи заказа (в случае самовывоза) или до покупателя (если заказ доставляет курьер).  Формат даты: `ГГГГ-ММ-ДД`.
-	RealDeliveryDate *string `json:"realDeliveryDate,omitempty"`
+	RealDeliveryDate     *string `json:"realDeliveryDate,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BusinessOrderDeliveryDatesDTO BusinessOrderDeliveryDatesDTO
@@ -228,6 +228,11 @@ func (o BusinessOrderDeliveryDatesDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RealDeliveryDate) {
 		toSerialize["realDeliveryDate"] = o.RealDeliveryDate
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -255,15 +260,24 @@ func (o *BusinessOrderDeliveryDatesDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varBusinessOrderDeliveryDatesDTO := _BusinessOrderDeliveryDatesDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBusinessOrderDeliveryDatesDTO)
+	err = json.Unmarshal(data, &varBusinessOrderDeliveryDatesDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BusinessOrderDeliveryDatesDTO(varBusinessOrderDeliveryDatesDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "fromDate")
+		delete(additionalProperties, "toDate")
+		delete(additionalProperties, "fromTime")
+		delete(additionalProperties, "toTime")
+		delete(additionalProperties, "realDeliveryDate")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

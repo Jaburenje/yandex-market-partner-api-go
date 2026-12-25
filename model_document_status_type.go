@@ -20,12 +20,13 @@ type DocumentStatusType string
 
 // List of DocumentStatusType
 const (
-	DOCUMENTSTATUSTYPE_ACTIVE        DocumentStatusType = "ACTIVE"
-	DOCUMENTSTATUSTYPE_NOT_FOUND     DocumentStatusType = "NOT_FOUND"
-	DOCUMENTSTATUSTYPE_VALIDATING    DocumentStatusType = "VALIDATING"
-	DOCUMENTSTATUSTYPE_WAITING_FIXES DocumentStatusType = "WAITING_FIXES"
-	DOCUMENTSTATUSTYPE_EXPIRED       DocumentStatusType = "EXPIRED"
-	DOCUMENTSTATUSTYPE_REVOKED       DocumentStatusType = "REVOKED"
+	DOCUMENTSTATUSTYPE_ACTIVE                   DocumentStatusType = "ACTIVE"
+	DOCUMENTSTATUSTYPE_NOT_FOUND                DocumentStatusType = "NOT_FOUND"
+	DOCUMENTSTATUSTYPE_VALIDATING               DocumentStatusType = "VALIDATING"
+	DOCUMENTSTATUSTYPE_WAITING_FIXES            DocumentStatusType = "WAITING_FIXES"
+	DOCUMENTSTATUSTYPE_EXPIRED                  DocumentStatusType = "EXPIRED"
+	DOCUMENTSTATUSTYPE_REVOKED                  DocumentStatusType = "REVOKED"
+	DOCUMENTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API DocumentStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of DocumentStatusType enum
@@ -36,6 +37,7 @@ var AllowedDocumentStatusTypeEnumValues = []DocumentStatusType{
 	"WAITING_FIXES",
 	"EXPIRED",
 	"REVOKED",
+	"unknown_default_open_api",
 }
 
 func (v *DocumentStatusType) UnmarshalJSON(src []byte) error {
@@ -52,7 +54,8 @@ func (v *DocumentStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid DocumentStatusType", value)
+	*v = DOCUMENTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewDocumentStatusTypeFromValue returns a pointer to a valid DocumentStatusType

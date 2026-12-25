@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type GenerateShipmentListDocumentReportRequest struct {
 	// Идентификатор отгрузки.  В запросе обязательно передавайте `shipmentId` или `orderIds`.
 	ShipmentId *int64 `json:"shipmentId,omitempty"`
 	// Фильтр по идентификаторам заказа в отгрузке.  В запросе обязательно передавайте `shipmentId` или `orderIds`.
-	OrderIds []int64 `json:"orderIds,omitempty"`
+	OrderIds             []int64 `json:"orderIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateShipmentListDocumentReportRequest GenerateShipmentListDocumentReportRequest
@@ -155,6 +155,11 @@ func (o GenerateShipmentListDocumentReportRequest) ToMap() (map[string]interface
 	if o.OrderIds != nil {
 		toSerialize["orderIds"] = o.OrderIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -182,15 +187,22 @@ func (o *GenerateShipmentListDocumentReportRequest) UnmarshalJSON(data []byte) (
 
 	varGenerateShipmentListDocumentReportRequest := _GenerateShipmentListDocumentReportRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateShipmentListDocumentReportRequest)
+	err = json.Unmarshal(data, &varGenerateShipmentListDocumentReportRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateShipmentListDocumentReportRequest(varGenerateShipmentListDocumentReportRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "shipmentId")
+		delete(additionalProperties, "orderIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

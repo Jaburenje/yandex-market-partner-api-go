@@ -24,6 +24,7 @@ const (
 	PROMOOFFERUPDATEWARNINGCODETYPE_CATALOG_PRICE_IS_LOWER_THAN_PROMO PromoOfferUpdateWarningCodeType = "CATALOG_PRICE_IS_LOWER_THAN_PROMO"
 	PROMOOFFERUPDATEWARNINGCODETYPE_SHOP_PRICES_ARE_LOWER_THAN_PROMO  PromoOfferUpdateWarningCodeType = "SHOP_PRICES_ARE_LOWER_THAN_PROMO"
 	PROMOOFFERUPDATEWARNINGCODETYPE_SHOP_OFFER_NOT_ELIGIBLE_FOR_PROMO PromoOfferUpdateWarningCodeType = "SHOP_OFFER_NOT_ELIGIBLE_FOR_PROMO"
+	PROMOOFFERUPDATEWARNINGCODETYPE_UNKNOWN_DEFAULT_OPEN_API          PromoOfferUpdateWarningCodeType = "unknown_default_open_api"
 )
 
 // All allowed values of PromoOfferUpdateWarningCodeType enum
@@ -32,6 +33,7 @@ var AllowedPromoOfferUpdateWarningCodeTypeEnumValues = []PromoOfferUpdateWarning
 	"CATALOG_PRICE_IS_LOWER_THAN_PROMO",
 	"SHOP_PRICES_ARE_LOWER_THAN_PROMO",
 	"SHOP_OFFER_NOT_ELIGIBLE_FOR_PROMO",
+	"unknown_default_open_api",
 }
 
 func (v *PromoOfferUpdateWarningCodeType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *PromoOfferUpdateWarningCodeType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid PromoOfferUpdateWarningCodeType", value)
+	*v = PROMOOFFERUPDATEWARNINGCODETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewPromoOfferUpdateWarningCodeTypeFromValue returns a pointer to a valid PromoOfferUpdateWarningCodeType

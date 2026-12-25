@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &GetWarehouseStocksDTO{}
 type GetWarehouseStocksDTO struct {
 	Paging *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
 	// Страница списка складов.  **Для моделей FBY и LaaS:** может содержать несколько складов Маркета.  **Для модели FBS:** может содержать как партнерский склад, так и склад возвратов Маркета.
-	Warehouses []WarehouseOffersDTO `json:"warehouses"`
+	Warehouses           []WarehouseOffersDTO `json:"warehouses"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetWarehouseStocksDTO GetWarehouseStocksDTO
@@ -116,6 +116,11 @@ func (o GetWarehouseStocksDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["paging"] = o.Paging
 	}
 	toSerialize["warehouses"] = o.Warehouses
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *GetWarehouseStocksDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetWarehouseStocksDTO := _GetWarehouseStocksDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetWarehouseStocksDTO)
+	err = json.Unmarshal(data, &varGetWarehouseStocksDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetWarehouseStocksDTO(varGetWarehouseStocksDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "paging")
+		delete(additionalProperties, "warehouses")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

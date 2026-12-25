@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -28,9 +27,10 @@ type QuestionDTO struct {
 	// Текстовое содержимое.
 	Text string `json:"text"`
 	// Дата и время создания вопроса.
-	CreatedAt time.Time                     `json:"createdAt"`
-	Votes     VotesDTO                      `json:"votes"`
-	Author    QuestionsTextContentAuthorDTO `json:"author"`
+	CreatedAt            time.Time                     `json:"createdAt"`
+	Votes                VotesDTO                      `json:"votes"`
+	Author               QuestionsTextContentAuthorDTO `json:"author"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _QuestionDTO QuestionDTO
@@ -218,6 +218,11 @@ func (o QuestionDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["votes"] = o.Votes
 	toSerialize["author"] = o.Author
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -250,15 +255,25 @@ func (o *QuestionDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varQuestionDTO := _QuestionDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varQuestionDTO)
+	err = json.Unmarshal(data, &varQuestionDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = QuestionDTO(varQuestionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "questionIdentifiers")
+		delete(additionalProperties, "businessId")
+		delete(additionalProperties, "text")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "votes")
+		delete(additionalProperties, "author")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

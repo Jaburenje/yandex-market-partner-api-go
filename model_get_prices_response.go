@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetPricesResponse{}
 
 // GetPricesResponse Ответ на запрос списка цен.
 type GetPricesResponse struct {
-	Status ApiResponseStatusType      `json:"status"`
-	Result *OfferPriceListResponseDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType      `json:"status"`
+	Result               *OfferPriceListResponseDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetPricesResponse GetPricesResponse
@@ -115,6 +115,11 @@ func (o GetPricesResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *GetPricesResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetPricesResponse := _GetPricesResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPricesResponse)
+	err = json.Unmarshal(data, &varGetPricesResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPricesResponse(varGetPricesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

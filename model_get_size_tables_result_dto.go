@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,6 +25,7 @@ type GetSizeTablesResultDTO struct {
 	// Идентификаторы из запроса, по которым таблицу вернуть не удалось: такой таблицы нет или она принадлежит другому бизнесу.  Заполняется только на первой странице. На следующих страницах и в запросе без `sizeTableIds` список пустой.
 	NotFoundSizeTableIds []int64                           `json:"notFoundSizeTableIds"`
 	Paging               PackagingForwardScrollingPagerDTO `json:"paging"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetSizeTablesResultDTO GetSizeTablesResultDTO
@@ -135,6 +135,11 @@ func (o GetSizeTablesResultDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["sizeTables"] = o.SizeTables
 	toSerialize["notFoundSizeTableIds"] = o.NotFoundSizeTableIds
 	toSerialize["paging"] = o.Paging
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -164,15 +169,22 @@ func (o *GetSizeTablesResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetSizeTablesResultDTO := _GetSizeTablesResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetSizeTablesResultDTO)
+	err = json.Unmarshal(data, &varGetSizeTablesResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetSizeTablesResultDTO(varGetSizeTablesResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sizeTables")
+		delete(additionalProperties, "notFoundSizeTableIds")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

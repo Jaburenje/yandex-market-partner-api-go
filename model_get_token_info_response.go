@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetTokenInfoResponse{}
 
 // GetTokenInfoResponse Ответ на запрос получения информации о токене авторизации.
 type GetTokenInfoResponse struct {
-	Status ApiResponseStatusType `json:"status"`
-	Result TokenDTO              `json:"result"`
+	Status               ApiResponseStatusType `json:"status"`
+	Result               TokenDTO              `json:"result"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetTokenInfoResponse GetTokenInfoResponse
@@ -106,6 +106,11 @@ func (o GetTokenInfoResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["result"] = o.Result
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GetTokenInfoResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetTokenInfoResponse := _GetTokenInfoResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetTokenInfoResponse)
+	err = json.Unmarshal(data, &varGetTokenInfoResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetTokenInfoResponse(varGetTokenInfoResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

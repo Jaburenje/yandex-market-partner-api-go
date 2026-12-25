@@ -37,8 +37,11 @@ type ReturnDecisionDTO struct {
 	PartnerCompensation       *int64            `json:"partnerCompensation,omitempty"`
 	PartnerCompensationAmount *CurrencyValueDTO `json:"partnerCompensationAmount,omitempty"`
 	// Список хеш-кодов фотографий товара от покупателя.
-	Images []string `json:"images,omitempty"`
+	Images               []string `json:"images,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ReturnDecisionDTO ReturnDecisionDTO
 
 // NewReturnDecisionDTO instantiates a new ReturnDecisionDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -459,7 +462,43 @@ func (o ReturnDecisionDTO) ToMap() (map[string]interface{}, error) {
 	if o.Images != nil {
 		toSerialize["images"] = o.Images
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ReturnDecisionDTO) UnmarshalJSON(data []byte) (err error) {
+	varReturnDecisionDTO := _ReturnDecisionDTO{}
+
+	err = json.Unmarshal(data, &varReturnDecisionDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ReturnDecisionDTO(varReturnDecisionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "returnItemId")
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "reasonType")
+		delete(additionalProperties, "subreasonType")
+		delete(additionalProperties, "decisionType")
+		delete(additionalProperties, "refundAmount")
+		delete(additionalProperties, "amount")
+		delete(additionalProperties, "partnerCompensation")
+		delete(additionalProperties, "partnerCompensationAmount")
+		delete(additionalProperties, "images")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableReturnDecisionDTO struct {

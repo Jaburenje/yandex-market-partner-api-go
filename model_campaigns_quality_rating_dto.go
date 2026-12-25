@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &CampaignsQualityRatingDTO{}
 // CampaignsQualityRatingDTO Информация об индексе качества магазинов.
 type CampaignsQualityRatingDTO struct {
 	// Список магазинов c информацией об их индексе качества.
-	CampaignRatings []CampaignQualityRatingDTO `json:"campaignRatings"`
+	CampaignRatings      []CampaignQualityRatingDTO `json:"campaignRatings"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CampaignsQualityRatingDTO CampaignsQualityRatingDTO
@@ -80,6 +80,11 @@ func (o CampaignsQualityRatingDTO) MarshalJSON() ([]byte, error) {
 func (o CampaignsQualityRatingDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["campaignRatings"] = o.CampaignRatings
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *CampaignsQualityRatingDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCampaignsQualityRatingDTO := _CampaignsQualityRatingDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCampaignsQualityRatingDTO)
+	err = json.Unmarshal(data, &varCampaignsQualityRatingDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CampaignsQualityRatingDTO(varCampaignsQualityRatingDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignRatings")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &OfferCardsContentStatusDTO{}
 // OfferCardsContentStatusDTO Список товаров с информацией о состоянии карточек.
 type OfferCardsContentStatusDTO struct {
 	// Страница списка товаров с информацией о состоянии карточек.
-	OfferCards []OfferCardDTO                     `json:"offerCards"`
-	Paging     *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	OfferCards           []OfferCardDTO                     `json:"offerCards"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OfferCardsContentStatusDTO OfferCardsContentStatusDTO
@@ -116,6 +116,11 @@ func (o OfferCardsContentStatusDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Paging) {
 		toSerialize["paging"] = o.Paging
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *OfferCardsContentStatusDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOfferCardsContentStatusDTO := _OfferCardsContentStatusDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOfferCardsContentStatusDTO)
+	err = json.Unmarshal(data, &varOfferCardsContentStatusDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OfferCardsContentStatusDTO(varOfferCardsContentStatusDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerCards")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

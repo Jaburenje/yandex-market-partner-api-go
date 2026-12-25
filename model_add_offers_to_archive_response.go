@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &AddOffersToArchiveResponse{}
 
 // AddOffersToArchiveResponse Результат архивации товаров.
 type AddOffersToArchiveResponse struct {
-	Status ApiResponseStatusType  `json:"status"`
-	Result *AddOffersToArchiveDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType  `json:"status"`
+	Result               *AddOffersToArchiveDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AddOffersToArchiveResponse AddOffersToArchiveResponse
@@ -115,6 +115,11 @@ func (o AddOffersToArchiveResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *AddOffersToArchiveResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varAddOffersToArchiveResponse := _AddOffersToArchiveResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAddOffersToArchiveResponse)
+	err = json.Unmarshal(data, &varAddOffersToArchiveResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AddOffersToArchiveResponse(varAddOffersToArchiveResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

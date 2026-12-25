@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type DeletePromoOffersRequest struct {
 	// Чтобы убрать все товары из акции и больше не участвовать в ней, передайте значение `true` и не передавайте параметр `offerIds`.
 	DeleteAllOffers *bool `json:"deleteAllOffers,omitempty"`
 	// Товары, которые нужно убрать из акции.
-	OfferIds []string `json:"offerIds,omitempty"`
+	OfferIds             []string `json:"offerIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeletePromoOffersRequest DeletePromoOffersRequest
@@ -155,6 +155,11 @@ func (o DeletePromoOffersRequest) ToMap() (map[string]interface{}, error) {
 	if o.OfferIds != nil {
 		toSerialize["offerIds"] = o.OfferIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -182,15 +187,22 @@ func (o *DeletePromoOffersRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varDeletePromoOffersRequest := _DeletePromoOffersRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeletePromoOffersRequest)
+	err = json.Unmarshal(data, &varDeletePromoOffersRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeletePromoOffersRequest(varDeletePromoOffersRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "promoId")
+		delete(additionalProperties, "deleteAllOffers")
+		delete(additionalProperties, "offerIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

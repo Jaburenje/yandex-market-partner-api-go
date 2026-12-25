@@ -19,10 +19,13 @@ var _ MappedNullable = &DeliveryPriceDTO{}
 
 // DeliveryPriceDTO Информация о стоимости доставки, включая подъем на этаж.  {% note info \"Как рассчитывается стоимость доставки\" %}  * Стоимость доставки складывается из параметров `payment` и `subsidy`. * Все суммы указаны в валюте магазина.  {% endnote %}
 type DeliveryPriceDTO struct {
-	Payment *CurrencyValueDTO `json:"payment,omitempty"`
-	Subsidy *CurrencyValueDTO `json:"subsidy,omitempty"`
-	Vat     *OrderVatType     `json:"vat,omitempty"`
+	Payment              *CurrencyValueDTO `json:"payment,omitempty"`
+	Subsidy              *CurrencyValueDTO `json:"subsidy,omitempty"`
+	Vat                  *OrderVatType     `json:"vat,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _DeliveryPriceDTO DeliveryPriceDTO
 
 // NewDeliveryPriceDTO instantiates a new DeliveryPriceDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -156,7 +159,35 @@ func (o DeliveryPriceDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Vat) {
 		toSerialize["vat"] = o.Vat
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *DeliveryPriceDTO) UnmarshalJSON(data []byte) (err error) {
+	varDeliveryPriceDTO := _DeliveryPriceDTO{}
+
+	err = json.Unmarshal(data, &varDeliveryPriceDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = DeliveryPriceDTO(varDeliveryPriceDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "payment")
+		delete(additionalProperties, "subsidy")
+		delete(additionalProperties, "vat")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableDeliveryPriceDTO struct {

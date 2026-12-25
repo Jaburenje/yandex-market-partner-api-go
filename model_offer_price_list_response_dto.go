@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,7 +24,8 @@ type OfferPriceListResponseDTO struct {
 	Offers []OfferPriceResponseDTO            `json:"offers"`
 	Paging *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
 	// Количество всех цен магазина, измененных через API.
-	Total *int32 `json:"total,omitempty"`
+	Total                *int32 `json:"total,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OfferPriceListResponseDTO OfferPriceListResponseDTO
@@ -153,6 +153,11 @@ func (o OfferPriceListResponseDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Total) {
 		toSerialize["total"] = o.Total
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -180,15 +185,22 @@ func (o *OfferPriceListResponseDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOfferPriceListResponseDTO := _OfferPriceListResponseDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOfferPriceListResponseDTO)
+	err = json.Unmarshal(data, &varOfferPriceListResponseDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OfferPriceListResponseDTO(varOfferPriceListResponseDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offers")
+		delete(additionalProperties, "paging")
+		delete(additionalProperties, "total")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

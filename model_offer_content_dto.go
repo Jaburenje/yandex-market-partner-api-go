@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type OfferContentDTO struct {
 	// Идентификатор категории на Маркете.  При изменении категории убедитесь, что характеристики товара и их значения в параметре `parameterValues` вы передаете для новой категории.  Список категорий Маркета можно получить с помощью запроса  [POST v2/categories/tree](../../reference/categories/getCategoriesTree.md).
 	CategoryId int32 `json:"categoryId"`
 	// Список характеристик с их значениями.  При **изменении** характеристик передавайте только те, значение которых нужно обновить. Если в `categoryId` вы меняете категорию, значения общих характеристик для старой и новой категории сохранятся, передавать их не нужно.
-	ParameterValues []ParameterValueDTO `json:"parameterValues"`
+	ParameterValues      []ParameterValueDTO `json:"parameterValues"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OfferContentDTO OfferContentDTO
@@ -136,6 +136,11 @@ func (o OfferContentDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["offerId"] = o.OfferId
 	toSerialize["categoryId"] = o.CategoryId
 	toSerialize["parameterValues"] = o.ParameterValues
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *OfferContentDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOfferContentDTO := _OfferContentDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOfferContentDTO)
+	err = json.Unmarshal(data, &varOfferContentDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OfferContentDTO(varOfferContentDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "categoryId")
+		delete(additionalProperties, "parameterValues")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

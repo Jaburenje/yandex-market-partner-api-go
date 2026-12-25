@@ -20,9 +20,10 @@ type ReportFormatType string
 
 // List of ReportFormatType
 const (
-	REPORTFORMATTYPE_FILE ReportFormatType = "FILE"
-	REPORTFORMATTYPE_CSV  ReportFormatType = "CSV"
-	REPORTFORMATTYPE_JSON ReportFormatType = "JSON"
+	REPORTFORMATTYPE_FILE                     ReportFormatType = "FILE"
+	REPORTFORMATTYPE_CSV                      ReportFormatType = "CSV"
+	REPORTFORMATTYPE_JSON                     ReportFormatType = "JSON"
+	REPORTFORMATTYPE_UNKNOWN_DEFAULT_OPEN_API ReportFormatType = "unknown_default_open_api"
 )
 
 // All allowed values of ReportFormatType enum
@@ -30,6 +31,7 @@ var AllowedReportFormatTypeEnumValues = []ReportFormatType{
 	"FILE",
 	"CSV",
 	"JSON",
+	"unknown_default_open_api",
 }
 
 func (v *ReportFormatType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *ReportFormatType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ReportFormatType", value)
+	*v = REPORTFORMATTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewReportFormatTypeFromValue returns a pointer to a valid ReportFormatType

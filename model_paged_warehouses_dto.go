@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &PagedWarehousesDTO{}
 // PagedWarehousesDTO Информация о складах в кабинете.
 type PagedWarehousesDTO struct {
 	// Список складов.
-	Warehouses []WarehouseDetailsDTO              `json:"warehouses"`
-	Paging     *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	Warehouses           []WarehouseDetailsDTO              `json:"warehouses"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PagedWarehousesDTO PagedWarehousesDTO
@@ -116,6 +116,11 @@ func (o PagedWarehousesDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Paging) {
 		toSerialize["paging"] = o.Paging
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *PagedWarehousesDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varPagedWarehousesDTO := _PagedWarehousesDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPagedWarehousesDTO)
+	err = json.Unmarshal(data, &varPagedWarehousesDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PagedWarehousesDTO(varPagedWarehousesDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "warehouses")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

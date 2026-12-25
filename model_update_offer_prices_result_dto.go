@@ -20,8 +20,11 @@ var _ MappedNullable = &UpdateOfferPricesResultDTO{}
 // UpdateOfferPricesResultDTO Отклоненные изменения цен.
 type UpdateOfferPricesResultDTO struct {
 	// Отклоненные элементы с причинами. Не возвращается, если все элементы приняты.  Если отклонены все элементы, ответ также возвращается с кодом `200` и `status: OK`.
-	RejectedOffers []RejectedOfferPriceUpdateDTO `json:"rejectedOffers,omitempty"`
+	RejectedOffers       []RejectedOfferPriceUpdateDTO `json:"rejectedOffers,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdateOfferPricesResultDTO UpdateOfferPricesResultDTO
 
 // NewUpdateOfferPricesResultDTO instantiates a new UpdateOfferPricesResultDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -86,7 +89,33 @@ func (o UpdateOfferPricesResultDTO) ToMap() (map[string]interface{}, error) {
 	if o.RejectedOffers != nil {
 		toSerialize["rejectedOffers"] = o.RejectedOffers
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdateOfferPricesResultDTO) UnmarshalJSON(data []byte) (err error) {
+	varUpdateOfferPricesResultDTO := _UpdateOfferPricesResultDTO{}
+
+	err = json.Unmarshal(data, &varUpdateOfferPricesResultDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateOfferPricesResultDTO(varUpdateOfferPricesResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "rejectedOffers")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdateOfferPricesResultDTO struct {

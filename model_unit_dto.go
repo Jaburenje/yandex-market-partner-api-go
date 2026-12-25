@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type UnitDTO struct {
 	// Сокращенное название единицы измерения.
 	Name string `json:"name"`
 	// Полное название единицы измерения.
-	FullName string `json:"fullName"`
+	FullName             string `json:"fullName"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UnitDTO UnitDTO
@@ -136,6 +136,11 @@ func (o UnitDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
 	toSerialize["fullName"] = o.FullName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *UnitDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varUnitDTO := _UnitDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUnitDTO)
+	err = json.Unmarshal(data, &varUnitDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UnitDTO(varUnitDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "fullName")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

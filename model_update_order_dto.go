@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type UpdateOrderDTO struct {
 	DeliveryInterval *DeliveryIntervalsUpdateOptionDTO `json:"deliveryInterval,omitempty"`
 	Customer         *CustomerDTO                      `json:"customer,omitempty"`
 	// Продлить срок хранения заказа в пункте выдачи.
-	ExtendStoragePeriod *bool `json:"extendStoragePeriod,omitempty"`
+	ExtendStoragePeriod  *bool `json:"extendStoragePeriod,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateOrderDTO UpdateOrderDTO
@@ -189,6 +189,11 @@ func (o UpdateOrderDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ExtendStoragePeriod) {
 		toSerialize["extendStoragePeriod"] = o.ExtendStoragePeriod
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -216,15 +221,23 @@ func (o *UpdateOrderDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateOrderDTO := _UpdateOrderDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateOrderDTO)
+	err = json.Unmarshal(data, &varUpdateOrderDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateOrderDTO(varUpdateOrderDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "deliveryInterval")
+		delete(additionalProperties, "customer")
+		delete(additionalProperties, "extendStoragePeriod")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

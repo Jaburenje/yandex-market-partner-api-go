@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,6 +22,7 @@ var _ MappedNullable = &PickupOptionDTO{}
 type PickupOptionDTO struct {
 	DeliveryDateInterval DeliveryDateIntervalDTO `json:"deliveryDateInterval"`
 	Price                DeliveryOptionPriceDTO  `json:"price"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PickupOptionDTO PickupOptionDTO
@@ -106,6 +106,11 @@ func (o PickupOptionDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["deliveryDateInterval"] = o.DeliveryDateInterval
 	toSerialize["price"] = o.Price
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *PickupOptionDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varPickupOptionDTO := _PickupOptionDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPickupOptionDTO)
+	err = json.Unmarshal(data, &varPickupOptionDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PickupOptionDTO(varPickupOptionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "deliveryDateInterval")
+		delete(additionalProperties, "price")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

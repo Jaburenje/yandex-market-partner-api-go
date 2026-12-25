@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -30,7 +29,8 @@ type LogisticPointDimensionRestrictionsDTO struct {
 	// Максимальная длина в сантиметрах.
 	Length int32 `json:"length"`
 	// Максимальная сумма измерений в сантиметрах.
-	DimensionsSum int32 `json:"dimensionsSum"`
+	DimensionsSum        int32 `json:"dimensionsSum"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _LogisticPointDimensionRestrictionsDTO LogisticPointDimensionRestrictionsDTO
@@ -192,6 +192,11 @@ func (o LogisticPointDimensionRestrictionsDTO) ToMap() (map[string]interface{}, 
 	toSerialize["width"] = o.Width
 	toSerialize["length"] = o.Length
 	toSerialize["dimensionsSum"] = o.DimensionsSum
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -223,15 +228,24 @@ func (o *LogisticPointDimensionRestrictionsDTO) UnmarshalJSON(data []byte) (err 
 
 	varLogisticPointDimensionRestrictionsDTO := _LogisticPointDimensionRestrictionsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varLogisticPointDimensionRestrictionsDTO)
+	err = json.Unmarshal(data, &varLogisticPointDimensionRestrictionsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = LogisticPointDimensionRestrictionsDTO(varLogisticPointDimensionRestrictionsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "weight")
+		delete(additionalProperties, "height")
+		delete(additionalProperties, "width")
+		delete(additionalProperties, "length")
+		delete(additionalProperties, "dimensionsSum")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

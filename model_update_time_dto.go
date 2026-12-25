@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -23,7 +22,8 @@ var _ MappedNullable = &UpdateTimeDTO{}
 // UpdateTimeDTO Время последнего обновления.
 type UpdateTimeDTO struct {
 	// Время последнего обновления.
-	UpdatedAt time.Time `json:"updatedAt"`
+	UpdatedAt            time.Time `json:"updatedAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateTimeDTO UpdateTimeDTO
@@ -81,6 +81,11 @@ func (o UpdateTimeDTO) MarshalJSON() ([]byte, error) {
 func (o UpdateTimeDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["updatedAt"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -108,15 +113,20 @@ func (o *UpdateTimeDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateTimeDTO := _UpdateTimeDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateTimeDTO)
+	err = json.Unmarshal(data, &varUpdateTimeDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateTimeDTO(varUpdateTimeDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

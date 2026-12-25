@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type QualityRatingDTO struct {
 	// Дата вычисления.  Формат даты: `ГГГГ‑ММ‑ДД`.
 	CalculationDate string `json:"calculationDate"`
 	// Составляющие индекса качества.
-	Components []QualityRatingComponentDTO `json:"components"`
+	Components           []QualityRatingComponentDTO `json:"components"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _QualityRatingDTO QualityRatingDTO
@@ -136,6 +136,11 @@ func (o QualityRatingDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["rating"] = o.Rating
 	toSerialize["calculationDate"] = o.CalculationDate
 	toSerialize["components"] = o.Components
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *QualityRatingDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varQualityRatingDTO := _QualityRatingDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varQualityRatingDTO)
+	err = json.Unmarshal(data, &varQualityRatingDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = QualityRatingDTO(varQualityRatingDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "rating")
+		delete(additionalProperties, "calculationDate")
+		delete(additionalProperties, "components")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

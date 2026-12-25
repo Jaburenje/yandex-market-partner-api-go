@@ -29,8 +29,11 @@ type GoodsFeedbackContextUrbanadsDTO struct {
 	// Идентификатор бренда товара.
 	BrandId *string `json:"brandId,omitempty"`
 	// Название бренда товара.
-	BrandName *string `json:"brandName,omitempty"`
+	BrandName            *string `json:"brandName,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GoodsFeedbackContextUrbanadsDTO GoodsFeedbackContextUrbanadsDTO
 
 // NewGoodsFeedbackContextUrbanadsDTO instantiates a new GoodsFeedbackContextUrbanadsDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -269,7 +272,38 @@ func (o GoodsFeedbackContextUrbanadsDTO) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.BrandName) {
 		toSerialize["brandName"] = o.BrandName
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GoodsFeedbackContextUrbanadsDTO) UnmarshalJSON(data []byte) (err error) {
+	varGoodsFeedbackContextUrbanadsDTO := _GoodsFeedbackContextUrbanadsDTO{}
+
+	err = json.Unmarshal(data, &varGoodsFeedbackContextUrbanadsDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GoodsFeedbackContextUrbanadsDTO(varGoodsFeedbackContextUrbanadsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerName")
+		delete(additionalProperties, "pictureUrl")
+		delete(additionalProperties, "businessId")
+		delete(additionalProperties, "businessName")
+		delete(additionalProperties, "brandId")
+		delete(additionalProperties, "brandName")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGoodsFeedbackContextUrbanadsDTO struct {

@@ -28,8 +28,11 @@ type BriefOrderItemInstanceDTO struct {
 	// Грузовая таможенная декларация.  Представляет собой строку из трех чисел, разделенных косой чертой: ХХХХХХХХ/ХХХХХХ/ХХХХХХХ.  Первая часть — код таможни, которая зарегистрировала декларацию на ввезенные товары. Далее — дата и номер декларации.
 	Gtd *string `json:"gtd,omitempty"`
 	// Страна производства в формате ISO 3166-1 alpha-2. [Как получить](../../reference/regions/getRegionsCodes.md)
-	CountryCode *string `json:"countryCode,omitempty" validate:"regexp=^[A-Z]{2}$"`
+	CountryCode          *string `json:"countryCode,omitempty" validate:"regexp=^[A-Z]{2}$"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _BriefOrderItemInstanceDTO BriefOrderItemInstanceDTO
 
 // NewBriefOrderItemInstanceDTO instantiates a new BriefOrderItemInstanceDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -233,7 +236,37 @@ func (o BriefOrderItemInstanceDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CountryCode) {
 		toSerialize["countryCode"] = o.CountryCode
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *BriefOrderItemInstanceDTO) UnmarshalJSON(data []byte) (err error) {
+	varBriefOrderItemInstanceDTO := _BriefOrderItemInstanceDTO{}
+
+	err = json.Unmarshal(data, &varBriefOrderItemInstanceDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = BriefOrderItemInstanceDTO(varBriefOrderItemInstanceDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cis")
+		delete(additionalProperties, "uin")
+		delete(additionalProperties, "rnpt")
+		delete(additionalProperties, "gtd")
+		delete(additionalProperties, "countryCode")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableBriefOrderItemInstanceDTO struct {

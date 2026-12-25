@@ -20,12 +20,14 @@ type PartnerWarehouseComponentType string
 
 // List of PartnerWarehouseComponentType
 const (
-	PARTNERWAREHOUSECOMPONENTTYPE_ADDRESS PartnerWarehouseComponentType = "ADDRESS"
+	PARTNERWAREHOUSECOMPONENTTYPE_ADDRESS                  PartnerWarehouseComponentType = "ADDRESS"
+	PARTNERWAREHOUSECOMPONENTTYPE_UNKNOWN_DEFAULT_OPEN_API PartnerWarehouseComponentType = "unknown_default_open_api"
 )
 
 // All allowed values of PartnerWarehouseComponentType enum
 var AllowedPartnerWarehouseComponentTypeEnumValues = []PartnerWarehouseComponentType{
 	"ADDRESS",
+	"unknown_default_open_api",
 }
 
 func (v *PartnerWarehouseComponentType) UnmarshalJSON(src []byte) error {
@@ -42,7 +44,8 @@ func (v *PartnerWarehouseComponentType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid PartnerWarehouseComponentType", value)
+	*v = PARTNERWAREHOUSECOMPONENTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewPartnerWarehouseComponentTypeFromValue returns a pointer to a valid PartnerWarehouseComponentType

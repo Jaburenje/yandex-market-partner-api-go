@@ -20,10 +20,11 @@ type SupplyRequestReferenceType string
 
 // List of SupplyRequestReferenceType
 const (
-	SUPPLYREQUESTREFERENCETYPE_VIRTUAL_DISTRIBUTION SupplyRequestReferenceType = "VIRTUAL_DISTRIBUTION"
-	SUPPLYREQUESTREFERENCETYPE_WITHDRAW             SupplyRequestReferenceType = "WITHDRAW"
-	SUPPLYREQUESTREFERENCETYPE_UTILIZATION          SupplyRequestReferenceType = "UTILIZATION"
-	SUPPLYREQUESTREFERENCETYPE_ADDITIONAL_SUPPLY    SupplyRequestReferenceType = "ADDITIONAL_SUPPLY"
+	SUPPLYREQUESTREFERENCETYPE_VIRTUAL_DISTRIBUTION     SupplyRequestReferenceType = "VIRTUAL_DISTRIBUTION"
+	SUPPLYREQUESTREFERENCETYPE_WITHDRAW                 SupplyRequestReferenceType = "WITHDRAW"
+	SUPPLYREQUESTREFERENCETYPE_UTILIZATION              SupplyRequestReferenceType = "UTILIZATION"
+	SUPPLYREQUESTREFERENCETYPE_ADDITIONAL_SUPPLY        SupplyRequestReferenceType = "ADDITIONAL_SUPPLY"
+	SUPPLYREQUESTREFERENCETYPE_UNKNOWN_DEFAULT_OPEN_API SupplyRequestReferenceType = "unknown_default_open_api"
 )
 
 // All allowed values of SupplyRequestReferenceType enum
@@ -32,6 +33,7 @@ var AllowedSupplyRequestReferenceTypeEnumValues = []SupplyRequestReferenceType{
 	"WITHDRAW",
 	"UTILIZATION",
 	"ADDITIONAL_SUPPLY",
+	"unknown_default_open_api",
 }
 
 func (v *SupplyRequestReferenceType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *SupplyRequestReferenceType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid SupplyRequestReferenceType", value)
+	*v = SUPPLYREQUESTREFERENCETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewSupplyRequestReferenceTypeFromValue returns a pointer to a valid SupplyRequestReferenceType

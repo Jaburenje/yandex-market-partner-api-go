@@ -20,9 +20,10 @@ type ReportSubStatusType string
 
 // List of ReportSubStatusType
 const (
-	REPORTSUBSTATUSTYPE_NO_DATA            ReportSubStatusType = "NO_DATA"
-	REPORTSUBSTATUSTYPE_TOO_LARGE          ReportSubStatusType = "TOO_LARGE"
-	REPORTSUBSTATUSTYPE_RESOURCE_NOT_FOUND ReportSubStatusType = "RESOURCE_NOT_FOUND"
+	REPORTSUBSTATUSTYPE_NO_DATA                  ReportSubStatusType = "NO_DATA"
+	REPORTSUBSTATUSTYPE_TOO_LARGE                ReportSubStatusType = "TOO_LARGE"
+	REPORTSUBSTATUSTYPE_RESOURCE_NOT_FOUND       ReportSubStatusType = "RESOURCE_NOT_FOUND"
+	REPORTSUBSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API ReportSubStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of ReportSubStatusType enum
@@ -30,6 +31,7 @@ var AllowedReportSubStatusTypeEnumValues = []ReportSubStatusType{
 	"NO_DATA",
 	"TOO_LARGE",
 	"RESOURCE_NOT_FOUND",
+	"unknown_default_open_api",
 }
 
 func (v *ReportSubStatusType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *ReportSubStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ReportSubStatusType", value)
+	*v = REPORTSUBSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewReportSubStatusTypeFromValue returns a pointer to a valid ReportSubStatusType

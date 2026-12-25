@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetCategoryContentParametersResponse{}
 
 // GetCategoryContentParametersResponse Ответ со списком характеристик для категории и их допустимыми значениями.
 type GetCategoryContentParametersResponse struct {
-	Status ApiResponseStatusType         `json:"status"`
-	Result *CategoryContentParametersDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType         `json:"status"`
+	Result               *CategoryContentParametersDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetCategoryContentParametersResponse GetCategoryContentParametersResponse
@@ -115,6 +115,11 @@ func (o GetCategoryContentParametersResponse) ToMap() (map[string]interface{}, e
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *GetCategoryContentParametersResponse) UnmarshalJSON(data []byte) (err e
 
 	varGetCategoryContentParametersResponse := _GetCategoryContentParametersResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetCategoryContentParametersResponse)
+	err = json.Unmarshal(data, &varGetCategoryContentParametersResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetCategoryContentParametersResponse(varGetCategoryContentParametersResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

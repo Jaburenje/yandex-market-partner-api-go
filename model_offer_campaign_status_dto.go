@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &OfferCampaignStatusDTO{}
 // OfferCampaignStatusDTO Статус товара в магазине.
 type OfferCampaignStatusDTO struct {
 	// Идентификатор кампании (магазина) — технический идентификатор, который представляет ваш магазин в системе Яндекс Маркета при работе через API. Он однозначно связывается с вашим магазином, но предназначен только для автоматизированного взаимодействия.  Его можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете. Нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:  * блок **Идентификатор кампании**; * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не путайте его с: - идентификатором магазина, который отображается в личном кабинете продавца; - рекламными кампаниями.
-	CampaignId int64                   `json:"campaignId"`
-	Status     OfferCampaignStatusType `json:"status"`
+	CampaignId           int64                   `json:"campaignId"`
+	Status               OfferCampaignStatusType `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OfferCampaignStatusDTO OfferCampaignStatusDTO
@@ -107,6 +107,11 @@ func (o OfferCampaignStatusDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["campaignId"] = o.CampaignId
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *OfferCampaignStatusDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOfferCampaignStatusDTO := _OfferCampaignStatusDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOfferCampaignStatusDTO)
+	err = json.Unmarshal(data, &varOfferCampaignStatusDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OfferCampaignStatusDTO(varOfferCampaignStatusDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

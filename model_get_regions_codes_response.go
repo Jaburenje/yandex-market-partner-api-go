@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GetRegionsCodesResponse{}
 // GetRegionsCodesResponse struct for GetRegionsCodesResponse
 type GetRegionsCodesResponse struct {
 	// Список стран с их кодами в формате :no-translate[ISO 3166-1 alpha-2].
-	Countries []CountryDTO `json:"countries"`
+	Countries            []CountryDTO `json:"countries"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetRegionsCodesResponse GetRegionsCodesResponse
@@ -80,6 +80,11 @@ func (o GetRegionsCodesResponse) MarshalJSON() ([]byte, error) {
 func (o GetRegionsCodesResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["countries"] = o.Countries
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GetRegionsCodesResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetRegionsCodesResponse := _GetRegionsCodesResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetRegionsCodesResponse)
+	err = json.Unmarshal(data, &varGetRegionsCodesResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetRegionsCodesResponse(varGetRegionsCodesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "countries")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

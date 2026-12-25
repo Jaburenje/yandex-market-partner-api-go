@@ -20,10 +20,11 @@ type GoodsFeedbackCommentStatusType string
 
 // List of GoodsFeedbackCommentStatusType
 const (
-	GOODSFEEDBACKCOMMENTSTATUSTYPE_PUBLISHED   GoodsFeedbackCommentStatusType = "PUBLISHED"
-	GOODSFEEDBACKCOMMENTSTATUSTYPE_UNMODERATED GoodsFeedbackCommentStatusType = "UNMODERATED"
-	GOODSFEEDBACKCOMMENTSTATUSTYPE_BANNED      GoodsFeedbackCommentStatusType = "BANNED"
-	GOODSFEEDBACKCOMMENTSTATUSTYPE_DELETED     GoodsFeedbackCommentStatusType = "DELETED"
+	GOODSFEEDBACKCOMMENTSTATUSTYPE_PUBLISHED                GoodsFeedbackCommentStatusType = "PUBLISHED"
+	GOODSFEEDBACKCOMMENTSTATUSTYPE_UNMODERATED              GoodsFeedbackCommentStatusType = "UNMODERATED"
+	GOODSFEEDBACKCOMMENTSTATUSTYPE_BANNED                   GoodsFeedbackCommentStatusType = "BANNED"
+	GOODSFEEDBACKCOMMENTSTATUSTYPE_DELETED                  GoodsFeedbackCommentStatusType = "DELETED"
+	GOODSFEEDBACKCOMMENTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API GoodsFeedbackCommentStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of GoodsFeedbackCommentStatusType enum
@@ -32,6 +33,7 @@ var AllowedGoodsFeedbackCommentStatusTypeEnumValues = []GoodsFeedbackCommentStat
 	"UNMODERATED",
 	"BANNED",
 	"DELETED",
+	"unknown_default_open_api",
 }
 
 func (v *GoodsFeedbackCommentStatusType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *GoodsFeedbackCommentStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid GoodsFeedbackCommentStatusType", value)
+	*v = GOODSFEEDBACKCOMMENTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewGoodsFeedbackCommentStatusTypeFromValue returns a pointer to a valid GoodsFeedbackCommentStatusType

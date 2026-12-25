@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,8 +25,9 @@ type ChatMessagesResultDTO struct {
 	OrderId *int64             `json:"orderId,omitempty"`
 	Context ChatFullContextDTO `json:"context"`
 	// Информация о сообщениях.
-	Messages []ChatMessageDTO                   `json:"messages"`
-	Paging   *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	Messages             []ChatMessageDTO                   `json:"messages"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ChatMessagesResultDTO ChatMessagesResultDTO
@@ -184,6 +184,11 @@ func (o ChatMessagesResultDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Paging) {
 		toSerialize["paging"] = o.Paging
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -212,15 +217,23 @@ func (o *ChatMessagesResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varChatMessagesResultDTO := _ChatMessagesResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varChatMessagesResultDTO)
+	err = json.Unmarshal(data, &varChatMessagesResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ChatMessagesResultDTO(varChatMessagesResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "orderId")
+		delete(additionalProperties, "context")
+		delete(additionalProperties, "messages")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

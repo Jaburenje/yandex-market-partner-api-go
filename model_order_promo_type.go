@@ -38,6 +38,7 @@ const (
 	ORDERPROMOTYPE_PERCENT_DISCOUNT         OrderPromoType = "PERCENT_DISCOUNT"
 	ORDERPROMOTYPE_DCO_EXTRA_DISCOUNT       OrderPromoType = "DCO_EXTRA_DISCOUNT"
 	ORDERPROMOTYPE_UNKNOWN                  OrderPromoType = "UNKNOWN"
+	ORDERPROMOTYPE_UNKNOWN_DEFAULT_OPEN_API OrderPromoType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderPromoType enum
@@ -60,6 +61,7 @@ var AllowedOrderPromoTypeEnumValues = []OrderPromoType{
 	"PERCENT_DISCOUNT",
 	"DCO_EXTRA_DISCOUNT",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *OrderPromoType) UnmarshalJSON(src []byte) error {
@@ -76,7 +78,8 @@ func (v *OrderPromoType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderPromoType", value)
+	*v = ORDERPROMOTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderPromoTypeFromValue returns a pointer to a valid OrderPromoType

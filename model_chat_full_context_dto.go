@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,7 +27,8 @@ type ChatFullContextDTO struct {
 	// Идентификатор заказа.  Возвращается для заказов и возвратов.
 	OrderId *int64 `json:"orderId,omitempty"`
 	// Идентификатор возврата.  Возвращается только для возвратов.
-	ReturnId *int64 `json:"returnId,omitempty"`
+	ReturnId             *int64 `json:"returnId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ChatFullContextDTO ChatFullContextDTO
@@ -226,6 +226,11 @@ func (o ChatFullContextDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ReturnId) {
 		toSerialize["returnId"] = o.ReturnId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -253,15 +258,24 @@ func (o *ChatFullContextDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varChatFullContextDTO := _ChatFullContextDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varChatFullContextDTO)
+	err = json.Unmarshal(data, &varChatFullContextDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ChatFullContextDTO(varChatFullContextDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "customer")
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "orderId")
+		delete(additionalProperties, "returnId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

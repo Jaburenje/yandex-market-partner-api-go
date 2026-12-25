@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -42,8 +41,9 @@ type BaseShipmentDTO struct {
 	// Количество заказов, которое Маркет подтвердил к отгрузке.
 	PlannedCount int32 `json:"plannedCount"`
 	// Количество заказов, принятых в сортировочном центре или пункте приема.
-	FactCount int32        `json:"factCount"`
-	Signature SignatureDTO `json:"signature"`
+	FactCount            int32        `json:"factCount"`
+	Signature            SignatureDTO `json:"signature"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BaseShipmentDTO BaseShipmentDTO
@@ -493,6 +493,11 @@ func (o BaseShipmentDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["plannedCount"] = o.PlannedCount
 	toSerialize["factCount"] = o.FactCount
 	toSerialize["signature"] = o.Signature
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -527,15 +532,33 @@ func (o *BaseShipmentDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varBaseShipmentDTO := _BaseShipmentDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBaseShipmentDTO)
+	err = json.Unmarshal(data, &varBaseShipmentDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BaseShipmentDTO(varBaseShipmentDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "planIntervalFrom")
+		delete(additionalProperties, "planIntervalTo")
+		delete(additionalProperties, "shipmentType")
+		delete(additionalProperties, "warehouse")
+		delete(additionalProperties, "warehouseTo")
+		delete(additionalProperties, "externalId")
+		delete(additionalProperties, "deliveryService")
+		delete(additionalProperties, "palletsCount")
+		delete(additionalProperties, "orderIds")
+		delete(additionalProperties, "draftCount")
+		delete(additionalProperties, "plannedCount")
+		delete(additionalProperties, "factCount")
+		delete(additionalProperties, "signature")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type DeliveryDateIntervalDTO struct {
 	// Начало интервала.  Формат даты: `ГГГГ-ММ-ДД`.
 	FromDate string `json:"fromDate"`
 	// Конец интервала.  Формат даты: `ГГГГ-ММ-ДД`.
-	ToDate string `json:"toDate"`
+	ToDate               string `json:"toDate"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeliveryDateIntervalDTO DeliveryDateIntervalDTO
@@ -108,6 +108,11 @@ func (o DeliveryDateIntervalDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["fromDate"] = o.FromDate
 	toSerialize["toDate"] = o.ToDate
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *DeliveryDateIntervalDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varDeliveryDateIntervalDTO := _DeliveryDateIntervalDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeliveryDateIntervalDTO)
+	err = json.Unmarshal(data, &varDeliveryDateIntervalDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeliveryDateIntervalDTO(varDeliveryDateIntervalDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "fromDate")
+		delete(additionalProperties, "toDate")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

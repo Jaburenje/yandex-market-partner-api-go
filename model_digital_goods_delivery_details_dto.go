@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &DigitalGoodsDeliveryDetailsDTO{}
 type DigitalGoodsDeliveryDetailsDTO struct {
 	Type DigitalGoodsDeliveryType `json:"type"`
 	// Ссылка на Steam-аккаунт покупателя. Передается только для типа `STEAM_GIFT`.
-	SteamLink *string `json:"steamLink,omitempty"`
+	SteamLink            *string `json:"steamLink,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DigitalGoodsDeliveryDetailsDTO DigitalGoodsDeliveryDetailsDTO
@@ -116,6 +116,11 @@ func (o DigitalGoodsDeliveryDetailsDTO) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.SteamLink) {
 		toSerialize["steamLink"] = o.SteamLink
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *DigitalGoodsDeliveryDetailsDTO) UnmarshalJSON(data []byte) (err error) 
 
 	varDigitalGoodsDeliveryDetailsDTO := _DigitalGoodsDeliveryDetailsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDigitalGoodsDeliveryDetailsDTO)
+	err = json.Unmarshal(data, &varDigitalGoodsDeliveryDetailsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DigitalGoodsDeliveryDetailsDTO(varDigitalGoodsDeliveryDetailsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "steamLink")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

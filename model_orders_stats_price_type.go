@@ -20,9 +20,10 @@ type OrdersStatsPriceType string
 
 // List of OrdersStatsPriceType
 const (
-	ORDERSSTATSPRICETYPE_BUYER       OrdersStatsPriceType = "BUYER"
-	ORDERSSTATSPRICETYPE_CASHBACK    OrdersStatsPriceType = "CASHBACK"
-	ORDERSSTATSPRICETYPE_MARKETPLACE OrdersStatsPriceType = "MARKETPLACE"
+	ORDERSSTATSPRICETYPE_BUYER                    OrdersStatsPriceType = "BUYER"
+	ORDERSSTATSPRICETYPE_CASHBACK                 OrdersStatsPriceType = "CASHBACK"
+	ORDERSSTATSPRICETYPE_MARKETPLACE              OrdersStatsPriceType = "MARKETPLACE"
+	ORDERSSTATSPRICETYPE_UNKNOWN_DEFAULT_OPEN_API OrdersStatsPriceType = "unknown_default_open_api"
 )
 
 // All allowed values of OrdersStatsPriceType enum
@@ -30,6 +31,7 @@ var AllowedOrdersStatsPriceTypeEnumValues = []OrdersStatsPriceType{
 	"BUYER",
 	"CASHBACK",
 	"MARKETPLACE",
+	"unknown_default_open_api",
 }
 
 func (v *OrdersStatsPriceType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *OrdersStatsPriceType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrdersStatsPriceType", value)
+	*v = ORDERSSTATSPRICETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrdersStatsPriceTypeFromValue returns a pointer to a valid OrdersStatsPriceType

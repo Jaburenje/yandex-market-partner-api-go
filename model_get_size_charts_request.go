@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GetSizeChartsRequest{}
 // GetSizeChartsRequest Размерная характеристика, для которой нужны размерные сетки и обмеры.
 type GetSizeChartsRequest struct {
 	// Идентификатор размерной характеристики.
-	SizeParameterId int64 `json:"sizeParameterId"`
+	SizeParameterId      int64 `json:"sizeParameterId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetSizeChartsRequest GetSizeChartsRequest
@@ -80,6 +80,11 @@ func (o GetSizeChartsRequest) MarshalJSON() ([]byte, error) {
 func (o GetSizeChartsRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["sizeParameterId"] = o.SizeParameterId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GetSizeChartsRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGetSizeChartsRequest := _GetSizeChartsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetSizeChartsRequest)
+	err = json.Unmarshal(data, &varGetSizeChartsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetSizeChartsRequest(varGetSizeChartsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sizeParameterId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -29,8 +29,11 @@ type GetMappingDTO struct {
 	// Идентификатор категории на Маркете, в которую попал товар.  Может отсутствовать в ответе, если Маркет еще не определил категорию товара.
 	MarketCategoryId *int64 `json:"marketCategoryId,omitempty"`
 	// Название категории карточки на Маркете.  Может отсутствовать в ответе, если Маркет еще не определил категорию товара.
-	MarketCategoryName *string `json:"marketCategoryName,omitempty"`
+	MarketCategoryName   *string `json:"marketCategoryName,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetMappingDTO GetMappingDTO
 
 // NewGetMappingDTO instantiates a new GetMappingDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -237,7 +240,37 @@ func (o GetMappingDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.MarketCategoryName) {
 		toSerialize["marketCategoryName"] = o.MarketCategoryName
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetMappingDTO) UnmarshalJSON(data []byte) (err error) {
+	varGetMappingDTO := _GetMappingDTO{}
+
+	err = json.Unmarshal(data, &varGetMappingDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetMappingDTO(varGetMappingDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "marketSku")
+		delete(additionalProperties, "marketSkuName")
+		delete(additionalProperties, "marketModelName")
+		delete(additionalProperties, "marketCategoryId")
+		delete(additionalProperties, "marketCategoryName")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetMappingDTO struct {

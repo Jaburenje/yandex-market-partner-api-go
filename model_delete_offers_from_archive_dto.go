@@ -21,7 +21,10 @@ var _ MappedNullable = &DeleteOffersFromArchiveDTO{}
 type DeleteOffersFromArchiveDTO struct {
 	// Список товаров, которые не удалось восстановить из архива.
 	NotUnarchivedOfferIds []string `json:"notUnarchivedOfferIds,omitempty"`
+	AdditionalProperties  map[string]interface{}
 }
+
+type _DeleteOffersFromArchiveDTO DeleteOffersFromArchiveDTO
 
 // NewDeleteOffersFromArchiveDTO instantiates a new DeleteOffersFromArchiveDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -86,7 +89,33 @@ func (o DeleteOffersFromArchiveDTO) ToMap() (map[string]interface{}, error) {
 	if o.NotUnarchivedOfferIds != nil {
 		toSerialize["notUnarchivedOfferIds"] = o.NotUnarchivedOfferIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *DeleteOffersFromArchiveDTO) UnmarshalJSON(data []byte) (err error) {
+	varDeleteOffersFromArchiveDTO := _DeleteOffersFromArchiveDTO{}
+
+	err = json.Unmarshal(data, &varDeleteOffersFromArchiveDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = DeleteOffersFromArchiveDTO(varDeleteOffersFromArchiveDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "notUnarchivedOfferIds")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableDeleteOffersFromArchiveDTO struct {

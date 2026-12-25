@@ -20,9 +20,10 @@ type CommodityCodeType string
 
 // List of CommodityCodeType
 const (
-	COMMODITYCODETYPE_CUSTOMS_COMMODITY_CODE CommodityCodeType = "CUSTOMS_COMMODITY_CODE"
-	COMMODITYCODETYPE_IKPU_CODE              CommodityCodeType = "IKPU_CODE"
-	COMMODITYCODETYPE_OKPD2_CODE             CommodityCodeType = "OKPD2_CODE"
+	COMMODITYCODETYPE_CUSTOMS_COMMODITY_CODE   CommodityCodeType = "CUSTOMS_COMMODITY_CODE"
+	COMMODITYCODETYPE_IKPU_CODE                CommodityCodeType = "IKPU_CODE"
+	COMMODITYCODETYPE_OKPD2_CODE               CommodityCodeType = "OKPD2_CODE"
+	COMMODITYCODETYPE_UNKNOWN_DEFAULT_OPEN_API CommodityCodeType = "unknown_default_open_api"
 )
 
 // All allowed values of CommodityCodeType enum
@@ -30,6 +31,7 @@ var AllowedCommodityCodeTypeEnumValues = []CommodityCodeType{
 	"CUSTOMS_COMMODITY_CODE",
 	"IKPU_CODE",
 	"OKPD2_CODE",
+	"unknown_default_open_api",
 }
 
 func (v *CommodityCodeType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *CommodityCodeType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid CommodityCodeType", value)
+	*v = COMMODITYCODETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewCommodityCodeTypeFromValue returns a pointer to a valid CommodityCodeType

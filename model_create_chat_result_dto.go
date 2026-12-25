@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &CreateChatResultDTO{}
 // CreateChatResultDTO Информация о созданном чате.
 type CreateChatResultDTO struct {
 	// Идентификатор чата.
-	ChatId int64 `json:"chatId"`
+	ChatId               int64 `json:"chatId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateChatResultDTO CreateChatResultDTO
@@ -80,6 +80,11 @@ func (o CreateChatResultDTO) MarshalJSON() ([]byte, error) {
 func (o CreateChatResultDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["chatId"] = o.ChatId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *CreateChatResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateChatResultDTO := _CreateChatResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateChatResultDTO)
+	err = json.Unmarshal(data, &varCreateChatResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateChatResultDTO(varCreateChatResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "chatId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

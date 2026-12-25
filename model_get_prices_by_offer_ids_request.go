@@ -20,8 +20,11 @@ var _ MappedNullable = &GetPricesByOfferIdsRequest{}
 // GetPricesByOfferIdsRequest Запрос списка цен.
 type GetPricesByOfferIdsRequest struct {
 	// Список SKU.  {% note warning \"Такой список возвращается только целиком\" %}  Если вы запрашиваете информацию по конкретным SKU, не заполняйте:  * `pageToken` * `limit`  {% endnote %}
-	OfferIds []string `json:"offerIds,omitempty"`
+	OfferIds             []string `json:"offerIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetPricesByOfferIdsRequest GetPricesByOfferIdsRequest
 
 // NewGetPricesByOfferIdsRequest instantiates a new GetPricesByOfferIdsRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -86,7 +89,33 @@ func (o GetPricesByOfferIdsRequest) ToMap() (map[string]interface{}, error) {
 	if o.OfferIds != nil {
 		toSerialize["offerIds"] = o.OfferIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetPricesByOfferIdsRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetPricesByOfferIdsRequest := _GetPricesByOfferIdsRequest{}
+
+	err = json.Unmarshal(data, &varGetPricesByOfferIdsRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetPricesByOfferIdsRequest(varGetPricesByOfferIdsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerIds")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetPricesByOfferIdsRequest struct {

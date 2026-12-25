@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &SetOrderShipmentBoxesRequest{}
 // SetOrderShipmentBoxesRequest struct for SetOrderShipmentBoxesRequest
 type SetOrderShipmentBoxesRequest struct {
 	// Список грузовых мест. По его длине Маркет определяет количество мест.
-	Boxes []ParcelBoxRequestDTO `json:"boxes"`
+	Boxes                []ParcelBoxRequestDTO `json:"boxes"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SetOrderShipmentBoxesRequest SetOrderShipmentBoxesRequest
@@ -80,6 +80,11 @@ func (o SetOrderShipmentBoxesRequest) MarshalJSON() ([]byte, error) {
 func (o SetOrderShipmentBoxesRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["boxes"] = o.Boxes
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *SetOrderShipmentBoxesRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varSetOrderShipmentBoxesRequest := _SetOrderShipmentBoxesRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSetOrderShipmentBoxesRequest)
+	err = json.Unmarshal(data, &varSetOrderShipmentBoxesRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SetOrderShipmentBoxesRequest(varSetOrderShipmentBoxesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "boxes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

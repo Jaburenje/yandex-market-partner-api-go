@@ -23,9 +23,12 @@ type OrdersStatsDetailsDTO struct {
 	// Количество товара со статусом, указанном в параметре `itemStatus`.
 	ItemCount *int64 `json:"itemCount,omitempty"`
 	// **Только для модели FBY**  Дата, когда возврат был обработан на складе Маркета.  Формат даты: `ГГГГ-ММ-ДД`.
-	UpdateDate *string               `json:"updateDate,omitempty"`
-	StockType  *OrdersStatsStockType `json:"stockType,omitempty"`
+	UpdateDate           *string               `json:"updateDate,omitempty"`
+	StockType            *OrdersStatsStockType `json:"stockType,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrdersStatsDetailsDTO OrdersStatsDetailsDTO
 
 // NewOrdersStatsDetailsDTO instantiates a new OrdersStatsDetailsDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -194,7 +197,36 @@ func (o OrdersStatsDetailsDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.StockType) {
 		toSerialize["stockType"] = o.StockType
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrdersStatsDetailsDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrdersStatsDetailsDTO := _OrdersStatsDetailsDTO{}
+
+	err = json.Unmarshal(data, &varOrdersStatsDetailsDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrdersStatsDetailsDTO(varOrdersStatsDetailsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "itemStatus")
+		delete(additionalProperties, "itemCount")
+		delete(additionalProperties, "updateDate")
+		delete(additionalProperties, "stockType")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrdersStatsDetailsDTO struct {

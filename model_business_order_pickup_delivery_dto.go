@@ -27,7 +27,10 @@ type BusinessOrderPickupDeliveryDTO struct {
 	OutletCode *string `json:"outletCode,omitempty"`
 	// Дата, до которой заказ будет храниться в пункте выдачи. Возвращается, когда заказ переходит в статус `PICKUP`.  Один раз дату можно поменять с помощью метода [PUT v2/campaigns/{campaignId}/orders/{orderId}/delivery/storage-limit](../../reference/order-delivery/updateOrderStorageLimit.md).  Формат даты: `ГГГГ-ММ-ДД`.
 	OutletStorageLimitDate *string `json:"outletStorageLimitDate,omitempty"`
+	AdditionalProperties   map[string]interface{}
 }
+
+type _BusinessOrderPickupDeliveryDTO BusinessOrderPickupDeliveryDTO
 
 // NewBusinessOrderPickupDeliveryDTO instantiates a new BusinessOrderPickupDeliveryDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -231,7 +234,37 @@ func (o BusinessOrderPickupDeliveryDTO) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.OutletStorageLimitDate) {
 		toSerialize["outletStorageLimitDate"] = o.OutletStorageLimitDate
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *BusinessOrderPickupDeliveryDTO) UnmarshalJSON(data []byte) (err error) {
+	varBusinessOrderPickupDeliveryDTO := _BusinessOrderPickupDeliveryDTO{}
+
+	err = json.Unmarshal(data, &varBusinessOrderPickupDeliveryDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = BusinessOrderPickupDeliveryDTO(varBusinessOrderPickupDeliveryDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "region")
+		delete(additionalProperties, "logisticPointId")
+		delete(additionalProperties, "outletCode")
+		delete(additionalProperties, "outletStorageLimitDate")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableBusinessOrderPickupDeliveryDTO struct {

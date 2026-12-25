@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type OutletWorkingScheduleItemDTO struct {
 	// Точка продаж работает c указанного часа.  Формат: `ЧЧ:ММ`.
 	StartTime string `json:"startTime" validate:"regexp=^([0-1][0-9]|2[0-3]):[0-5][0-9]$"`
 	// Точка продаж работает до указанного часа.  Формат: `ЧЧ:ММ`.
-	EndTime string `json:"endTime" validate:"regexp=^([0-1][0-9]|2[0-3]):[0-5][0-9]$"`
+	EndTime              string `json:"endTime" validate:"regexp=^([0-1][0-9]|2[0-3]):[0-5][0-9]$"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OutletWorkingScheduleItemDTO OutletWorkingScheduleItemDTO
@@ -162,6 +162,11 @@ func (o OutletWorkingScheduleItemDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["endDay"] = o.EndDay
 	toSerialize["startTime"] = o.StartTime
 	toSerialize["endTime"] = o.EndTime
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -192,15 +197,23 @@ func (o *OutletWorkingScheduleItemDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOutletWorkingScheduleItemDTO := _OutletWorkingScheduleItemDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOutletWorkingScheduleItemDTO)
+	err = json.Unmarshal(data, &varOutletWorkingScheduleItemDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OutletWorkingScheduleItemDTO(varOutletWorkingScheduleItemDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "startDay")
+		delete(additionalProperties, "endDay")
+		delete(additionalProperties, "startTime")
+		delete(additionalProperties, "endTime")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

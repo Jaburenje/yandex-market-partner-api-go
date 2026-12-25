@@ -20,9 +20,10 @@ type OrderSubsidyType string
 
 // List of OrderSubsidyType
 const (
-	ORDERSUBSIDYTYPE_YANDEX_CASHBACK OrderSubsidyType = "YANDEX_CASHBACK"
-	ORDERSUBSIDYTYPE_SUBSIDY         OrderSubsidyType = "SUBSIDY"
-	ORDERSUBSIDYTYPE_DELIVERY        OrderSubsidyType = "DELIVERY"
+	ORDERSUBSIDYTYPE_YANDEX_CASHBACK          OrderSubsidyType = "YANDEX_CASHBACK"
+	ORDERSUBSIDYTYPE_SUBSIDY                  OrderSubsidyType = "SUBSIDY"
+	ORDERSUBSIDYTYPE_DELIVERY                 OrderSubsidyType = "DELIVERY"
+	ORDERSUBSIDYTYPE_UNKNOWN_DEFAULT_OPEN_API OrderSubsidyType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderSubsidyType enum
@@ -30,6 +31,7 @@ var AllowedOrderSubsidyTypeEnumValues = []OrderSubsidyType{
 	"YANDEX_CASHBACK",
 	"SUBSIDY",
 	"DELIVERY",
+	"unknown_default_open_api",
 }
 
 func (v *OrderSubsidyType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *OrderSubsidyType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderSubsidyType", value)
+	*v = ORDERSUBSIDYTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderSubsidyTypeFromValue returns a pointer to a valid OrderSubsidyType

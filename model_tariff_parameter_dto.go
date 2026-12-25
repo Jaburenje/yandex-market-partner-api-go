@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type TariffParameterDTO struct {
 	// {% cut \"Название параметра.\" %}  Параметр `name` может принимать следующие значения:  **Основные параметры:**   - `value` — значение тарифа.   - `billingUnit` — единицы измерения для товара.   - `valueType` — тип значения тарифа: `absolute` (денежное значение) или `relative` (процент).   - `priceDependence` — зависимость тарифа от цены товара.  **Параметры диапазонов цен товара:** - `priceFrom` — минимальная цена товара, от которой применяется тариф. - `priceTo` — максимальная цена товара, до которой применяется тариф.  **Параметры ограничений значения тарифа:** - `minValue` — минимальное значение тарифа. - `maxValue` — максимальное значение тарифа.  **Параметры диапазонов дней:** - `dayFrom` — день, с которого начинает действовать тариф (для хранения). - `dayTo` — день, на который тариф прекращает действие (для хранения).  **Параметры маршрута транзитной поставки:** - `xdocFrom` — начальная точка маршрута. - `xdocTo` — конечная точка маршрута.  **Параметры частоты:** - `frequency` — частота выплат. - `paymentDelayWeeks` — отсрочка выплат при еженедельном графике — сколько недель назад были доставлены заказы, за которые приходит выплата.  **Параметры складов и логистики:** - `transitWarehouseType` — тип места привоза товаров продавцом. - `orderCargoType` — тип груза заказа.  **Параметры оборачиваемости:** - `turnoverFrom` — нижняя граница диапазона оборачиваемости, начиная с которой применяется тариф. - `turnoverTo` — верхняя граница диапазона оборачиваемости, исключая которую применяется тариф.  **Параметры рейтинга:** - `ratingLowerBound` — нижняя граница диапазона рейтинга, по которому применяется тариф. - `ratingUpperBound` — верхняя граница диапазона рейтинга, по которому применяется тариф.  **Параметры количества заказов:** - `fromOrders` — количество заказов, начиная с которого применяется тариф (включительно). - `toOrders` — количество заказов, до которого применяется тариф (не включительно).  **Параметры доставки из-за рубежа:** - `shippingPrice` — стоимость отправления при доставке из-за рубежа. - `totalSurchargeForWeight` — сумма наценки за вес отправления при доставке из-за рубежа.  {% note info \"Не все параметры возвращаются для каждого тарифа.\" %}  Набор параметров зависит от типа услуги и условий применения тарифа.  {% endnote %}  {% endcut %}
 	Name string `json:"name"`
 	// Значение параметра.
-	Value string `json:"value"`
+	Value                string `json:"value"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _TariffParameterDTO TariffParameterDTO
@@ -108,6 +108,11 @@ func (o TariffParameterDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
 	toSerialize["value"] = o.Value
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *TariffParameterDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varTariffParameterDTO := _TariffParameterDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varTariffParameterDTO)
+	err = json.Unmarshal(data, &varTariffParameterDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = TariffParameterDTO(varTariffParameterDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "value")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

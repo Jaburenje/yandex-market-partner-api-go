@@ -20,14 +20,16 @@ type OrdersStatsPaymentType string
 
 // List of OrdersStatsPaymentType
 const (
-	ORDERSSTATSPAYMENTTYPE_PAYMENT OrdersStatsPaymentType = "PAYMENT"
-	ORDERSSTATSPAYMENTTYPE_REFUND  OrdersStatsPaymentType = "REFUND"
+	ORDERSSTATSPAYMENTTYPE_PAYMENT                  OrdersStatsPaymentType = "PAYMENT"
+	ORDERSSTATSPAYMENTTYPE_REFUND                   OrdersStatsPaymentType = "REFUND"
+	ORDERSSTATSPAYMENTTYPE_UNKNOWN_DEFAULT_OPEN_API OrdersStatsPaymentType = "unknown_default_open_api"
 )
 
 // All allowed values of OrdersStatsPaymentType enum
 var AllowedOrdersStatsPaymentTypeEnumValues = []OrdersStatsPaymentType{
 	"PAYMENT",
 	"REFUND",
+	"unknown_default_open_api",
 }
 
 func (v *OrdersStatsPaymentType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *OrdersStatsPaymentType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrdersStatsPaymentType", value)
+	*v = ORDERSSTATSPAYMENTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrdersStatsPaymentTypeFromValue returns a pointer to a valid OrdersStatsPaymentType

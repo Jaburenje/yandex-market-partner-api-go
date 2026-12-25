@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type GetDeliveryOptionsItemDTO struct {
 	// Количество единиц товара.
 	Count int32 `json:"count"`
 	// Идентификатор фулфилмент-склада Маркета.  Передайте этот параметр, чтобы вернулись варианты доставки для указанного склада. Иначе Маркет сам выберет склад.  [Как узнать остатки товаров на складах](../../reference/stocks/getStocks.md)
-	WarehouseId *int64 `json:"warehouseId,omitempty"`
+	WarehouseId          *int64 `json:"warehouseId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetDeliveryOptionsItemDTO GetDeliveryOptionsItemDTO
@@ -145,6 +145,11 @@ func (o GetDeliveryOptionsItemDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.WarehouseId) {
 		toSerialize["warehouseId"] = o.WarehouseId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -173,15 +178,22 @@ func (o *GetDeliveryOptionsItemDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetDeliveryOptionsItemDTO := _GetDeliveryOptionsItemDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetDeliveryOptionsItemDTO)
+	err = json.Unmarshal(data, &varGetDeliveryOptionsItemDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetDeliveryOptionsItemDTO(varGetDeliveryOptionsItemDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "warehouseId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

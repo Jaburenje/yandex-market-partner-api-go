@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &DeleteDocumentsRequest{}
 // DeleteDocumentsRequest Документы для удаления.
 type DeleteDocumentsRequest struct {
 	// Идентификаторы документов. Значения не должны повторяться.
-	DocumentIds []int64 `json:"documentIds"`
+	DocumentIds          []int64 `json:"documentIds"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeleteDocumentsRequest DeleteDocumentsRequest
@@ -80,6 +80,11 @@ func (o DeleteDocumentsRequest) MarshalJSON() ([]byte, error) {
 func (o DeleteDocumentsRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["documentIds"] = o.DocumentIds
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *DeleteDocumentsRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varDeleteDocumentsRequest := _DeleteDocumentsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeleteDocumentsRequest)
+	err = json.Unmarshal(data, &varDeleteDocumentsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeleteDocumentsRequest(varDeleteDocumentsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "documentIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,7 +20,8 @@ var _ MappedNullable = &GenerateMarketingDetalizationRequest{}
 
 // GenerateMarketingDetalizationRequest Данные, необходимые для генерации отчета.
 type GenerateMarketingDetalizationRequest struct {
-	MonthOfYear ClosureDocumentsMonthOfYearDTO `json:"monthOfYear"`
+	MonthOfYear          ClosureDocumentsMonthOfYearDTO `json:"monthOfYear"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateMarketingDetalizationRequest GenerateMarketingDetalizationRequest
@@ -79,6 +79,11 @@ func (o GenerateMarketingDetalizationRequest) MarshalJSON() ([]byte, error) {
 func (o GenerateMarketingDetalizationRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["monthOfYear"] = o.MonthOfYear
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *GenerateMarketingDetalizationRequest) UnmarshalJSON(data []byte) (err e
 
 	varGenerateMarketingDetalizationRequest := _GenerateMarketingDetalizationRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateMarketingDetalizationRequest)
+	err = json.Unmarshal(data, &varGenerateMarketingDetalizationRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateMarketingDetalizationRequest(varGenerateMarketingDetalizationRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "monthOfYear")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

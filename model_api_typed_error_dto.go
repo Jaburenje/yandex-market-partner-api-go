@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &ApiTypedErrorDTO{}
 type ApiTypedErrorDTO struct {
 	Code ApiErrorCodeType `json:"code"`
 	// Описание ошибки.
-	Message *string `json:"message,omitempty"`
+	Message              *string `json:"message,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTypedErrorDTO ApiTypedErrorDTO
@@ -116,6 +116,11 @@ func (o ApiTypedErrorDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Message) {
 		toSerialize["message"] = o.Message
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *ApiTypedErrorDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varApiTypedErrorDTO := _ApiTypedErrorDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTypedErrorDTO)
+	err = json.Unmarshal(data, &varApiTypedErrorDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTypedErrorDTO(varApiTypedErrorDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "message")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

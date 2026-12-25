@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -44,8 +43,9 @@ type OrdersStatsOrderDTO struct {
 	// Информация о стоимости услуг.
 	Commissions []OrdersStatsCommissionDTO `json:"commissions"`
 	// Начисление баллов, которые используются для уменьшения стоимости размещения, и их списание в случае невыкупа или возврата.
-	Subsidies []OrdersStatsSubsidyDTO `json:"subsidies,omitempty"`
-	Currency  CurrencyType            `json:"currency"`
+	Subsidies            []OrdersStatsSubsidyDTO `json:"subsidies,omitempty"`
+	Currency             CurrencyType            `json:"currency"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrdersStatsOrderDTO OrdersStatsOrderDTO
@@ -533,6 +533,11 @@ func (o OrdersStatsOrderDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["subsidies"] = o.Subsidies
 	}
 	toSerialize["currency"] = o.Currency
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -563,15 +568,33 @@ func (o *OrdersStatsOrderDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrdersStatsOrderDTO := _OrdersStatsOrderDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrdersStatsOrderDTO)
+	err = json.Unmarshal(data, &varOrdersStatsOrderDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrdersStatsOrderDTO(varOrdersStatsOrderDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "creationDate")
+		delete(additionalProperties, "statusUpdateDate")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "partnerOrderId")
+		delete(additionalProperties, "paymentType")
+		delete(additionalProperties, "fake")
+		delete(additionalProperties, "deliveryRegion")
+		delete(additionalProperties, "items")
+		delete(additionalProperties, "initialItems")
+		delete(additionalProperties, "payments")
+		delete(additionalProperties, "commissions")
+		delete(additionalProperties, "subsidies")
+		delete(additionalProperties, "currency")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

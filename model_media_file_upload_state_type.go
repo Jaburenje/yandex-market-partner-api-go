@@ -20,9 +20,10 @@ type MediaFileUploadStateType string
 
 // List of MediaFileUploadStateType
 const (
-	MEDIAFILEUPLOADSTATETYPE_UPLOADING MediaFileUploadStateType = "UPLOADING"
-	MEDIAFILEUPLOADSTATETYPE_UPLOADED  MediaFileUploadStateType = "UPLOADED"
-	MEDIAFILEUPLOADSTATETYPE_FAILED    MediaFileUploadStateType = "FAILED"
+	MEDIAFILEUPLOADSTATETYPE_UPLOADING                MediaFileUploadStateType = "UPLOADING"
+	MEDIAFILEUPLOADSTATETYPE_UPLOADED                 MediaFileUploadStateType = "UPLOADED"
+	MEDIAFILEUPLOADSTATETYPE_FAILED                   MediaFileUploadStateType = "FAILED"
+	MEDIAFILEUPLOADSTATETYPE_UNKNOWN_DEFAULT_OPEN_API MediaFileUploadStateType = "unknown_default_open_api"
 )
 
 // All allowed values of MediaFileUploadStateType enum
@@ -30,6 +31,7 @@ var AllowedMediaFileUploadStateTypeEnumValues = []MediaFileUploadStateType{
 	"UPLOADING",
 	"UPLOADED",
 	"FAILED",
+	"unknown_default_open_api",
 }
 
 func (v *MediaFileUploadStateType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *MediaFileUploadStateType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid MediaFileUploadStateType", value)
+	*v = MEDIAFILEUPLOADSTATETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewMediaFileUploadStateTypeFromValue returns a pointer to a valid MediaFileUploadStateType

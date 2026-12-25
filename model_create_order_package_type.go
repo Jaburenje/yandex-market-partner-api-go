@@ -20,14 +20,16 @@ type CreateOrderPackageType string
 
 // List of CreateOrderPackageType
 const (
-	CREATEORDERPACKAGETYPE_WHITELABEL CreateOrderPackageType = "WHITELABEL"
-	CREATEORDERPACKAGETYPE_BRAND      CreateOrderPackageType = "BRAND"
+	CREATEORDERPACKAGETYPE_WHITELABEL               CreateOrderPackageType = "WHITELABEL"
+	CREATEORDERPACKAGETYPE_BRAND                    CreateOrderPackageType = "BRAND"
+	CREATEORDERPACKAGETYPE_UNKNOWN_DEFAULT_OPEN_API CreateOrderPackageType = "unknown_default_open_api"
 )
 
 // All allowed values of CreateOrderPackageType enum
 var AllowedCreateOrderPackageTypeEnumValues = []CreateOrderPackageType{
 	"WHITELABEL",
 	"BRAND",
+	"unknown_default_open_api",
 }
 
 func (v *CreateOrderPackageType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *CreateOrderPackageType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid CreateOrderPackageType", value)
+	*v = CREATEORDERPACKAGETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewCreateOrderPackageTypeFromValue returns a pointer to a valid CreateOrderPackageType

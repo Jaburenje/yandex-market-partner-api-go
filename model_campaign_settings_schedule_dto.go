@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -31,7 +30,8 @@ type CampaignSettingsScheduleDTO struct {
 	// Итоговый список нерабочих дней службы доставки. Список рассчитывается с учетом выходных, нерабочих дней и государственных праздников. Информацию по ним магазин указывает в кабинете продавца на Маркете.
 	TotalHolidays []string `json:"totalHolidays"`
 	// Список выходных дней недели и государственных праздников.
-	WeeklyHolidays []int32 `json:"weeklyHolidays"`
+	WeeklyHolidays       []int32 `json:"weeklyHolidays"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CampaignSettingsScheduleDTO CampaignSettingsScheduleDTO
@@ -237,6 +237,11 @@ func (o CampaignSettingsScheduleDTO) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["totalHolidays"] = o.TotalHolidays
 	toSerialize["weeklyHolidays"] = o.WeeklyHolidays
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -267,15 +272,25 @@ func (o *CampaignSettingsScheduleDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCampaignSettingsScheduleDTO := _CampaignSettingsScheduleDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCampaignSettingsScheduleDTO)
+	err = json.Unmarshal(data, &varCampaignSettingsScheduleDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CampaignSettingsScheduleDTO(varCampaignSettingsScheduleDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "availableOnHolidays")
+		delete(additionalProperties, "customHolidays")
+		delete(additionalProperties, "customWorkingDays")
+		delete(additionalProperties, "period")
+		delete(additionalProperties, "totalHolidays")
+		delete(additionalProperties, "weeklyHolidays")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

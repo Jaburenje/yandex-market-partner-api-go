@@ -20,10 +20,11 @@ type AffectedOrderQualityRatingComponentType string
 
 // List of AffectedOrderQualityRatingComponentType
 const (
-	AFFECTEDORDERQUALITYRATINGCOMPONENTTYPE_DBS_CANCELLATION_RATE  AffectedOrderQualityRatingComponentType = "DBS_CANCELLATION_RATE"
-	AFFECTEDORDERQUALITYRATINGCOMPONENTTYPE_DBS_LATE_DELIVERY_RATE AffectedOrderQualityRatingComponentType = "DBS_LATE_DELIVERY_RATE"
-	AFFECTEDORDERQUALITYRATINGCOMPONENTTYPE_FBS_CANCELLATION_RATE  AffectedOrderQualityRatingComponentType = "FBS_CANCELLATION_RATE"
-	AFFECTEDORDERQUALITYRATINGCOMPONENTTYPE_FBS_LATE_SHIP_RATE     AffectedOrderQualityRatingComponentType = "FBS_LATE_SHIP_RATE"
+	AFFECTEDORDERQUALITYRATINGCOMPONENTTYPE_DBS_CANCELLATION_RATE    AffectedOrderQualityRatingComponentType = "DBS_CANCELLATION_RATE"
+	AFFECTEDORDERQUALITYRATINGCOMPONENTTYPE_DBS_LATE_DELIVERY_RATE   AffectedOrderQualityRatingComponentType = "DBS_LATE_DELIVERY_RATE"
+	AFFECTEDORDERQUALITYRATINGCOMPONENTTYPE_FBS_CANCELLATION_RATE    AffectedOrderQualityRatingComponentType = "FBS_CANCELLATION_RATE"
+	AFFECTEDORDERQUALITYRATINGCOMPONENTTYPE_FBS_LATE_SHIP_RATE       AffectedOrderQualityRatingComponentType = "FBS_LATE_SHIP_RATE"
+	AFFECTEDORDERQUALITYRATINGCOMPONENTTYPE_UNKNOWN_DEFAULT_OPEN_API AffectedOrderQualityRatingComponentType = "unknown_default_open_api"
 )
 
 // All allowed values of AffectedOrderQualityRatingComponentType enum
@@ -32,6 +33,7 @@ var AllowedAffectedOrderQualityRatingComponentTypeEnumValues = []AffectedOrderQu
 	"DBS_LATE_DELIVERY_RATE",
 	"FBS_CANCELLATION_RATE",
 	"FBS_LATE_SHIP_RATE",
+	"unknown_default_open_api",
 }
 
 func (v *AffectedOrderQualityRatingComponentType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *AffectedOrderQualityRatingComponentType) UnmarshalJSON(src []byte) erro
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid AffectedOrderQualityRatingComponentType", value)
+	*v = AFFECTEDORDERQUALITYRATINGCOMPONENTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewAffectedOrderQualityRatingComponentTypeFromValue returns a pointer to a valid AffectedOrderQualityRatingComponentType

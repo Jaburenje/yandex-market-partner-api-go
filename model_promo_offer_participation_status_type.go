@@ -20,13 +20,14 @@ type PromoOfferParticipationStatusType string
 
 // List of PromoOfferParticipationStatusType
 const (
-	PROMOOFFERPARTICIPATIONSTATUSTYPE_AUTO               PromoOfferParticipationStatusType = "AUTO"
-	PROMOOFFERPARTICIPATIONSTATUSTYPE_PARTIALLY_AUTO     PromoOfferParticipationStatusType = "PARTIALLY_AUTO"
-	PROMOOFFERPARTICIPATIONSTATUSTYPE_MANUAL             PromoOfferParticipationStatusType = "MANUAL"
-	PROMOOFFERPARTICIPATIONSTATUSTYPE_NOT_PARTICIPATING  PromoOfferParticipationStatusType = "NOT_PARTICIPATING"
-	PROMOOFFERPARTICIPATIONSTATUSTYPE_RENEWED            PromoOfferParticipationStatusType = "RENEWED"
-	PROMOOFFERPARTICIPATIONSTATUSTYPE_RENEW_FAILED       PromoOfferParticipationStatusType = "RENEW_FAILED"
-	PROMOOFFERPARTICIPATIONSTATUSTYPE_MINIMUM_FOR_PROMOS PromoOfferParticipationStatusType = "MINIMUM_FOR_PROMOS"
+	PROMOOFFERPARTICIPATIONSTATUSTYPE_AUTO                     PromoOfferParticipationStatusType = "AUTO"
+	PROMOOFFERPARTICIPATIONSTATUSTYPE_PARTIALLY_AUTO           PromoOfferParticipationStatusType = "PARTIALLY_AUTO"
+	PROMOOFFERPARTICIPATIONSTATUSTYPE_MANUAL                   PromoOfferParticipationStatusType = "MANUAL"
+	PROMOOFFERPARTICIPATIONSTATUSTYPE_NOT_PARTICIPATING        PromoOfferParticipationStatusType = "NOT_PARTICIPATING"
+	PROMOOFFERPARTICIPATIONSTATUSTYPE_RENEWED                  PromoOfferParticipationStatusType = "RENEWED"
+	PROMOOFFERPARTICIPATIONSTATUSTYPE_RENEW_FAILED             PromoOfferParticipationStatusType = "RENEW_FAILED"
+	PROMOOFFERPARTICIPATIONSTATUSTYPE_MINIMUM_FOR_PROMOS       PromoOfferParticipationStatusType = "MINIMUM_FOR_PROMOS"
+	PROMOOFFERPARTICIPATIONSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API PromoOfferParticipationStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of PromoOfferParticipationStatusType enum
@@ -38,6 +39,7 @@ var AllowedPromoOfferParticipationStatusTypeEnumValues = []PromoOfferParticipati
 	"RENEWED",
 	"RENEW_FAILED",
 	"MINIMUM_FOR_PROMOS",
+	"unknown_default_open_api",
 }
 
 func (v *PromoOfferParticipationStatusType) UnmarshalJSON(src []byte) error {
@@ -54,7 +56,8 @@ func (v *PromoOfferParticipationStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid PromoOfferParticipationStatusType", value)
+	*v = PROMOOFFERPARTICIPATIONSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewPromoOfferParticipationStatusTypeFromValue returns a pointer to a valid PromoOfferParticipationStatusType

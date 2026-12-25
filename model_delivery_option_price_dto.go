@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &DeliveryOptionPriceDTO{}
 // DeliveryOptionPriceDTO Стоимость, которую магазин должен заплатить за доставку с выбранным вариантом.
 type DeliveryOptionPriceDTO struct {
 	// Значение.
-	Value      float32      `json:"value"`
-	CurrencyId CurrencyType `json:"currencyId"`
+	Value                float32      `json:"value"`
+	CurrencyId           CurrencyType `json:"currencyId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeliveryOptionPriceDTO DeliveryOptionPriceDTO
@@ -107,6 +107,11 @@ func (o DeliveryOptionPriceDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["value"] = o.Value
 	toSerialize["currencyId"] = o.CurrencyId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *DeliveryOptionPriceDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varDeliveryOptionPriceDTO := _DeliveryOptionPriceDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeliveryOptionPriceDTO)
+	err = json.Unmarshal(data, &varDeliveryOptionPriceDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeliveryOptionPriceDTO(varDeliveryOptionPriceDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "currencyId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

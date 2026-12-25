@@ -20,13 +20,14 @@ type OrderItemUnitStatusType string
 
 // List of OrderItemUnitStatusType
 const (
-	ORDERITEMUNITSTATUSTYPE_CREATED            OrderItemUnitStatusType = "CREATED"
-	ORDERITEMUNITSTATUSTYPE_SHIPPED            OrderItemUnitStatusType = "SHIPPED"
-	ORDERITEMUNITSTATUSTYPE_CANCELLED          OrderItemUnitStatusType = "CANCELLED"
-	ORDERITEMUNITSTATUSTYPE_DELIVERED_TO_BUYER OrderItemUnitStatusType = "DELIVERED_TO_BUYER"
-	ORDERITEMUNITSTATUSTYPE_LOST               OrderItemUnitStatusType = "LOST"
-	ORDERITEMUNITSTATUSTYPE_REJECTED           OrderItemUnitStatusType = "REJECTED"
-	ORDERITEMUNITSTATUSTYPE_RETURNED           OrderItemUnitStatusType = "RETURNED"
+	ORDERITEMUNITSTATUSTYPE_CREATED                  OrderItemUnitStatusType = "CREATED"
+	ORDERITEMUNITSTATUSTYPE_SHIPPED                  OrderItemUnitStatusType = "SHIPPED"
+	ORDERITEMUNITSTATUSTYPE_CANCELLED                OrderItemUnitStatusType = "CANCELLED"
+	ORDERITEMUNITSTATUSTYPE_DELIVERED_TO_BUYER       OrderItemUnitStatusType = "DELIVERED_TO_BUYER"
+	ORDERITEMUNITSTATUSTYPE_LOST                     OrderItemUnitStatusType = "LOST"
+	ORDERITEMUNITSTATUSTYPE_REJECTED                 OrderItemUnitStatusType = "REJECTED"
+	ORDERITEMUNITSTATUSTYPE_RETURNED                 OrderItemUnitStatusType = "RETURNED"
+	ORDERITEMUNITSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API OrderItemUnitStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderItemUnitStatusType enum
@@ -38,6 +39,7 @@ var AllowedOrderItemUnitStatusTypeEnumValues = []OrderItemUnitStatusType{
 	"LOST",
 	"REJECTED",
 	"RETURNED",
+	"unknown_default_open_api",
 }
 
 func (v *OrderItemUnitStatusType) UnmarshalJSON(src []byte) error {
@@ -54,7 +56,8 @@ func (v *OrderItemUnitStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderItemUnitStatusType", value)
+	*v = ORDERITEMUNITSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderItemUnitStatusTypeFromValue returns a pointer to a valid OrderItemUnitStatusType

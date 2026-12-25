@@ -20,8 +20,11 @@ var _ MappedNullable = &TrackDTO{}
 // TrackDTO Информация о трек-номерах.
 type TrackDTO struct {
 	// Трек-код почтового отправления.
-	TrackCode *string `json:"trackCode,omitempty"`
+	TrackCode            *string `json:"trackCode,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _TrackDTO TrackDTO
 
 // NewTrackDTO instantiates a new TrackDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -85,7 +88,33 @@ func (o TrackDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TrackCode) {
 		toSerialize["trackCode"] = o.TrackCode
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *TrackDTO) UnmarshalJSON(data []byte) (err error) {
+	varTrackDTO := _TrackDTO{}
+
+	err = json.Unmarshal(data, &varTrackDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = TrackDTO(varTrackDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "trackCode")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableTrackDTO struct {

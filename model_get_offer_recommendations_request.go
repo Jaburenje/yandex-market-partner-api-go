@@ -22,7 +22,10 @@ type GetOfferRecommendationsRequest struct {
 	// Идентификаторы товаров, информация о которых нужна. ⚠️ Не используйте это поле одновременно с остальными фильтрами. Если вы хотите воспользоваться фильтрами, оставьте поле пустым.
 	OfferIds              []string                  `json:"offerIds,omitempty"`
 	CompetitivenessFilter *PriceCompetitivenessType `json:"competitivenessFilter,omitempty"`
+	AdditionalProperties  map[string]interface{}
 }
+
+type _GetOfferRecommendationsRequest GetOfferRecommendationsRequest
 
 // NewGetOfferRecommendationsRequest instantiates a new GetOfferRecommendationsRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o GetOfferRecommendationsRequest) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.CompetitivenessFilter) {
 		toSerialize["competitivenessFilter"] = o.CompetitivenessFilter
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetOfferRecommendationsRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetOfferRecommendationsRequest := _GetOfferRecommendationsRequest{}
+
+	err = json.Unmarshal(data, &varGetOfferRecommendationsRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetOfferRecommendationsRequest(varGetOfferRecommendationsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerIds")
+		delete(additionalProperties, "competitivenessFilter")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetOfferRecommendationsRequest struct {

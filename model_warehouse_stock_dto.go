@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &WarehouseStockDTO{}
 type WarehouseStockDTO struct {
 	Type WarehouseStockType `json:"type"`
 	// Значение остатков.
-	Count int64 `json:"count"`
+	Count                int64 `json:"count"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WarehouseStockDTO WarehouseStockDTO
@@ -107,6 +107,11 @@ func (o WarehouseStockDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
 	toSerialize["count"] = o.Count
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *WarehouseStockDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varWarehouseStockDTO := _WarehouseStockDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWarehouseStockDTO)
+	err = json.Unmarshal(data, &varWarehouseStockDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WarehouseStockDTO(varWarehouseStockDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "count")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -20,9 +20,10 @@ type BusinessSubscriptionLevelType string
 
 // List of BusinessSubscriptionLevelType
 const (
-	BUSINESSSUBSCRIPTIONLEVELTYPE_NONE   BusinessSubscriptionLevelType = "NONE"
-	BUSINESSSUBSCRIPTIONLEVELTYPE_LIGHT  BusinessSubscriptionLevelType = "LIGHT"
-	BUSINESSSUBSCRIPTIONLEVELTYPE_MEDIUM BusinessSubscriptionLevelType = "MEDIUM"
+	BUSINESSSUBSCRIPTIONLEVELTYPE_NONE                     BusinessSubscriptionLevelType = "NONE"
+	BUSINESSSUBSCRIPTIONLEVELTYPE_LIGHT                    BusinessSubscriptionLevelType = "LIGHT"
+	BUSINESSSUBSCRIPTIONLEVELTYPE_MEDIUM                   BusinessSubscriptionLevelType = "MEDIUM"
+	BUSINESSSUBSCRIPTIONLEVELTYPE_UNKNOWN_DEFAULT_OPEN_API BusinessSubscriptionLevelType = "unknown_default_open_api"
 )
 
 // All allowed values of BusinessSubscriptionLevelType enum
@@ -30,6 +31,7 @@ var AllowedBusinessSubscriptionLevelTypeEnumValues = []BusinessSubscriptionLevel
 	"NONE",
 	"LIGHT",
 	"MEDIUM",
+	"unknown_default_open_api",
 }
 
 func (v *BusinessSubscriptionLevelType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *BusinessSubscriptionLevelType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid BusinessSubscriptionLevelType", value)
+	*v = BUSINESSSUBSCRIPTIONLEVELTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewBusinessSubscriptionLevelTypeFromValue returns a pointer to a valid BusinessSubscriptionLevelType

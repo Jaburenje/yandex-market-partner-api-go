@@ -32,6 +32,7 @@ const (
 	REJECTEDPROMOOFFERUPDATEREASONTYPE_PROMO_PRICE_SMALLER_THAN_MIN        RejectedPromoOfferUpdateReasonType = "PROMO_PRICE_SMALLER_THAN_MIN"
 	REJECTEDPROMOOFFERUPDATEREASONTYPE_PRICE_TOO_BIG                       RejectedPromoOfferUpdateReasonType = "PRICE_TOO_BIG"
 	REJECTEDPROMOOFFERUPDATEREASONTYPE_OLD_PRICE_TOO_BIG                   RejectedPromoOfferUpdateReasonType = "OLD_PRICE_TOO_BIG"
+	REJECTEDPROMOOFFERUPDATEREASONTYPE_UNKNOWN_DEFAULT_OPEN_API            RejectedPromoOfferUpdateReasonType = "unknown_default_open_api"
 )
 
 // All allowed values of RejectedPromoOfferUpdateReasonType enum
@@ -48,6 +49,7 @@ var AllowedRejectedPromoOfferUpdateReasonTypeEnumValues = []RejectedPromoOfferUp
 	"PROMO_PRICE_SMALLER_THAN_MIN",
 	"PRICE_TOO_BIG",
 	"OLD_PRICE_TOO_BIG",
+	"unknown_default_open_api",
 }
 
 func (v *RejectedPromoOfferUpdateReasonType) UnmarshalJSON(src []byte) error {
@@ -64,7 +66,8 @@ func (v *RejectedPromoOfferUpdateReasonType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid RejectedPromoOfferUpdateReasonType", value)
+	*v = REJECTEDPROMOOFFERUPDATEREASONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewRejectedPromoOfferUpdateReasonTypeFromValue returns a pointer to a valid RejectedPromoOfferUpdateReasonType

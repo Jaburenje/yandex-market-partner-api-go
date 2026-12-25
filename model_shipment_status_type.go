@@ -28,6 +28,7 @@ const (
 	SHIPMENTSTATUSTYPE_ACCEPTED                        ShipmentStatusType = "ACCEPTED"
 	SHIPMENTSTATUSTYPE_ACCEPTED_WITH_DISCREPANCIES     ShipmentStatusType = "ACCEPTED_WITH_DISCREPANCIES"
 	SHIPMENTSTATUSTYPE_ERROR                           ShipmentStatusType = "ERROR"
+	SHIPMENTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API        ShipmentStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of ShipmentStatusType enum
@@ -40,6 +41,7 @@ var AllowedShipmentStatusTypeEnumValues = []ShipmentStatusType{
 	"ACCEPTED",
 	"ACCEPTED_WITH_DISCREPANCIES",
 	"ERROR",
+	"unknown_default_open_api",
 }
 
 func (v *ShipmentStatusType) UnmarshalJSON(src []byte) error {
@@ -56,7 +58,8 @@ func (v *ShipmentStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ShipmentStatusType", value)
+	*v = SHIPMENTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewShipmentStatusTypeFromValue returns a pointer to a valid ShipmentStatusType

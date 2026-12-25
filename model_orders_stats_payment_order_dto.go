@@ -22,8 +22,11 @@ type OrdersStatsPaymentOrderDTO struct {
 	// Номер платежного поручения.
 	Id *string `json:"id,omitempty"`
 	// Дата платежного поручения.  Формат даты: `ГГГГ‑ММ‑ДД`.
-	Date *string `json:"date,omitempty"`
+	Date                 *string `json:"date,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrdersStatsPaymentOrderDTO OrdersStatsPaymentOrderDTO
 
 // NewOrdersStatsPaymentOrderDTO instantiates a new OrdersStatsPaymentOrderDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o OrdersStatsPaymentOrderDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Date) {
 		toSerialize["date"] = o.Date
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrdersStatsPaymentOrderDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrdersStatsPaymentOrderDTO := _OrdersStatsPaymentOrderDTO{}
+
+	err = json.Unmarshal(data, &varOrdersStatsPaymentOrderDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrdersStatsPaymentOrderDTO(varOrdersStatsPaymentOrderDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "date")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrdersStatsPaymentOrderDTO struct {

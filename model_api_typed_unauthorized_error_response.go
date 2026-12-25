@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &ApiTypedUnauthorizedErrorResponse{}
 type ApiTypedUnauthorizedErrorResponse struct {
 	Status ApiResponseStatusType `json:"status"`
 	// Список ошибок.
-	Errors []ApiTypedErrorDTO `json:"errors,omitempty"`
+	Errors               []ApiTypedErrorDTO `json:"errors,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTypedUnauthorizedErrorResponse ApiTypedUnauthorizedErrorResponse
@@ -117,6 +117,11 @@ func (o ApiTypedUnauthorizedErrorResponse) ToMap() (map[string]interface{}, erro
 	if o.Errors != nil {
 		toSerialize["errors"] = o.Errors
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -144,15 +149,21 @@ func (o *ApiTypedUnauthorizedErrorResponse) UnmarshalJSON(data []byte) (err erro
 
 	varApiTypedUnauthorizedErrorResponse := _ApiTypedUnauthorizedErrorResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTypedUnauthorizedErrorResponse)
+	err = json.Unmarshal(data, &varApiTypedUnauthorizedErrorResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTypedUnauthorizedErrorResponse(varApiTypedUnauthorizedErrorResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "errors")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -20,13 +20,14 @@ type OfferType string
 
 // List of OfferType
 const (
-	OFFERTYPE_DEFAULT      OfferType = "DEFAULT"
-	OFFERTYPE_MEDICINE     OfferType = "MEDICINE"
-	OFFERTYPE_BOOK         OfferType = "BOOK"
-	OFFERTYPE_AUDIOBOOK    OfferType = "AUDIOBOOK"
-	OFFERTYPE_ARTIST_TITLE OfferType = "ARTIST_TITLE"
-	OFFERTYPE_ON_DEMAND    OfferType = "ON_DEMAND"
-	OFFERTYPE_ALCOHOL      OfferType = "ALCOHOL"
+	OFFERTYPE_DEFAULT                  OfferType = "DEFAULT"
+	OFFERTYPE_MEDICINE                 OfferType = "MEDICINE"
+	OFFERTYPE_BOOK                     OfferType = "BOOK"
+	OFFERTYPE_AUDIOBOOK                OfferType = "AUDIOBOOK"
+	OFFERTYPE_ARTIST_TITLE             OfferType = "ARTIST_TITLE"
+	OFFERTYPE_ON_DEMAND                OfferType = "ON_DEMAND"
+	OFFERTYPE_ALCOHOL                  OfferType = "ALCOHOL"
+	OFFERTYPE_UNKNOWN_DEFAULT_OPEN_API OfferType = "unknown_default_open_api"
 )
 
 // All allowed values of OfferType enum
@@ -38,6 +39,7 @@ var AllowedOfferTypeEnumValues = []OfferType{
 	"ARTIST_TITLE",
 	"ON_DEMAND",
 	"ALCOHOL",
+	"unknown_default_open_api",
 }
 
 func (v *OfferType) UnmarshalJSON(src []byte) error {
@@ -54,7 +56,8 @@ func (v *OfferType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OfferType", value)
+	*v = OFFERTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOfferTypeFromValue returns a pointer to a valid OfferType

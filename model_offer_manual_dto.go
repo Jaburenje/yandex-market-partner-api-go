@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &OfferManualDTO{}
 type OfferManualDTO struct {
 	Url string `json:"url"`
 	// Название инструкции, которое будет отображаться на карточке товара.
-	Title *string `json:"title,omitempty"`
+	Title                *string `json:"title,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OfferManualDTO OfferManualDTO
@@ -116,6 +116,11 @@ func (o OfferManualDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Title) {
 		toSerialize["title"] = o.Title
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *OfferManualDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOfferManualDTO := _OfferManualDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOfferManualDTO)
+	err = json.Unmarshal(data, &varOfferManualDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OfferManualDTO(varOfferManualDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "title")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

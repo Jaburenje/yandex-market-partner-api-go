@@ -169,6 +169,7 @@ const (
 	APIERRORCODETYPE_RESTRICTED_FOR_ADVERTISER                          ApiErrorCodeType = "RESTRICTED_FOR_ADVERTISER"
 	APIERRORCODETYPE_SUBSCRIPTION_REQUIRED                              ApiErrorCodeType = "SUBSCRIPTION_REQUIRED"
 	APIERRORCODETYPE_CIS_HANDLE_MODE_RESTRICTION                        ApiErrorCodeType = "CIS_HANDLE_MODE_RESTRICTION"
+	APIERRORCODETYPE_UNKNOWN_DEFAULT_OPEN_API                           ApiErrorCodeType = "unknown_default_open_api"
 )
 
 // All allowed values of ApiErrorCodeType enum
@@ -322,6 +323,7 @@ var AllowedApiErrorCodeTypeEnumValues = []ApiErrorCodeType{
 	"RESTRICTED_FOR_ADVERTISER",
 	"SUBSCRIPTION_REQUIRED",
 	"CIS_HANDLE_MODE_RESTRICTION",
+	"unknown_default_open_api",
 }
 
 func (v *ApiErrorCodeType) UnmarshalJSON(src []byte) error {
@@ -338,7 +340,8 @@ func (v *ApiErrorCodeType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ApiErrorCodeType", value)
+	*v = APIERRORCODETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewApiErrorCodeTypeFromValue returns a pointer to a valid ApiErrorCodeType

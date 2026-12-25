@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetSupplyRequestsResponse{}
 
 // GetSupplyRequestsResponse struct for GetSupplyRequestsResponse
 type GetSupplyRequestsResponse struct {
-	Status ApiResponseStatusType `json:"status"`
-	Result *GetSupplyRequestsDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType `json:"status"`
+	Result               *GetSupplyRequestsDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetSupplyRequestsResponse GetSupplyRequestsResponse
@@ -115,6 +115,11 @@ func (o GetSupplyRequestsResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *GetSupplyRequestsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetSupplyRequestsResponse := _GetSupplyRequestsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetSupplyRequestsResponse)
+	err = json.Unmarshal(data, &varGetSupplyRequestsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetSupplyRequestsResponse(varGetSupplyRequestsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

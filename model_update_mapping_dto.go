@@ -20,8 +20,11 @@ var _ MappedNullable = &UpdateMappingDTO{}
 // UpdateMappingDTO Карточка на Маркете, которая, с вашей точки зрения, подходит товару. Чтобы определить идентификатор подходящей карточки, воспользуйтесь поиском в кабинете (**Товары** → **Каталог** → **Загрузить товары**).  По результатам проверки Маркет может привязать товар к более подходящей карточке.
 type UpdateMappingDTO struct {
 	// Идентификатор карточки товара на Маркете.
-	MarketSku *int64 `json:"marketSku,omitempty"`
+	MarketSku            *int64 `json:"marketSku,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdateMappingDTO UpdateMappingDTO
 
 // NewUpdateMappingDTO instantiates a new UpdateMappingDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -85,7 +88,33 @@ func (o UpdateMappingDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.MarketSku) {
 		toSerialize["marketSku"] = o.MarketSku
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdateMappingDTO) UnmarshalJSON(data []byte) (err error) {
+	varUpdateMappingDTO := _UpdateMappingDTO{}
+
+	err = json.Unmarshal(data, &varUpdateMappingDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateMappingDTO(varUpdateMappingDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "marketSku")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdateMappingDTO struct {

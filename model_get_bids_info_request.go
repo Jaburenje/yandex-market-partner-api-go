@@ -20,8 +20,11 @@ var _ MappedNullable = &GetBidsInfoRequest{}
 // GetBidsInfoRequest description.
 type GetBidsInfoRequest struct {
 	// Список товаров, для которых нужно получить значения ставок.  Если список не задан, постранично возвращаются все товары со ставками.  Если список задан, результаты возвращаются одной страницей, а параметры `pageToken` и `limit` игнорируются.
-	Skus []string `json:"skus,omitempty"`
+	Skus                 []string `json:"skus,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetBidsInfoRequest GetBidsInfoRequest
 
 // NewGetBidsInfoRequest instantiates a new GetBidsInfoRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -86,7 +89,33 @@ func (o GetBidsInfoRequest) ToMap() (map[string]interface{}, error) {
 	if o.Skus != nil {
 		toSerialize["skus"] = o.Skus
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetBidsInfoRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetBidsInfoRequest := _GetBidsInfoRequest{}
+
+	err = json.Unmarshal(data, &varGetBidsInfoRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetBidsInfoRequest(varGetBidsInfoRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "skus")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetBidsInfoRequest struct {

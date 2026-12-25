@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &OrderItemSubsidyDTO{}
 type OrderItemSubsidyDTO struct {
 	Type OrderItemSubsidyType `json:"type"`
 	// Сумма субсидии.
-	Amount float32 `json:"amount"`
+	Amount               float32 `json:"amount"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderItemSubsidyDTO OrderItemSubsidyDTO
@@ -107,6 +107,11 @@ func (o OrderItemSubsidyDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
 	toSerialize["amount"] = o.Amount
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *OrderItemSubsidyDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderItemSubsidyDTO := _OrderItemSubsidyDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderItemSubsidyDTO)
+	err = json.Unmarshal(data, &varOrderItemSubsidyDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderItemSubsidyDTO(varOrderItemSubsidyDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "amount")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

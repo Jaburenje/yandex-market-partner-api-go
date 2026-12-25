@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -33,7 +32,8 @@ type OrderBuyerInfoDTO struct {
 	// Подменный номер телефона покупателя. Подробнее о таких номерах читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/orders/dbs/call#fake-number).  Формат номера: `+<код_страны><код_региона><номер_телефона>`.
 	Phone *string `json:"phone,omitempty"`
 	// Проверенный покупатель.  Если параметр `trusted` вернулся со значением `true`, Маркет уже проверил покупателя — не звоните ему. Обработайте заказ как обычно и передайте его курьеру или отвезите в ПВЗ.  При необходимости свяжитесь с покупателем в чате. [Как это сделать](../../step-by-step/chats.md)  Подробнее о звонках покупателю читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/ru/orders/dbs/call).
-	Trusted *bool `json:"trusted,omitempty"`
+	Trusted              *bool `json:"trusted,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderBuyerInfoDTO OrderBuyerInfoDTO
@@ -301,6 +301,11 @@ func (o OrderBuyerInfoDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Trusted) {
 		toSerialize["trusted"] = o.Trusted
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -328,15 +333,26 @@ func (o *OrderBuyerInfoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderBuyerInfoDTO := _OrderBuyerInfoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderBuyerInfoDTO)
+	err = json.Unmarshal(data, &varOrderBuyerInfoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderBuyerInfoDTO(varOrderBuyerInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "lastName")
+		delete(additionalProperties, "firstName")
+		delete(additionalProperties, "middleName")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "phone")
+		delete(additionalProperties, "trusted")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -20,11 +20,12 @@ type OrdersStatsOrderType string
 
 // List of OrdersStatsOrderType
 const (
-	ORDERSSTATSORDERTYPE_PERSON            OrdersStatsOrderType = "PERSON"
-	ORDERSSTATSORDERTYPE_BUSINESS          OrdersStatsOrderType = "BUSINESS"
-	ORDERSSTATSORDERTYPE_EXTERNAL_PERSON   OrdersStatsOrderType = "EXTERNAL_PERSON"
-	ORDERSSTATSORDERTYPE_EXTERNAL_BUSINESS OrdersStatsOrderType = "EXTERNAL_BUSINESS"
-	ORDERSSTATSORDERTYPE_EXPROPRIATION     OrdersStatsOrderType = "EXPROPRIATION"
+	ORDERSSTATSORDERTYPE_PERSON                   OrdersStatsOrderType = "PERSON"
+	ORDERSSTATSORDERTYPE_BUSINESS                 OrdersStatsOrderType = "BUSINESS"
+	ORDERSSTATSORDERTYPE_EXTERNAL_PERSON          OrdersStatsOrderType = "EXTERNAL_PERSON"
+	ORDERSSTATSORDERTYPE_EXTERNAL_BUSINESS        OrdersStatsOrderType = "EXTERNAL_BUSINESS"
+	ORDERSSTATSORDERTYPE_EXPROPRIATION            OrdersStatsOrderType = "EXPROPRIATION"
+	ORDERSSTATSORDERTYPE_UNKNOWN_DEFAULT_OPEN_API OrdersStatsOrderType = "unknown_default_open_api"
 )
 
 // All allowed values of OrdersStatsOrderType enum
@@ -34,6 +35,7 @@ var AllowedOrdersStatsOrderTypeEnumValues = []OrdersStatsOrderType{
 	"EXTERNAL_PERSON",
 	"EXTERNAL_BUSINESS",
 	"EXPROPRIATION",
+	"unknown_default_open_api",
 }
 
 func (v *OrdersStatsOrderType) UnmarshalJSON(src []byte) error {
@@ -50,7 +52,8 @@ func (v *OrdersStatsOrderType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrdersStatsOrderType", value)
+	*v = ORDERSSTATSORDERTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrdersStatsOrderTypeFromValue returns a pointer to a valid OrdersStatsOrderType

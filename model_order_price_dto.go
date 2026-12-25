@@ -19,11 +19,14 @@ var _ MappedNullable = &OrderPriceDTO{}
 
 // OrderPriceDTO Информация о стоимости заказа.  {% note info \"Как рассчитывается стоимость заказа, доставки и вознаграждение продавцу\" %}  * Стоимость товаров в заказе складывается из параметров `payment` и `cashback`. * Общая сумма вознаграждений продавцу возвращается в параметре `subsidy`. * Значение `payment`, `cashback` и `subsidy` может отличаться от стоимости в каталоге, потому что информация об акциях магазина не возвращается. * Стоимость доставки складывается из параметров `payment` и `subsidy` в `delivery`. * Все суммы указаны в валюте магазина.  {% endnote %}
 type OrderPriceDTO struct {
-	Payment  *CurrencyValueDTO `json:"payment,omitempty"`
-	Subsidy  *CurrencyValueDTO `json:"subsidy,omitempty"`
-	Cashback *CurrencyValueDTO `json:"cashback,omitempty"`
-	Delivery *DeliveryPriceDTO `json:"delivery,omitempty"`
+	Payment              *CurrencyValueDTO `json:"payment,omitempty"`
+	Subsidy              *CurrencyValueDTO `json:"subsidy,omitempty"`
+	Cashback             *CurrencyValueDTO `json:"cashback,omitempty"`
+	Delivery             *DeliveryPriceDTO `json:"delivery,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrderPriceDTO OrderPriceDTO
 
 // NewOrderPriceDTO instantiates a new OrderPriceDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -192,7 +195,36 @@ func (o OrderPriceDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Delivery) {
 		toSerialize["delivery"] = o.Delivery
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrderPriceDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrderPriceDTO := _OrderPriceDTO{}
+
+	err = json.Unmarshal(data, &varOrderPriceDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrderPriceDTO(varOrderPriceDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "payment")
+		delete(additionalProperties, "subsidy")
+		delete(additionalProperties, "cashback")
+		delete(additionalProperties, "delivery")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrderPriceDTO struct {

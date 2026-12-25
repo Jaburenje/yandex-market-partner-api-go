@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -30,7 +29,8 @@ type CreateReturnItemDTO struct {
 	// Комментарий к товару в возврате.
 	Comment *string `json:"comment,omitempty"`
 	// Ссылки (URL) на изображения товара в возврате.
-	Pictures []string `json:"pictures,omitempty"`
+	Pictures             []string `json:"pictures,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateReturnItemDTO CreateReturnItemDTO
@@ -237,6 +237,11 @@ func (o CreateReturnItemDTO) ToMap() (map[string]interface{}, error) {
 	if o.Pictures != nil {
 		toSerialize["pictures"] = o.Pictures
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -267,15 +272,25 @@ func (o *CreateReturnItemDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateReturnItemDTO := _CreateReturnItemDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateReturnItemDTO)
+	err = json.Unmarshal(data, &varCreateReturnItemDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateReturnItemDTO(varCreateReturnItemDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "reasonType")
+		delete(additionalProperties, "subreasonType")
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "pictures")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

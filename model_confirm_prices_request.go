@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &ConfirmPricesRequest{}
 // ConfirmPricesRequest Запрос на подтверждение цены.
 type ConfirmPricesRequest struct {
 	// Идентификаторы товаров, у которых подтверждается цена.
-	OfferIds []string `json:"offerIds"`
+	OfferIds             []string `json:"offerIds"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ConfirmPricesRequest ConfirmPricesRequest
@@ -80,6 +80,11 @@ func (o ConfirmPricesRequest) MarshalJSON() ([]byte, error) {
 func (o ConfirmPricesRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["offerIds"] = o.OfferIds
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ConfirmPricesRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varConfirmPricesRequest := _ConfirmPricesRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varConfirmPricesRequest)
+	err = json.Unmarshal(data, &varConfirmPricesRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ConfirmPricesRequest(varConfirmPricesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

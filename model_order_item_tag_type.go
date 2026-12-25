@@ -20,14 +20,16 @@ type OrderItemTagType string
 
 // List of OrderItemTagType
 const (
-	ORDERITEMTAGTYPE_ULTIMA   OrderItemTagType = "ULTIMA"
-	ORDERITEMTAGTYPE_SAFE_TAG OrderItemTagType = "SAFE_TAG"
+	ORDERITEMTAGTYPE_ULTIMA                   OrderItemTagType = "ULTIMA"
+	ORDERITEMTAGTYPE_SAFE_TAG                 OrderItemTagType = "SAFE_TAG"
+	ORDERITEMTAGTYPE_UNKNOWN_DEFAULT_OPEN_API OrderItemTagType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderItemTagType enum
 var AllowedOrderItemTagTypeEnumValues = []OrderItemTagType{
 	"ULTIMA",
 	"SAFE_TAG",
+	"unknown_default_open_api",
 }
 
 func (v *OrderItemTagType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *OrderItemTagType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderItemTagType", value)
+	*v = ORDERITEMTAGTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderItemTagTypeFromValue returns a pointer to a valid OrderItemTagType

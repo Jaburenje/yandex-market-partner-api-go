@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type OrderItemInstanceModificationDTO struct {
 	// Идентификатор товара в заказе.  Он приходит в ответе метода [POST v1/businesses/{businessId}/orders](../../reference/orders/getBusinessOrders.md) — параметр `id` в `items`.
 	Id int64 `json:"id"`
 	// Список кодов маркировки единиц товара.
-	Instances []BriefOrderItemInstanceDTO `json:"instances"`
+	Instances            []BriefOrderItemInstanceDTO `json:"instances"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderItemInstanceModificationDTO OrderItemInstanceModificationDTO
@@ -108,6 +108,11 @@ func (o OrderItemInstanceModificationDTO) ToMap() (map[string]interface{}, error
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["instances"] = o.Instances
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *OrderItemInstanceModificationDTO) UnmarshalJSON(data []byte) (err error
 
 	varOrderItemInstanceModificationDTO := _OrderItemInstanceModificationDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderItemInstanceModificationDTO)
+	err = json.Unmarshal(data, &varOrderItemInstanceModificationDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderItemInstanceModificationDTO(varOrderItemInstanceModificationDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "instances")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

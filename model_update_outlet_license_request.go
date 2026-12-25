@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &UpdateOutletLicenseRequest{}
 // UpdateOutletLicenseRequest Запрос на создание или изменение лицензий для точек продаж.
 type UpdateOutletLicenseRequest struct {
 	// Список лицензий. Обязательный параметр, должен содержать информацию хотя бы об одной лицензии.
-	Licenses []OutletLicenseDTO `json:"licenses"`
+	Licenses             []OutletLicenseDTO `json:"licenses"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateOutletLicenseRequest UpdateOutletLicenseRequest
@@ -80,6 +80,11 @@ func (o UpdateOutletLicenseRequest) MarshalJSON() ([]byte, error) {
 func (o UpdateOutletLicenseRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["licenses"] = o.Licenses
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *UpdateOutletLicenseRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateOutletLicenseRequest := _UpdateOutletLicenseRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateOutletLicenseRequest)
+	err = json.Unmarshal(data, &varUpdateOutletLicenseRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateOutletLicenseRequest(varUpdateOutletLicenseRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "licenses")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

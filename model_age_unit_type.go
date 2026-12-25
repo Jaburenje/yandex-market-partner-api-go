@@ -20,14 +20,16 @@ type AgeUnitType string
 
 // List of AgeUnitType
 const (
-	AGEUNITTYPE_YEAR  AgeUnitType = "YEAR"
-	AGEUNITTYPE_MONTH AgeUnitType = "MONTH"
+	AGEUNITTYPE_YEAR                     AgeUnitType = "YEAR"
+	AGEUNITTYPE_MONTH                    AgeUnitType = "MONTH"
+	AGEUNITTYPE_UNKNOWN_DEFAULT_OPEN_API AgeUnitType = "unknown_default_open_api"
 )
 
 // All allowed values of AgeUnitType enum
 var AllowedAgeUnitTypeEnumValues = []AgeUnitType{
 	"YEAR",
 	"MONTH",
+	"unknown_default_open_api",
 }
 
 func (v *AgeUnitType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *AgeUnitType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid AgeUnitType", value)
+	*v = AGEUNITTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewAgeUnitTypeFromValue returns a pointer to a valid AgeUnitType

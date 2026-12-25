@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -30,7 +29,8 @@ type OrderDeliveryDatesDTO struct {
 	// Конец интервала времени доставки.  Передается только вместе с параметром `type=DELIVERY`.   Формат времени: 24-часовой, `ЧЧ:ММ`. Вместо `ММ` всегда указывайте `00` (исключение — `23:59`).  Максимальное значение: `23:59`.
 	ToTime *string `json:"toTime,omitempty"`
 	// Формат даты: `ДД-ММ-ГГГГ`.
-	RealDeliveryDate *string `json:"realDeliveryDate,omitempty"`
+	RealDeliveryDate     *string `json:"realDeliveryDate,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderDeliveryDatesDTO OrderDeliveryDatesDTO
@@ -228,6 +228,11 @@ func (o OrderDeliveryDatesDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RealDeliveryDate) {
 		toSerialize["realDeliveryDate"] = o.RealDeliveryDate
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -255,15 +260,24 @@ func (o *OrderDeliveryDatesDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderDeliveryDatesDTO := _OrderDeliveryDatesDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderDeliveryDatesDTO)
+	err = json.Unmarshal(data, &varOrderDeliveryDatesDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderDeliveryDatesDTO(varOrderDeliveryDatesDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "fromDate")
+		delete(additionalProperties, "toDate")
+		delete(additionalProperties, "fromTime")
+		delete(additionalProperties, "toTime")
+		delete(additionalProperties, "realDeliveryDate")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

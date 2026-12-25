@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -85,7 +84,8 @@ type GetOfferDTO struct {
 	// Товар помещен в архив.
 	Archived *bool `json:"archived,omitempty"`
 	// Идентификатор группы товаров.  У товаров, которые объединены в одну группу, будет одинаковый идентификатор.  [Как объединить товары на карточке](../../step-by-step/assortment-add-goods.md#combine-variants)
-	GroupId *string `json:"groupId,omitempty"`
+	GroupId              *string `json:"groupId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOfferDTO GetOfferDTO
@@ -1423,6 +1423,11 @@ func (o GetOfferDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.GroupId) {
 		toSerialize["groupId"] = o.GroupId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -1450,15 +1455,56 @@ func (o *GetOfferDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetOfferDTO := _GetOfferDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOfferDTO)
+	err = json.Unmarshal(data, &varGetOfferDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOfferDTO(varGetOfferDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "marketCategoryId")
+		delete(additionalProperties, "category")
+		delete(additionalProperties, "pictures")
+		delete(additionalProperties, "videos")
+		delete(additionalProperties, "manuals")
+		delete(additionalProperties, "vendor")
+		delete(additionalProperties, "barcodes")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "manufacturerCountries")
+		delete(additionalProperties, "weightDimensions")
+		delete(additionalProperties, "vendorCode")
+		delete(additionalProperties, "tags")
+		delete(additionalProperties, "shelfLife")
+		delete(additionalProperties, "lifeTime")
+		delete(additionalProperties, "guaranteePeriod")
+		delete(additionalProperties, "customsCommodityCode")
+		delete(additionalProperties, "commodityCodes")
+		delete(additionalProperties, "certificates")
+		delete(additionalProperties, "boxCount")
+		delete(additionalProperties, "condition")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "downloadable")
+		delete(additionalProperties, "adult")
+		delete(additionalProperties, "markingDeclared")
+		delete(additionalProperties, "age")
+		delete(additionalProperties, "params")
+		delete(additionalProperties, "basicPrice")
+		delete(additionalProperties, "purchasePrice")
+		delete(additionalProperties, "additionalExpenses")
+		delete(additionalProperties, "cardStatus")
+		delete(additionalProperties, "campaigns")
+		delete(additionalProperties, "sellingPrograms")
+		delete(additionalProperties, "mediaFiles")
+		delete(additionalProperties, "archived")
+		delete(additionalProperties, "groupId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

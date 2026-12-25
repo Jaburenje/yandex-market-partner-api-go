@@ -30,8 +30,11 @@ type OfferDefaultPriceDTO struct {
 	// Зачеркнутая цена.  Число должно быть целым. Вы можете указать цену со скидкой от 5 до 99%.  Передавайте этот параметр при каждом обновлении цены, если предоставляете скидку на товар.
 	DiscountBase *float32 `json:"discountBase,omitempty"`
 	// Время последнего обновления.
-	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
+	UpdatedAt            *time.Time `json:"updatedAt,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OfferDefaultPriceDTO OfferDefaultPriceDTO
 
 // NewOfferDefaultPriceDTO instantiates a new OfferDefaultPriceDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -270,7 +273,38 @@ func (o OfferDefaultPriceDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UpdatedAt) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OfferDefaultPriceDTO) UnmarshalJSON(data []byte) (err error) {
+	varOfferDefaultPriceDTO := _OfferDefaultPriceDTO{}
+
+	err = json.Unmarshal(data, &varOfferDefaultPriceDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OfferDefaultPriceDTO(varOfferDefaultPriceDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "minimumForBestseller")
+		delete(additionalProperties, "excludedFromBestsellers")
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "currencyId")
+		delete(additionalProperties, "discountBase")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOfferDefaultPriceDTO struct {

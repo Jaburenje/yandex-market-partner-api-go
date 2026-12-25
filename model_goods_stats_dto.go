@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GoodsStatsDTO{}
 // GoodsStatsDTO Отчет по товарам.
 type GoodsStatsDTO struct {
 	// Список товаров.
-	ShopSkus []GoodsStatsGoodsDTO `json:"shopSkus"`
+	ShopSkus             []GoodsStatsGoodsDTO `json:"shopSkus"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GoodsStatsDTO GoodsStatsDTO
@@ -80,6 +80,11 @@ func (o GoodsStatsDTO) MarshalJSON() ([]byte, error) {
 func (o GoodsStatsDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["shopSkus"] = o.ShopSkus
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GoodsStatsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGoodsStatsDTO := _GoodsStatsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGoodsStatsDTO)
+	err = json.Unmarshal(data, &varGoodsStatsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GoodsStatsDTO(varGoodsStatsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "shopSkus")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

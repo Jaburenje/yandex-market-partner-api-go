@@ -19,9 +19,12 @@ var _ MappedNullable = &GetPromosRequest{}
 
 // GetPromosRequest Фильтры для получения списка акций.
 type GetPromosRequest struct {
-	Participation *PromoParticipationType `json:"participation,omitempty"`
-	Mechanics     *MechanicsType          `json:"mechanics,omitempty"`
+	Participation        *PromoParticipationType `json:"participation,omitempty"`
+	Mechanics            *MechanicsType          `json:"mechanics,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetPromosRequest GetPromosRequest
 
 // NewGetPromosRequest instantiates a new GetPromosRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o GetPromosRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Mechanics) {
 		toSerialize["mechanics"] = o.Mechanics
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetPromosRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetPromosRequest := _GetPromosRequest{}
+
+	err = json.Unmarshal(data, &varGetPromosRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetPromosRequest(varGetPromosRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "participation")
+		delete(additionalProperties, "mechanics")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetPromosRequest struct {

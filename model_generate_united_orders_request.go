@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -30,7 +29,8 @@ type GenerateUnitedOrdersRequest struct {
 	// Список идентификаторов кампании тех магазинов, которые нужны в отчете.
 	CampaignIds []int64 `json:"campaignIds,omitempty"`
 	// Идентификатор акции, товары из которой нужны в отчете.
-	PromoId *string `json:"promoId,omitempty"`
+	PromoId              *string `json:"promoId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateUnitedOrdersRequest GenerateUnitedOrdersRequest
@@ -211,6 +211,11 @@ func (o GenerateUnitedOrdersRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PromoId) {
 		toSerialize["promoId"] = o.PromoId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -240,15 +245,24 @@ func (o *GenerateUnitedOrdersRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGenerateUnitedOrdersRequest := _GenerateUnitedOrdersRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateUnitedOrdersRequest)
+	err = json.Unmarshal(data, &varGenerateUnitedOrdersRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateUnitedOrdersRequest(varGenerateUnitedOrdersRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "businessId")
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		delete(additionalProperties, "campaignIds")
+		delete(additionalProperties, "promoId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

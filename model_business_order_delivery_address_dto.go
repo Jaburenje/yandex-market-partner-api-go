@@ -42,9 +42,12 @@ type BusinessOrderDeliveryAddressDTO struct {
 	// Этаж.
 	Floor *string `json:"floor,omitempty"`
 	// Номер квартиры или офиса.
-	Apartment *string `json:"apartment,omitempty"`
-	Gps       *GpsDTO `json:"gps,omitempty"`
+	Apartment            *string `json:"apartment,omitempty"`
+	Gps                  *GpsDTO `json:"gps,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _BusinessOrderDeliveryAddressDTO BusinessOrderDeliveryAddressDTO
 
 // NewBusinessOrderDeliveryAddressDTO instantiates a new BusinessOrderDeliveryAddressDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -528,7 +531,45 @@ func (o BusinessOrderDeliveryAddressDTO) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.Gps) {
 		toSerialize["gps"] = o.Gps
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *BusinessOrderDeliveryAddressDTO) UnmarshalJSON(data []byte) (err error) {
+	varBusinessOrderDeliveryAddressDTO := _BusinessOrderDeliveryAddressDTO{}
+
+	err = json.Unmarshal(data, &varBusinessOrderDeliveryAddressDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = BusinessOrderDeliveryAddressDTO(varBusinessOrderDeliveryAddressDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "country")
+		delete(additionalProperties, "postcode")
+		delete(additionalProperties, "city")
+		delete(additionalProperties, "district")
+		delete(additionalProperties, "subway")
+		delete(additionalProperties, "street")
+		delete(additionalProperties, "house")
+		delete(additionalProperties, "block")
+		delete(additionalProperties, "entrance")
+		delete(additionalProperties, "entryphone")
+		delete(additionalProperties, "floor")
+		delete(additionalProperties, "apartment")
+		delete(additionalProperties, "gps")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableBusinessOrderDeliveryAddressDTO struct {

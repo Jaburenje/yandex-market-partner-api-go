@@ -34,6 +34,7 @@ const (
 	APIKEYSCOPETYPE_COMMUNICATION                            ApiKeyScopeType = "COMMUNICATION"
 	APIKEYSCOPETYPE_SETTINGS_MANAGEMENT                      ApiKeyScopeType = "SETTINGS_MANAGEMENT"
 	APIKEYSCOPETYPE_SUPPLIES_MANAGEMENT_READ_ONLY            ApiKeyScopeType = "SUPPLIES_MANAGEMENT_READ_ONLY"
+	APIKEYSCOPETYPE_UNKNOWN_DEFAULT_OPEN_API                 ApiKeyScopeType = "unknown_default_open_api"
 )
 
 // All allowed values of ApiKeyScopeType enum
@@ -52,6 +53,7 @@ var AllowedApiKeyScopeTypeEnumValues = []ApiKeyScopeType{
 	"COMMUNICATION",
 	"SETTINGS_MANAGEMENT",
 	"SUPPLIES_MANAGEMENT_READ_ONLY",
+	"unknown_default_open_api",
 }
 
 func (v *ApiKeyScopeType) UnmarshalJSON(src []byte) error {
@@ -68,7 +70,8 @@ func (v *ApiKeyScopeType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ApiKeyScopeType", value)
+	*v = APIKEYSCOPETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewApiKeyScopeTypeFromValue returns a pointer to a valid ApiKeyScopeType

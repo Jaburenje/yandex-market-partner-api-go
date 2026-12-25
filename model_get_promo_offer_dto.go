@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,6 +25,7 @@ type GetPromoOfferDTO struct {
 	Status                   PromoOfferParticipationStatusType      `json:"status"`
 	Params                   PromoOfferParamsDTO                    `json:"params"`
 	AutoParticipatingDetails *PromoOfferAutoParticipatingDetailsDTO `json:"autoParticipatingDetails,omitempty"`
+	AdditionalProperties     map[string]interface{}
 }
 
 type _GetPromoOfferDTO GetPromoOfferDTO
@@ -170,6 +170,11 @@ func (o GetPromoOfferDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AutoParticipatingDetails) {
 		toSerialize["autoParticipatingDetails"] = o.AutoParticipatingDetails
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -199,15 +204,23 @@ func (o *GetPromoOfferDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetPromoOfferDTO := _GetPromoOfferDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPromoOfferDTO)
+	err = json.Unmarshal(data, &varGetPromoOfferDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPromoOfferDTO(varGetPromoOfferDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "params")
+		delete(additionalProperties, "autoParticipatingDetails")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

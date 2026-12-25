@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,7 +27,8 @@ type RejectedOfferStockUpdateDTO struct {
 	// Идентификатор склада из отклоненного элемента, если был передан.
 	PartnerWarehouseId *int64 `json:"partnerWarehouseId,omitempty"`
 	// Причины отклонения элемента.
-	Errors []ApiTypedErrorDTO `json:"errors"`
+	Errors               []ApiTypedErrorDTO `json:"errors"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _RejectedOfferStockUpdateDTO RejectedOfferStockUpdateDTO
@@ -182,6 +182,11 @@ func (o RejectedOfferStockUpdateDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["partnerWarehouseId"] = o.PartnerWarehouseId
 	}
 	toSerialize["errors"] = o.Errors
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -210,15 +215,23 @@ func (o *RejectedOfferStockUpdateDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varRejectedOfferStockUpdateDTO := _RejectedOfferStockUpdateDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varRejectedOfferStockUpdateDTO)
+	err = json.Unmarshal(data, &varRejectedOfferStockUpdateDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = RejectedOfferStockUpdateDTO(varRejectedOfferStockUpdateDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "partnerWarehouseId")
+		delete(additionalProperties, "errors")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

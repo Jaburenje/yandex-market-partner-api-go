@@ -20,11 +20,12 @@ type OrderItemInstanceType string
 
 // List of OrderItemInstanceType
 const (
-	ORDERITEMINSTANCETYPE_CIS          OrderItemInstanceType = "CIS"
-	ORDERITEMINSTANCETYPE_CIS_OPTIONAL OrderItemInstanceType = "CIS_OPTIONAL"
-	ORDERITEMINSTANCETYPE_UIN          OrderItemInstanceType = "UIN"
-	ORDERITEMINSTANCETYPE_RNPT         OrderItemInstanceType = "RNPT"
-	ORDERITEMINSTANCETYPE_GTD          OrderItemInstanceType = "GTD"
+	ORDERITEMINSTANCETYPE_CIS                      OrderItemInstanceType = "CIS"
+	ORDERITEMINSTANCETYPE_CIS_OPTIONAL             OrderItemInstanceType = "CIS_OPTIONAL"
+	ORDERITEMINSTANCETYPE_UIN                      OrderItemInstanceType = "UIN"
+	ORDERITEMINSTANCETYPE_RNPT                     OrderItemInstanceType = "RNPT"
+	ORDERITEMINSTANCETYPE_GTD                      OrderItemInstanceType = "GTD"
+	ORDERITEMINSTANCETYPE_UNKNOWN_DEFAULT_OPEN_API OrderItemInstanceType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderItemInstanceType enum
@@ -34,6 +35,7 @@ var AllowedOrderItemInstanceTypeEnumValues = []OrderItemInstanceType{
 	"UIN",
 	"RNPT",
 	"GTD",
+	"unknown_default_open_api",
 }
 
 func (v *OrderItemInstanceType) UnmarshalJSON(src []byte) error {
@@ -50,7 +52,8 @@ func (v *OrderItemInstanceType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderItemInstanceType", value)
+	*v = ORDERITEMINSTANCETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderItemInstanceTypeFromValue returns a pointer to a valid OrderItemInstanceType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type OrderItemValidationStatusDTO struct {
 	// Информация по проверке :no-translate[УИНов].
 	Uin []UinDTO `json:"uin,omitempty"`
 	// Информация по проверке кодов маркировки в системе :no-translate[«Честный ЗНАК»].
-	Cis []CisDTO `json:"cis,omitempty"`
+	Cis                  []CisDTO `json:"cis,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderItemValidationStatusDTO OrderItemValidationStatusDTO
@@ -156,6 +156,11 @@ func (o OrderItemValidationStatusDTO) ToMap() (map[string]interface{}, error) {
 	if o.Cis != nil {
 		toSerialize["cis"] = o.Cis
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -183,15 +188,22 @@ func (o *OrderItemValidationStatusDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderItemValidationStatusDTO := _OrderItemValidationStatusDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderItemValidationStatusDTO)
+	err = json.Unmarshal(data, &varOrderItemValidationStatusDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderItemValidationStatusDTO(varOrderItemValidationStatusDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "uin")
+		delete(additionalProperties, "cis")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

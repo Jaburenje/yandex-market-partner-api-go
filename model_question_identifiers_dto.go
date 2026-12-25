@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type QuestionIdentifiersDTO struct {
 	// Идентификатор категории.
 	CategoryId *int64 `json:"categoryId,omitempty"`
 	// Ваш SKU — идентификатор товара в вашей системе.  Правила использования SKU:  * У каждого товара SKU должен быть свой.  * Уже заданный SKU нельзя освободить и использовать заново для другого товара. Каждый товар должен получать новый идентификатор, до того никогда не использовавшийся в вашем каталоге.  SKU товара можно изменить в кабинете продавца на Маркете. О том, как это сделать, читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/assortment/operations/edit-sku).  {% note warning %}  Пробельные символы в начале и конце значения автоматически удаляются. Например, `\"  SKU123  \"` и `\"SKU123\"` будут обработаны как одинаковые значения.  {% endnote %}  [Что такое SKU и как его назначать](https://yandex.ru/support/marketplace/assortment/add/index.html#fields)
-	OfferId string `json:"offerId" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
+	OfferId              string `json:"offerId" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _QuestionIdentifiersDTO QuestionIdentifiersDTO
@@ -145,6 +145,11 @@ func (o QuestionIdentifiersDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["categoryId"] = o.CategoryId
 	}
 	toSerialize["offerId"] = o.OfferId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -173,15 +178,22 @@ func (o *QuestionIdentifiersDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varQuestionIdentifiersDTO := _QuestionIdentifiersDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varQuestionIdentifiersDTO)
+	err = json.Unmarshal(data, &varQuestionIdentifiersDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = QuestionIdentifiersDTO(varQuestionIdentifiersDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "categoryId")
+		delete(additionalProperties, "offerId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

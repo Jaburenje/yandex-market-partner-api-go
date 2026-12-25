@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,8 +27,9 @@ type GenerateShowsSalesReportRequest struct {
 	// Начало периода, включительно.  Формат даты: `ГГГГ-ММ-ДД`.
 	DateFrom string `json:"dateFrom"`
 	// Конец периода, включительно.  Формат даты: `ГГГГ-ММ-ДД`.
-	DateTo   string                 `json:"dateTo"`
-	Grouping ShowsSalesGroupingType `json:"grouping"`
+	DateTo               string                 `json:"dateTo"`
+	Grouping             ShowsSalesGroupingType `json:"grouping"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateShowsSalesReportRequest GenerateShowsSalesReportRequest
@@ -209,6 +209,11 @@ func (o GenerateShowsSalesReportRequest) ToMap() (map[string]interface{}, error)
 	toSerialize["dateFrom"] = o.DateFrom
 	toSerialize["dateTo"] = o.DateTo
 	toSerialize["grouping"] = o.Grouping
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -238,15 +243,24 @@ func (o *GenerateShowsSalesReportRequest) UnmarshalJSON(data []byte) (err error)
 
 	varGenerateShowsSalesReportRequest := _GenerateShowsSalesReportRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateShowsSalesReportRequest)
+	err = json.Unmarshal(data, &varGenerateShowsSalesReportRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateShowsSalesReportRequest(varGenerateShowsSalesReportRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "businessId")
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		delete(additionalProperties, "grouping")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

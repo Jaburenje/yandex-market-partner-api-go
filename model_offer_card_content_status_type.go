@@ -20,14 +20,16 @@ type OfferCardContentStatusType string
 
 // List of OfferCardContentStatusType
 const (
-	OFFERCARDCONTENTSTATUSTYPE_UPDATING OfferCardContentStatusType = "UPDATING"
-	OFFERCARDCONTENTSTATUSTYPE_ACTUAL   OfferCardContentStatusType = "ACTUAL"
+	OFFERCARDCONTENTSTATUSTYPE_UPDATING                 OfferCardContentStatusType = "UPDATING"
+	OFFERCARDCONTENTSTATUSTYPE_ACTUAL                   OfferCardContentStatusType = "ACTUAL"
+	OFFERCARDCONTENTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API OfferCardContentStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of OfferCardContentStatusType enum
 var AllowedOfferCardContentStatusTypeEnumValues = []OfferCardContentStatusType{
 	"UPDATING",
 	"ACTUAL",
+	"unknown_default_open_api",
 }
 
 func (v *OfferCardContentStatusType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *OfferCardContentStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OfferCardContentStatusType", value)
+	*v = OFFERCARDCONTENTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOfferCardContentStatusTypeFromValue returns a pointer to a valid OfferCardContentStatusType

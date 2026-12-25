@@ -20,11 +20,12 @@ type PromoOfferParticipationStatusMultiFilterType string
 
 // List of PromoOfferParticipationStatusMultiFilterType
 const (
-	PROMOOFFERPARTICIPATIONSTATUSMULTIFILTERTYPE_MANUALLY_ADDED     PromoOfferParticipationStatusMultiFilterType = "MANUALLY_ADDED"
-	PROMOOFFERPARTICIPATIONSTATUSMULTIFILTERTYPE_RENEWED            PromoOfferParticipationStatusMultiFilterType = "RENEWED"
-	PROMOOFFERPARTICIPATIONSTATUSMULTIFILTERTYPE_RENEW_FAILED       PromoOfferParticipationStatusMultiFilterType = "RENEW_FAILED"
-	PROMOOFFERPARTICIPATIONSTATUSMULTIFILTERTYPE_NOT_MANUALLY_ADDED PromoOfferParticipationStatusMultiFilterType = "NOT_MANUALLY_ADDED"
-	PROMOOFFERPARTICIPATIONSTATUSMULTIFILTERTYPE_MINIMUM_FOR_PROMOS PromoOfferParticipationStatusMultiFilterType = "MINIMUM_FOR_PROMOS"
+	PROMOOFFERPARTICIPATIONSTATUSMULTIFILTERTYPE_MANUALLY_ADDED           PromoOfferParticipationStatusMultiFilterType = "MANUALLY_ADDED"
+	PROMOOFFERPARTICIPATIONSTATUSMULTIFILTERTYPE_RENEWED                  PromoOfferParticipationStatusMultiFilterType = "RENEWED"
+	PROMOOFFERPARTICIPATIONSTATUSMULTIFILTERTYPE_RENEW_FAILED             PromoOfferParticipationStatusMultiFilterType = "RENEW_FAILED"
+	PROMOOFFERPARTICIPATIONSTATUSMULTIFILTERTYPE_NOT_MANUALLY_ADDED       PromoOfferParticipationStatusMultiFilterType = "NOT_MANUALLY_ADDED"
+	PROMOOFFERPARTICIPATIONSTATUSMULTIFILTERTYPE_MINIMUM_FOR_PROMOS       PromoOfferParticipationStatusMultiFilterType = "MINIMUM_FOR_PROMOS"
+	PROMOOFFERPARTICIPATIONSTATUSMULTIFILTERTYPE_UNKNOWN_DEFAULT_OPEN_API PromoOfferParticipationStatusMultiFilterType = "unknown_default_open_api"
 )
 
 // All allowed values of PromoOfferParticipationStatusMultiFilterType enum
@@ -34,6 +35,7 @@ var AllowedPromoOfferParticipationStatusMultiFilterTypeEnumValues = []PromoOffer
 	"RENEW_FAILED",
 	"NOT_MANUALLY_ADDED",
 	"MINIMUM_FOR_PROMOS",
+	"unknown_default_open_api",
 }
 
 func (v *PromoOfferParticipationStatusMultiFilterType) UnmarshalJSON(src []byte) error {
@@ -50,7 +52,8 @@ func (v *PromoOfferParticipationStatusMultiFilterType) UnmarshalJSON(src []byte)
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid PromoOfferParticipationStatusMultiFilterType", value)
+	*v = PROMOOFFERPARTICIPATIONSTATUSMULTIFILTERTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewPromoOfferParticipationStatusMultiFilterTypeFromValue returns a pointer to a valid PromoOfferParticipationStatusMultiFilterType

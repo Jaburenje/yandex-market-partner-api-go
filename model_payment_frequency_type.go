@@ -20,10 +20,11 @@ type PaymentFrequencyType string
 
 // List of PaymentFrequencyType
 const (
-	PAYMENTFREQUENCYTYPE_DAILY    PaymentFrequencyType = "DAILY"
-	PAYMENTFREQUENCYTYPE_WEEKLY   PaymentFrequencyType = "WEEKLY"
-	PAYMENTFREQUENCYTYPE_BIWEEKLY PaymentFrequencyType = "BIWEEKLY"
-	PAYMENTFREQUENCYTYPE_MONTHLY  PaymentFrequencyType = "MONTHLY"
+	PAYMENTFREQUENCYTYPE_DAILY                    PaymentFrequencyType = "DAILY"
+	PAYMENTFREQUENCYTYPE_WEEKLY                   PaymentFrequencyType = "WEEKLY"
+	PAYMENTFREQUENCYTYPE_BIWEEKLY                 PaymentFrequencyType = "BIWEEKLY"
+	PAYMENTFREQUENCYTYPE_MONTHLY                  PaymentFrequencyType = "MONTHLY"
+	PAYMENTFREQUENCYTYPE_UNKNOWN_DEFAULT_OPEN_API PaymentFrequencyType = "unknown_default_open_api"
 )
 
 // All allowed values of PaymentFrequencyType enum
@@ -32,6 +33,7 @@ var AllowedPaymentFrequencyTypeEnumValues = []PaymentFrequencyType{
 	"WEEKLY",
 	"BIWEEKLY",
 	"MONTHLY",
+	"unknown_default_open_api",
 }
 
 func (v *PaymentFrequencyType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *PaymentFrequencyType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid PaymentFrequencyType", value)
+	*v = PAYMENTFREQUENCYTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewPaymentFrequencyTypeFromValue returns a pointer to a valid PaymentFrequencyType

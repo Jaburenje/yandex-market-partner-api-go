@@ -20,9 +20,10 @@ type ChatContextType string
 
 // List of ChatContextType
 const (
-	CHATCONTEXTTYPE_ORDER  ChatContextType = "ORDER"
-	CHATCONTEXTTYPE_RETURN ChatContextType = "RETURN"
-	CHATCONTEXTTYPE_DIRECT ChatContextType = "DIRECT"
+	CHATCONTEXTTYPE_ORDER                    ChatContextType = "ORDER"
+	CHATCONTEXTTYPE_RETURN                   ChatContextType = "RETURN"
+	CHATCONTEXTTYPE_DIRECT                   ChatContextType = "DIRECT"
+	CHATCONTEXTTYPE_UNKNOWN_DEFAULT_OPEN_API ChatContextType = "unknown_default_open_api"
 )
 
 // All allowed values of ChatContextType enum
@@ -30,6 +31,7 @@ var AllowedChatContextTypeEnumValues = []ChatContextType{
 	"ORDER",
 	"RETURN",
 	"DIRECT",
+	"unknown_default_open_api",
 }
 
 func (v *ChatContextType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *ChatContextType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ChatContextType", value)
+	*v = CHATCONTEXTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewChatContextTypeFromValue returns a pointer to a valid ChatContextType

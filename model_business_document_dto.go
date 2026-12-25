@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -29,8 +28,9 @@ type BusinessDocumentDTO struct {
 	// Дата окончания действия документа.
 	ActiveToDate *string `json:"activeToDate,omitempty"`
 	// Идентификатор документа.
-	Id     int64              `json:"id"`
-	Status DocumentStatusType `json:"status"`
+	Id                   int64              `json:"id"`
+	Status               DocumentStatusType `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BusinessDocumentDTO BusinessDocumentDTO
@@ -236,6 +236,11 @@ func (o BusinessDocumentDTO) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["id"] = o.Id
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -266,15 +271,25 @@ func (o *BusinessDocumentDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varBusinessDocumentDTO := _BusinessDocumentDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBusinessDocumentDTO)
+	err = json.Unmarshal(data, &varBusinessDocumentDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BusinessDocumentDTO(varBusinessDocumentDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "number")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "activeFromDate")
+		delete(additionalProperties, "activeToDate")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

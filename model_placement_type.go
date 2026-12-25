@@ -20,10 +20,11 @@ type PlacementType string
 
 // List of PlacementType
 const (
-	PLACEMENTTYPE_FBS  PlacementType = "FBS"
-	PLACEMENTTYPE_FBY  PlacementType = "FBY"
-	PLACEMENTTYPE_DBS  PlacementType = "DBS"
-	PLACEMENTTYPE_LAAS PlacementType = "LAAS"
+	PLACEMENTTYPE_FBS                      PlacementType = "FBS"
+	PLACEMENTTYPE_FBY                      PlacementType = "FBY"
+	PLACEMENTTYPE_DBS                      PlacementType = "DBS"
+	PLACEMENTTYPE_LAAS                     PlacementType = "LAAS"
+	PLACEMENTTYPE_UNKNOWN_DEFAULT_OPEN_API PlacementType = "unknown_default_open_api"
 )
 
 // All allowed values of PlacementType enum
@@ -32,6 +33,7 @@ var AllowedPlacementTypeEnumValues = []PlacementType{
 	"FBY",
 	"DBS",
 	"LAAS",
+	"unknown_default_open_api",
 }
 
 func (v *PlacementType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *PlacementType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid PlacementType", value)
+	*v = PLACEMENTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewPlacementTypeFromValue returns a pointer to a valid PlacementType

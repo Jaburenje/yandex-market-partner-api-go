@@ -22,8 +22,11 @@ type GoodsFeedbackIdentifiersDTO struct {
 	// Идентификатор заказа на Маркете.
 	OrderId *int64 `json:"orderId,omitempty"`
 	// Ваш SKU — идентификатор товара в вашей системе.  Правила использования SKU:  * У каждого товара SKU должен быть свой.  * Уже заданный SKU нельзя освободить и использовать заново для другого товара. Каждый товар должен получать новый идентификатор, до того никогда не использовавшийся в вашем каталоге.  SKU товара можно изменить в кабинете продавца на Маркете. О том, как это сделать, читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/assortment/operations/edit-sku).  {% note warning %}  Пробельные символы в начале и конце значения автоматически удаляются. Например, `\"  SKU123  \"` и `\"SKU123\"` будут обработаны как одинаковые значения.  {% endnote %}  [Что такое SKU и как его назначать](https://yandex.ru/support/marketplace/assortment/add/index.html#fields)
-	OfferId *string `json:"offerId,omitempty" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
+	OfferId              *string `json:"offerId,omitempty" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GoodsFeedbackIdentifiersDTO GoodsFeedbackIdentifiersDTO
 
 // NewGoodsFeedbackIdentifiersDTO instantiates a new GoodsFeedbackIdentifiersDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o GoodsFeedbackIdentifiersDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.OfferId) {
 		toSerialize["offerId"] = o.OfferId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GoodsFeedbackIdentifiersDTO) UnmarshalJSON(data []byte) (err error) {
+	varGoodsFeedbackIdentifiersDTO := _GoodsFeedbackIdentifiersDTO{}
+
+	err = json.Unmarshal(data, &varGoodsFeedbackIdentifiersDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GoodsFeedbackIdentifiersDTO(varGoodsFeedbackIdentifiersDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "orderId")
+		delete(additionalProperties, "offerId")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGoodsFeedbackIdentifiersDTO struct {

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -56,7 +55,8 @@ type OrderDeliveryDTO struct {
 	// Код подтверждения ЭАПП (для типа `MERCHANT_TO_COURIER`).
 	EacCode *string `json:"eacCode,omitempty"`
 	// **Только для модели LaaS**  Код получения заказа на ПВЗ.
-	ReceiveCode *string `json:"receiveCode,omitempty"`
+	ReceiveCode          *string `json:"receiveCode,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderDeliveryDTO OrderDeliveryDTO
@@ -830,6 +830,11 @@ func (o OrderDeliveryDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ReceiveCode) {
 		toSerialize["receiveCode"] = o.ReceiveCode
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -860,15 +865,41 @@ func (o *OrderDeliveryDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderDeliveryDTO := _OrderDeliveryDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderDeliveryDTO)
+	err = json.Unmarshal(data, &varOrderDeliveryDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderDeliveryDTO(varOrderDeliveryDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "serviceName")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "deliveryPartnerType")
+		delete(additionalProperties, "courier")
+		delete(additionalProperties, "dates")
+		delete(additionalProperties, "region")
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "vat")
+		delete(additionalProperties, "deliveryServiceId")
+		delete(additionalProperties, "liftType")
+		delete(additionalProperties, "liftPrice")
+		delete(additionalProperties, "outletCode")
+		delete(additionalProperties, "outletStorageLimitDate")
+		delete(additionalProperties, "dispatchType")
+		delete(additionalProperties, "tracks")
+		delete(additionalProperties, "shipments")
+		delete(additionalProperties, "estimated")
+		delete(additionalProperties, "eacType")
+		delete(additionalProperties, "eacCode")
+		delete(additionalProperties, "receiveCode")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

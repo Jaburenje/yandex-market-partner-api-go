@@ -21,9 +21,12 @@ var _ MappedNullable = &CreateChatRequest{}
 type CreateChatRequest struct {
 	// {% note warning \"Параметр устарел и будет отключен 19.10.2026.\" %}  Вместо него используйте `context`.  {% endnote %}  Идентификатор заказа на Маркете.
 	// Deprecated
-	OrderId *int64          `json:"orderId,omitempty"`
-	Context *ChatContextDTO `json:"context,omitempty"`
+	OrderId              *int64          `json:"orderId,omitempty"`
+	Context              *ChatContextDTO `json:"context,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CreateChatRequest CreateChatRequest
 
 // NewCreateChatRequest instantiates a new CreateChatRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -125,7 +128,34 @@ func (o CreateChatRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Context) {
 		toSerialize["context"] = o.Context
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CreateChatRequest) UnmarshalJSON(data []byte) (err error) {
+	varCreateChatRequest := _CreateChatRequest{}
+
+	err = json.Unmarshal(data, &varCreateChatRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CreateChatRequest(varCreateChatRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "orderId")
+		delete(additionalProperties, "context")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCreateChatRequest struct {

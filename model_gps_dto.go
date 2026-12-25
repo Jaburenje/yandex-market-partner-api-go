@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type GpsDTO struct {
 	// Широта.
 	Latitude float32 `json:"latitude"`
 	// Долгота.
-	Longitude float32 `json:"longitude"`
+	Longitude            float32 `json:"longitude"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GpsDTO GpsDTO
@@ -108,6 +108,11 @@ func (o GpsDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["latitude"] = o.Latitude
 	toSerialize["longitude"] = o.Longitude
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *GpsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGpsDTO := _GpsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGpsDTO)
+	err = json.Unmarshal(data, &varGpsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GpsDTO(varGpsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "latitude")
+		delete(additionalProperties, "longitude")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

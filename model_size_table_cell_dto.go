@@ -26,8 +26,11 @@ type SizeTableCellDTO struct {
 	// Идентификатор значения из справочника размерной сетки. Справочник есть только у стандартных размерных сеток Маркета.
 	SizeValueId *int64 `json:"sizeValueId,omitempty"`
 	// Значение размера или обмера. В колонках без справочника — не длиннее 20 символов.
-	SizeValue *string `json:"sizeValue,omitempty"`
+	SizeValue            *string `json:"sizeValue,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SizeTableCellDTO SizeTableCellDTO
 
 // NewSizeTableCellDTO instantiates a new SizeTableCellDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o SizeTableCellDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SizeValue) {
 		toSerialize["sizeValue"] = o.SizeValue
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SizeTableCellDTO) UnmarshalJSON(data []byte) (err error) {
+	varSizeTableCellDTO := _SizeTableCellDTO{}
+
+	err = json.Unmarshal(data, &varSizeTableCellDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SizeTableCellDTO(varSizeTableCellDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sizeChartId")
+		delete(additionalProperties, "sizeChartName")
+		delete(additionalProperties, "sizeValueId")
+		delete(additionalProperties, "sizeValue")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSizeTableCellDTO struct {

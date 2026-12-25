@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -27,9 +26,10 @@ type SupplyRequestLocationDTO struct {
 	// Идентификатор склада или логистического партнера ПВЗ.
 	ServiceId int64 `json:"serviceId"`
 	// Название склада или ПВЗ.
-	Name    string                          `json:"name"`
-	Address SupplyRequestLocationAddressDTO `json:"address"`
-	Type    SupplyRequestLocationType       `json:"type"`
+	Name                 string                          `json:"name"`
+	Address              SupplyRequestLocationAddressDTO `json:"address"`
+	Type                 SupplyRequestLocationType       `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SupplyRequestLocationDTO SupplyRequestLocationDTO
@@ -200,6 +200,11 @@ func (o SupplyRequestLocationDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["name"] = o.Name
 	toSerialize["address"] = o.Address
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -230,15 +235,24 @@ func (o *SupplyRequestLocationDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSupplyRequestLocationDTO := _SupplyRequestLocationDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSupplyRequestLocationDTO)
+	err = json.Unmarshal(data, &varSupplyRequestLocationDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SupplyRequestLocationDTO(varSupplyRequestLocationDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "requestedDate")
+		delete(additionalProperties, "serviceId")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

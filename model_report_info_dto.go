@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -32,6 +31,7 @@ type ReportInfoDTO struct {
 	File *string `json:"file,omitempty"`
 	// Ожидаемая продолжительность генерации в миллисекундах.
 	EstimatedGenerationTime *int64 `json:"estimatedGenerationTime,omitempty"`
+	AdditionalProperties    map[string]interface{}
 }
 
 type _ReportInfoDTO ReportInfoDTO
@@ -255,6 +255,11 @@ func (o ReportInfoDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EstimatedGenerationTime) {
 		toSerialize["estimatedGenerationTime"] = o.EstimatedGenerationTime
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -283,15 +288,25 @@ func (o *ReportInfoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varReportInfoDTO := _ReportInfoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varReportInfoDTO)
+	err = json.Unmarshal(data, &varReportInfoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ReportInfoDTO(varReportInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "subStatus")
+		delete(additionalProperties, "generationRequestedAt")
+		delete(additionalProperties, "generationFinishedAt")
+		delete(additionalProperties, "file")
+		delete(additionalProperties, "estimatedGenerationTime")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -29,6 +29,7 @@ const (
 	OFFERCONTENTERRORTYPE_INVALID_UNIT_ID             OfferContentErrorType = "INVALID_UNIT_ID"
 	OFFERCONTENTERRORTYPE_INVALID_GROUP_ID_LENGTH     OfferContentErrorType = "INVALID_GROUP_ID_LENGTH"
 	OFFERCONTENTERRORTYPE_INVALID_GROUP_ID_CHARACTERS OfferContentErrorType = "INVALID_GROUP_ID_CHARACTERS"
+	OFFERCONTENTERRORTYPE_UNKNOWN_DEFAULT_OPEN_API    OfferContentErrorType = "unknown_default_open_api"
 )
 
 // All allowed values of OfferContentErrorType enum
@@ -42,6 +43,7 @@ var AllowedOfferContentErrorTypeEnumValues = []OfferContentErrorType{
 	"INVALID_UNIT_ID",
 	"INVALID_GROUP_ID_LENGTH",
 	"INVALID_GROUP_ID_CHARACTERS",
+	"unknown_default_open_api",
 }
 
 func (v *OfferContentErrorType) UnmarshalJSON(src []byte) error {
@@ -58,7 +60,8 @@ func (v *OfferContentErrorType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OfferContentErrorType", value)
+	*v = OFFERCONTENTERRORTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOfferContentErrorTypeFromValue returns a pointer to a valid OfferContentErrorType

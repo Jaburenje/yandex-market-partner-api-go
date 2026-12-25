@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -30,8 +29,9 @@ type WarehouseAddressDTO struct {
 	// Номер строения.
 	Building *string `json:"building,omitempty"`
 	// Номер корпуса.
-	Block *string `json:"block,omitempty"`
-	Gps   *GpsDTO `json:"gps,omitempty"`
+	Block                *string `json:"block,omitempty"`
+	Gps                  *GpsDTO `json:"gps,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WarehouseAddressDTO WarehouseAddressDTO
@@ -264,6 +264,11 @@ func (o WarehouseAddressDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Gps) {
 		toSerialize["gps"] = o.Gps
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -291,15 +296,25 @@ func (o *WarehouseAddressDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varWarehouseAddressDTO := _WarehouseAddressDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWarehouseAddressDTO)
+	err = json.Unmarshal(data, &varWarehouseAddressDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WarehouseAddressDTO(varWarehouseAddressDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "city")
+		delete(additionalProperties, "street")
+		delete(additionalProperties, "number")
+		delete(additionalProperties, "building")
+		delete(additionalProperties, "block")
+		delete(additionalProperties, "gps")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -20,10 +20,11 @@ type BarcodeFormatType string
 
 // List of BarcodeFormatType
 const (
-	BARCODEFORMATTYPE_F_30_20        BarcodeFormatType = "F_30_20"
-	BARCODEFORMATTYPE_F_43_25        BarcodeFormatType = "F_43_25"
-	BARCODEFORMATTYPE_F_58_40        BarcodeFormatType = "F_58_40"
-	BARCODEFORMATTYPE_F_43_25_SINGLE BarcodeFormatType = "F_43_25_SINGLE"
+	BARCODEFORMATTYPE_F_30_20                  BarcodeFormatType = "F_30_20"
+	BARCODEFORMATTYPE_F_43_25                  BarcodeFormatType = "F_43_25"
+	BARCODEFORMATTYPE_F_58_40                  BarcodeFormatType = "F_58_40"
+	BARCODEFORMATTYPE_F_43_25_SINGLE           BarcodeFormatType = "F_43_25_SINGLE"
+	BARCODEFORMATTYPE_UNKNOWN_DEFAULT_OPEN_API BarcodeFormatType = "unknown_default_open_api"
 )
 
 // All allowed values of BarcodeFormatType enum
@@ -32,6 +33,7 @@ var AllowedBarcodeFormatTypeEnumValues = []BarcodeFormatType{
 	"F_43_25",
 	"F_58_40",
 	"F_43_25_SINGLE",
+	"unknown_default_open_api",
 }
 
 func (v *BarcodeFormatType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *BarcodeFormatType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid BarcodeFormatType", value)
+	*v = BARCODEFORMATTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewBarcodeFormatTypeFromValue returns a pointer to a valid BarcodeFormatType

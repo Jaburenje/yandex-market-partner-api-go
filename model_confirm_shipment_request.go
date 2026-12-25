@@ -22,8 +22,11 @@ type ConfirmShipmentRequest struct {
 	// Идентификатор отгрузки в системе поставщика.
 	ExternalShipmentId *string `json:"externalShipmentId,omitempty"`
 	// Логин пользователя в Яндекс ID, от имени которого будет подписываться электронный акт приема-передачи.  Указывается без `@yandex.ru`.  Где его найти:  * на странице [Яндекс ID](https://id.yandex.ru); * в [кабинете продавца на Маркете](https://partner.market.yandex.ru/):    * в верхнем правом углу под иконкой пользователя;   * на странице **Настройки** → **Сотрудники и доступы**.
-	Signatory *string `json:"signatory,omitempty"`
+	Signatory            *string `json:"signatory,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ConfirmShipmentRequest ConfirmShipmentRequest
 
 // NewConfirmShipmentRequest instantiates a new ConfirmShipmentRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o ConfirmShipmentRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Signatory) {
 		toSerialize["signatory"] = o.Signatory
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ConfirmShipmentRequest) UnmarshalJSON(data []byte) (err error) {
+	varConfirmShipmentRequest := _ConfirmShipmentRequest{}
+
+	err = json.Unmarshal(data, &varConfirmShipmentRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ConfirmShipmentRequest(varConfirmShipmentRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "externalShipmentId")
+		delete(additionalProperties, "signatory")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableConfirmShipmentRequest struct {

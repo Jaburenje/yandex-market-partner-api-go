@@ -19,10 +19,13 @@ var _ MappedNullable = &GetRegionWithChildrenResponse{}
 
 // GetRegionWithChildrenResponse struct for GetRegionWithChildrenResponse
 type GetRegionWithChildrenResponse struct {
-	Pager   *FlippingPagerDTO                  `json:"pager,omitempty"`
-	Paging  *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
-	Regions *RegionWithChildrenDTO             `json:"regions,omitempty"`
+	Pager                *FlippingPagerDTO                  `json:"pager,omitempty"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	Regions              *RegionWithChildrenDTO             `json:"regions,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetRegionWithChildrenResponse GetRegionWithChildrenResponse
 
 // NewGetRegionWithChildrenResponse instantiates a new GetRegionWithChildrenResponse object
 // This constructor will assign default values to properties that have it defined,
@@ -156,7 +159,35 @@ func (o GetRegionWithChildrenResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Regions) {
 		toSerialize["regions"] = o.Regions
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetRegionWithChildrenResponse) UnmarshalJSON(data []byte) (err error) {
+	varGetRegionWithChildrenResponse := _GetRegionWithChildrenResponse{}
+
+	err = json.Unmarshal(data, &varGetRegionWithChildrenResponse)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetRegionWithChildrenResponse(varGetRegionWithChildrenResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "pager")
+		delete(additionalProperties, "paging")
+		delete(additionalProperties, "regions")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetRegionWithChildrenResponse struct {

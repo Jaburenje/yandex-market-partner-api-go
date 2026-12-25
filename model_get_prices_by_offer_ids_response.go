@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetPricesByOfferIdsResponse{}
 
 // GetPricesByOfferIdsResponse Ответ на запрос списка цен.
 type GetPricesByOfferIdsResponse struct {
-	Status ApiResponseStatusType                `json:"status"`
-	Result *OfferPriceByOfferIdsListResponseDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType                `json:"status"`
+	Result               *OfferPriceByOfferIdsListResponseDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetPricesByOfferIdsResponse GetPricesByOfferIdsResponse
@@ -115,6 +115,11 @@ func (o GetPricesByOfferIdsResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *GetPricesByOfferIdsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetPricesByOfferIdsResponse := _GetPricesByOfferIdsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPricesByOfferIdsResponse)
+	err = json.Unmarshal(data, &varGetPricesByOfferIdsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPricesByOfferIdsResponse(varGetPricesByOfferIdsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

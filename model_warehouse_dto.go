@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,8 +27,9 @@ type WarehouseDTO struct {
 	// Идентификатор кампании (магазина) — технический идентификатор, который представляет ваш магазин в системе Яндекс Маркета при работе через API. Он однозначно связывается с вашим магазином, но предназначен только для автоматизированного взаимодействия.  Его можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете. Нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:  * блок **Идентификатор кампании**; * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не путайте его с: - идентификатором магазина, который отображается в личном кабинете продавца; - рекламными кампаниями.
 	CampaignId int64 `json:"campaignId"`
 	// Возможна ли доставка по модели Экспресс.
-	Express bool                 `json:"express"`
-	Address *WarehouseAddressDTO `json:"address,omitempty"`
+	Express              bool                 `json:"express"`
+	Address              *WarehouseAddressDTO `json:"address,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WarehouseDTO WarehouseDTO
@@ -200,6 +200,11 @@ func (o WarehouseDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Address) {
 		toSerialize["address"] = o.Address
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -230,15 +235,24 @@ func (o *WarehouseDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varWarehouseDTO := _WarehouseDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWarehouseDTO)
+	err = json.Unmarshal(data, &varWarehouseDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WarehouseDTO(varWarehouseDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "express")
+		delete(additionalProperties, "address")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

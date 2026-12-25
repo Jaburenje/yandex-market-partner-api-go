@@ -21,9 +21,12 @@ var _ MappedNullable = &BusinessSettingsDTO{}
 type BusinessSettingsDTO struct {
 	WarehouseModel *BusinessWarehouseModelType `json:"warehouseModel,omitempty"`
 	// Определяет, какие цены можно установить методом [POST v3/businesses/{businessId}/offer-prices/update](../../reference/prices/updateOfferPrices.md).  * `true` — только общую цену для всех магазинов. Передайте товар без `campaignId` в элементе `offers` * `false` — общую цену или цену отдельного магазина. Для общей цены опустите `campaignId`, для цены магазина укажите его `campaignId` в элементе `offers`
-	OnlyDefaultPrice *bool         `json:"onlyDefaultPrice,omitempty"`
-	Currency         *CurrencyType `json:"currency,omitempty"`
+	OnlyDefaultPrice     *bool         `json:"onlyDefaultPrice,omitempty"`
+	Currency             *CurrencyType `json:"currency,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _BusinessSettingsDTO BusinessSettingsDTO
 
 // NewBusinessSettingsDTO instantiates a new BusinessSettingsDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -157,7 +160,35 @@ func (o BusinessSettingsDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Currency) {
 		toSerialize["currency"] = o.Currency
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *BusinessSettingsDTO) UnmarshalJSON(data []byte) (err error) {
+	varBusinessSettingsDTO := _BusinessSettingsDTO{}
+
+	err = json.Unmarshal(data, &varBusinessSettingsDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = BusinessSettingsDTO(varBusinessSettingsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "warehouseModel")
+		delete(additionalProperties, "onlyDefaultPrice")
+		delete(additionalProperties, "currency")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableBusinessSettingsDTO struct {

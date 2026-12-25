@@ -36,6 +36,7 @@ const (
 	CISSUBSTATUSTYPE_EXPIRED_ITEM                           CisSubstatusType = "EXPIRED_ITEM"
 	CISSUBSTATUSTYPE_SALE_BLOCKED_BY_OGB                    CisSubstatusType = "SALE_BLOCKED_BY_OGB"
 	CISSUBSTATUSTYPE_ITEM_SOLD                              CisSubstatusType = "ITEM_SOLD"
+	CISSUBSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API               CisSubstatusType = "unknown_default_open_api"
 )
 
 // All allowed values of CisSubstatusType enum
@@ -56,6 +57,7 @@ var AllowedCisSubstatusTypeEnumValues = []CisSubstatusType{
 	"EXPIRED_ITEM",
 	"SALE_BLOCKED_BY_OGB",
 	"ITEM_SOLD",
+	"unknown_default_open_api",
 }
 
 func (v *CisSubstatusType) UnmarshalJSON(src []byte) error {
@@ -72,7 +74,8 @@ func (v *CisSubstatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid CisSubstatusType", value)
+	*v = CISSUBSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewCisSubstatusTypeFromValue returns a pointer to a valid CisSubstatusType

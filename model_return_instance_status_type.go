@@ -32,6 +32,7 @@ const (
 	RETURNINSTANCESTATUSTYPE_PREPARED_FOR_UTILIZATION ReturnInstanceStatusType = "PREPARED_FOR_UTILIZATION"
 	RETURNINSTANCESTATUSTYPE_EXPROPRIATED             ReturnInstanceStatusType = "EXPROPRIATED"
 	RETURNINSTANCESTATUSTYPE_NOT_IN_DEMAND            ReturnInstanceStatusType = "NOT_IN_DEMAND"
+	RETURNINSTANCESTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API ReturnInstanceStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of ReturnInstanceStatusType enum
@@ -48,6 +49,7 @@ var AllowedReturnInstanceStatusTypeEnumValues = []ReturnInstanceStatusType{
 	"PREPARED_FOR_UTILIZATION",
 	"EXPROPRIATED",
 	"NOT_IN_DEMAND",
+	"unknown_default_open_api",
 }
 
 func (v *ReturnInstanceStatusType) UnmarshalJSON(src []byte) error {
@@ -64,7 +66,8 @@ func (v *ReturnInstanceStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ReturnInstanceStatusType", value)
+	*v = RETURNINSTANCESTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewReturnInstanceStatusTypeFromValue returns a pointer to a valid ReturnInstanceStatusType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,10 +27,11 @@ type WarehouseDetailsDTO struct {
 	// Идентификатор кампании (магазина) — технический идентификатор, который представляет ваш магазин в системе Яндекс Маркета при работе через API. Он однозначно связывается с вашим магазином, но предназначен только для автоматизированного взаимодействия.  Его можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете. Нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:  * блок **Идентификатор кампании**; * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не путайте его с: - идентификатором магазина, который отображается в личном кабинете продавца; - рекламными кампаниями.
 	CampaignId int64 `json:"campaignId"`
 	// Возможна ли доставка для модели Экспресс.
-	Express   bool                   `json:"express"`
-	GroupInfo *WarehouseGroupInfoDTO `json:"groupInfo,omitempty"`
-	Address   *WarehouseAddressDTO   `json:"address,omitempty"`
-	Status    *WarehouseStatusDTO    `json:"status,omitempty"`
+	Express              bool                   `json:"express"`
+	GroupInfo            *WarehouseGroupInfoDTO `json:"groupInfo,omitempty"`
+	Address              *WarehouseAddressDTO   `json:"address,omitempty"`
+	Status               *WarehouseStatusDTO    `json:"status,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WarehouseDetailsDTO WarehouseDetailsDTO
@@ -272,6 +272,11 @@ func (o WarehouseDetailsDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -302,15 +307,26 @@ func (o *WarehouseDetailsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varWarehouseDetailsDTO := _WarehouseDetailsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWarehouseDetailsDTO)
+	err = json.Unmarshal(data, &varWarehouseDetailsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WarehouseDetailsDTO(varWarehouseDetailsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "express")
+		delete(additionalProperties, "groupInfo")
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

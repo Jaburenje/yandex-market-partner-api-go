@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,8 +25,9 @@ type GenerateShelfsStatisticsRequest struct {
 	// Начало периода, включительно.
 	DateFrom string `json:"dateFrom"`
 	// Конец периода, включительно.
-	DateTo          string                    `json:"dateTo"`
-	AttributionType StatisticsAttributionType `json:"attributionType"`
+	DateTo               string                    `json:"dateTo"`
+	AttributionType      StatisticsAttributionType `json:"attributionType"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateShelfsStatisticsRequest GenerateShelfsStatisticsRequest
@@ -163,6 +163,11 @@ func (o GenerateShelfsStatisticsRequest) ToMap() (map[string]interface{}, error)
 	toSerialize["dateFrom"] = o.DateFrom
 	toSerialize["dateTo"] = o.DateTo
 	toSerialize["attributionType"] = o.AttributionType
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -193,15 +198,23 @@ func (o *GenerateShelfsStatisticsRequest) UnmarshalJSON(data []byte) (err error)
 
 	varGenerateShelfsStatisticsRequest := _GenerateShelfsStatisticsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateShelfsStatisticsRequest)
+	err = json.Unmarshal(data, &varGenerateShelfsStatisticsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateShelfsStatisticsRequest(varGenerateShelfsStatisticsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "businessId")
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		delete(additionalProperties, "attributionType")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

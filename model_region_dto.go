@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,9 +23,10 @@ type RegionDTO struct {
 	// Идентификатор региона.
 	Id int64 `json:"id"`
 	// Название региона.
-	Name   string     `json:"name"`
-	Type   RegionType `json:"type"`
-	Parent *RegionDTO `json:"parent,omitempty"`
+	Name                 string     `json:"name"`
+	Type                 RegionType `json:"type"`
+	Parent               *RegionDTO `json:"parent,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _RegionDTO RegionDTO
@@ -171,6 +171,11 @@ func (o RegionDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Parent) {
 		toSerialize["parent"] = o.Parent
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -200,15 +205,23 @@ func (o *RegionDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varRegionDTO := _RegionDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varRegionDTO)
+	err = json.Unmarshal(data, &varRegionDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = RegionDTO(varRegionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "parent")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

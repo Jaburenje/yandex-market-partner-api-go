@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type WarehouseOffersDTO struct {
 	// Идентификатор склада.  **Для моделей FBY и LaaS:** возвращается идентификатор склада Маркета.  **Для модели FBS:** может возвращаться идентификатор как партнерского склада, так и склада возвратов Маркета.
 	WarehouseId int64 `json:"warehouseId"`
 	// Информация об остатках.
-	Offers []WarehouseOfferDTO `json:"offers"`
+	Offers               []WarehouseOfferDTO `json:"offers"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WarehouseOffersDTO WarehouseOffersDTO
@@ -108,6 +108,11 @@ func (o WarehouseOffersDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["warehouseId"] = o.WarehouseId
 	toSerialize["offers"] = o.Offers
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *WarehouseOffersDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varWarehouseOffersDTO := _WarehouseOffersDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWarehouseOffersDTO)
+	err = json.Unmarshal(data, &varWarehouseOffersDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WarehouseOffersDTO(varWarehouseOffersDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "warehouseId")
+		delete(additionalProperties, "offers")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

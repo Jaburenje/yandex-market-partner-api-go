@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type ClosureDocumentsMonthOfYearDTO struct {
 	// Год.
 	Year int32 `json:"year"`
 	// Номер месяца.
-	Month int32 `json:"month"`
+	Month                int32 `json:"month"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ClosureDocumentsMonthOfYearDTO ClosureDocumentsMonthOfYearDTO
@@ -108,6 +108,11 @@ func (o ClosureDocumentsMonthOfYearDTO) ToMap() (map[string]interface{}, error) 
 	toSerialize := map[string]interface{}{}
 	toSerialize["year"] = o.Year
 	toSerialize["month"] = o.Month
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *ClosureDocumentsMonthOfYearDTO) UnmarshalJSON(data []byte) (err error) 
 
 	varClosureDocumentsMonthOfYearDTO := _ClosureDocumentsMonthOfYearDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varClosureDocumentsMonthOfYearDTO)
+	err = json.Unmarshal(data, &varClosureDocumentsMonthOfYearDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ClosureDocumentsMonthOfYearDTO(varClosureDocumentsMonthOfYearDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "year")
+		delete(additionalProperties, "month")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

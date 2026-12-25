@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -27,7 +26,8 @@ type GenerateBarcodesReportRequest struct {
 	// Список товаров.  Передайте этот параметр и уникальные `offerId`, чтобы вернуть файл со штрихкодами конкретных товаров.  В запросе обязательно должен быть либо `barcodeOfferInfos`, либо `supplyRequestId`, но не оба сразу.  Если передается информация о товаре, у которого несколько штрихкодов, все штрихкоды будут добавлены в файл, их количество будет задано параметром `barcodeCount`.
 	BarcodeOfferInfos []BarcodeOfferInfoDTO `json:"barcodeOfferInfos,omitempty"`
 	// Идентификатор заявки.  {% note warning \"Используется только в API\" %}  По нему не получится найти заявки в кабинете продавца на Маркете. Для этого используйте `marketplaceRequestId` или `warehouseRequestId`.  {% endnote %}
-	SupplyRequestId *int64 `json:"supplyRequestId,omitempty"`
+	SupplyRequestId      *int64 `json:"supplyRequestId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateBarcodesReportRequest GenerateBarcodesReportRequest
@@ -182,6 +182,11 @@ func (o GenerateBarcodesReportRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupplyRequestId) {
 		toSerialize["supplyRequestId"] = o.SupplyRequestId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -210,15 +215,23 @@ func (o *GenerateBarcodesReportRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGenerateBarcodesReportRequest := _GenerateBarcodesReportRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateBarcodesReportRequest)
+	err = json.Unmarshal(data, &varGenerateBarcodesReportRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateBarcodesReportRequest(varGenerateBarcodesReportRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "barcodeFormat")
+		delete(additionalProperties, "barcodeOfferInfos")
+		delete(additionalProperties, "supplyRequestId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -50,7 +49,8 @@ type FullOutletDTO struct {
 	// Deprecated
 	WorkingTime *string `json:"workingTime,omitempty"`
 	// Статус модерации.
-	ModerationReason *string `json:"moderationReason,omitempty"`
+	ModerationReason     *string `json:"moderationReason,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _FullOutletDTO FullOutletDTO
@@ -630,6 +630,11 @@ func (o FullOutletDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ModerationReason) {
 		toSerialize["moderationReason"] = o.ModerationReason
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -662,15 +667,36 @@ func (o *FullOutletDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varFullOutletDTO := _FullOutletDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varFullOutletDTO)
+	err = json.Unmarshal(data, &varFullOutletDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = FullOutletDTO(varFullOutletDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "coords")
+		delete(additionalProperties, "isMain")
+		delete(additionalProperties, "shopOutletCode")
+		delete(additionalProperties, "visibility")
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "phones")
+		delete(additionalProperties, "workingSchedule")
+		delete(additionalProperties, "deliveryRules")
+		delete(additionalProperties, "storagePeriod")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "region")
+		delete(additionalProperties, "shopOutletId")
+		delete(additionalProperties, "workingTime")
+		delete(additionalProperties, "moderationReason")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

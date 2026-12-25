@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,6 +27,7 @@ type UpdateBusinessPricesDTO struct {
 	DiscountBase *float32 `json:"discountBase,omitempty"`
 	// Минимальная цена товара для попадания в акцию «Бестселлеры Маркета». Подробнее об этом способе участия читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/ru/marketing/promos/market/bestsellers#minimum).  При передаче цены ориентируйтесь на значение параметра `maxPromoPrice` (максимально возможная цена для участия в акции) в методе [POST v2/businesses/{businessId}/promos/offers](../../reference/promos/getPromoOffers.md).  Товар не попадет в акцию с помощью этого способа, если:  * Не передать этот параметр. Удалится значение, которое вы указали ранее. * В методе [POST v2/businesses/{businessId}/offer-prices](../../reference/prices/getDefaultPrices.md) для этого товара возвращается параметр `excludedFromBestsellers` со значением `true`.    Но товар по-прежнему сможет попасть в акцию через [автоматическое участие](*auto) или [ручное добавление](*updatePromoOffers).
 	MinimumForBestseller *float32 `json:"minimumForBestseller,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateBusinessPricesDTO UpdateBusinessPricesDTO
@@ -181,6 +181,11 @@ func (o UpdateBusinessPricesDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.MinimumForBestseller) {
 		toSerialize["minimumForBestseller"] = o.MinimumForBestseller
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -209,15 +214,23 @@ func (o *UpdateBusinessPricesDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateBusinessPricesDTO := _UpdateBusinessPricesDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateBusinessPricesDTO)
+	err = json.Unmarshal(data, &varUpdateBusinessPricesDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateBusinessPricesDTO(varUpdateBusinessPricesDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "currencyId")
+		delete(additionalProperties, "discountBase")
+		delete(additionalProperties, "minimumForBestseller")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

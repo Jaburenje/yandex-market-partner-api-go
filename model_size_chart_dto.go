@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -27,7 +26,8 @@ type SizeChartDTO struct {
 	SizeChartName string              `json:"sizeChartName"`
 	ColumnType    SizeTableColumnType `json:"columnType"`
 	// Значения колонки в порядке строк таблицы. Пустые ячейки не возвращаются.
-	Sizes []SizeValueDTO `json:"sizes"`
+	Sizes                []SizeValueDTO `json:"sizes"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SizeChartDTO SizeChartDTO
@@ -163,6 +163,11 @@ func (o SizeChartDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["sizeChartName"] = o.SizeChartName
 	toSerialize["columnType"] = o.ColumnType
 	toSerialize["sizes"] = o.Sizes
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -193,15 +198,23 @@ func (o *SizeChartDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSizeChartDTO := _SizeChartDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSizeChartDTO)
+	err = json.Unmarshal(data, &varSizeChartDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SizeChartDTO(varSizeChartDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sizeChartId")
+		delete(additionalProperties, "sizeChartName")
+		delete(additionalProperties, "columnType")
+		delete(additionalProperties, "sizes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

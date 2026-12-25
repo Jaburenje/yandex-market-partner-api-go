@@ -20,9 +20,10 @@ type OutletVisibilityType string
 
 // List of OutletVisibilityType
 const (
-	OUTLETVISIBILITYTYPE_HIDDEN  OutletVisibilityType = "HIDDEN"
-	OUTLETVISIBILITYTYPE_VISIBLE OutletVisibilityType = "VISIBLE"
-	OUTLETVISIBILITYTYPE_UNKNOWN OutletVisibilityType = "UNKNOWN"
+	OUTLETVISIBILITYTYPE_HIDDEN                   OutletVisibilityType = "HIDDEN"
+	OUTLETVISIBILITYTYPE_VISIBLE                  OutletVisibilityType = "VISIBLE"
+	OUTLETVISIBILITYTYPE_UNKNOWN                  OutletVisibilityType = "UNKNOWN"
+	OUTLETVISIBILITYTYPE_UNKNOWN_DEFAULT_OPEN_API OutletVisibilityType = "unknown_default_open_api"
 )
 
 // All allowed values of OutletVisibilityType enum
@@ -30,6 +31,7 @@ var AllowedOutletVisibilityTypeEnumValues = []OutletVisibilityType{
 	"HIDDEN",
 	"VISIBLE",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *OutletVisibilityType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *OutletVisibilityType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OutletVisibilityType", value)
+	*v = OUTLETVISIBILITYTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOutletVisibilityTypeFromValue returns a pointer to a valid OutletVisibilityType

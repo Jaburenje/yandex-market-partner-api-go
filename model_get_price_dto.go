@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -26,7 +25,8 @@ type GetPriceDTO struct {
 	Value      float32      `json:"value"`
 	CurrencyId CurrencyType `json:"currencyId"`
 	// Время последнего обновления.
-	UpdatedAt time.Time `json:"updatedAt"`
+	UpdatedAt            time.Time `json:"updatedAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetPriceDTO GetPriceDTO
@@ -136,6 +136,11 @@ func (o GetPriceDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["value"] = o.Value
 	toSerialize["currencyId"] = o.CurrencyId
 	toSerialize["updatedAt"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *GetPriceDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetPriceDTO := _GetPriceDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPriceDTO)
+	err = json.Unmarshal(data, &varGetPriceDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPriceDTO(varGetPriceDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "currencyId")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetReportInfoResponse{}
 
 // GetReportInfoResponse Ответ на запрос информации об отчете или документе.
 type GetReportInfoResponse struct {
-	Status ApiResponseStatusType `json:"status"`
-	Result *ReportInfoDTO        `json:"result,omitempty"`
+	Status               ApiResponseStatusType `json:"status"`
+	Result               *ReportInfoDTO        `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetReportInfoResponse GetReportInfoResponse
@@ -115,6 +115,11 @@ func (o GetReportInfoResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *GetReportInfoResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetReportInfoResponse := _GetReportInfoResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetReportInfoResponse)
+	err = json.Unmarshal(data, &varGetReportInfoResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetReportInfoResponse(varGetReportInfoResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

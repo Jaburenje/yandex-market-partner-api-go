@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -45,7 +44,8 @@ type CategoryParameterDTO struct {
 	Values      []ParameterValueOptionDTO     `json:"values,omitempty"`
 	Constraints *ParameterValueConstraintsDTO `json:"constraints,omitempty"`
 	// Ограничения на значения, накладываемые другими характеристиками. Только для характеристик типа `ENUM`.
-	ValueRestrictions []ValueRestrictionDTO `json:"valueRestrictions,omitempty"`
+	ValueRestrictions    []ValueRestrictionDTO `json:"valueRestrictions,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CategoryParameterDTO CategoryParameterDTO
@@ -507,6 +507,11 @@ func (o CategoryParameterDTO) ToMap() (map[string]interface{}, error) {
 	if o.ValueRestrictions != nil {
 		toSerialize["valueRestrictions"] = o.ValueRestrictions
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -540,15 +545,33 @@ func (o *CategoryParameterDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCategoryParameterDTO := _CategoryParameterDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCategoryParameterDTO)
+	err = json.Unmarshal(data, &varCategoryParameterDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CategoryParameterDTO(varCategoryParameterDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "unit")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "recommendationTypes")
+		delete(additionalProperties, "required")
+		delete(additionalProperties, "filtering")
+		delete(additionalProperties, "distinctive")
+		delete(additionalProperties, "multivalue")
+		delete(additionalProperties, "allowCustomValues")
+		delete(additionalProperties, "values")
+		delete(additionalProperties, "constraints")
+		delete(additionalProperties, "valueRestrictions")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -19,9 +19,12 @@ var _ MappedNullable = &BusinessOrderTransferDTO{}
 
 // BusinessOrderTransferDTO Информация о курьере и код подтверждения.
 type BusinessOrderTransferDTO struct {
-	Courier *OrderCourierDTO     `json:"courier,omitempty"`
-	Eac     *BusinessOrderEacDTO `json:"eac,omitempty"`
+	Courier              *OrderCourierDTO     `json:"courier,omitempty"`
+	Eac                  *BusinessOrderEacDTO `json:"eac,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _BusinessOrderTransferDTO BusinessOrderTransferDTO
 
 // NewBusinessOrderTransferDTO instantiates a new BusinessOrderTransferDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o BusinessOrderTransferDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Eac) {
 		toSerialize["eac"] = o.Eac
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *BusinessOrderTransferDTO) UnmarshalJSON(data []byte) (err error) {
+	varBusinessOrderTransferDTO := _BusinessOrderTransferDTO{}
+
+	err = json.Unmarshal(data, &varBusinessOrderTransferDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = BusinessOrderTransferDTO(varBusinessOrderTransferDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "courier")
+		delete(additionalProperties, "eac")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableBusinessOrderTransferDTO struct {

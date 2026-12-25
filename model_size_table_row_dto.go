@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &SizeTableRowDTO{}
 // SizeTableRowDTO Строка таблицы размеров — один размер во всех размерных сетках и обмерах таблицы.
 type SizeTableRowDTO struct {
 	// Ячейки строки в любом порядке. Каждая размерная сетка или обмер — не больше одного раза в строке, иначе вернется ошибка `INVALID_REQUEST`.  Ячейку без значения можно не передавать или передать с пустым `sizeValue`: она сохранится как «нет значения». В обязательной размерной сетке это ошибка `EMPTY_CELL`.
-	Values []SizeTableCellDTO `json:"values"`
+	Values               []SizeTableCellDTO `json:"values"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SizeTableRowDTO SizeTableRowDTO
@@ -80,6 +80,11 @@ func (o SizeTableRowDTO) MarshalJSON() ([]byte, error) {
 func (o SizeTableRowDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["values"] = o.Values
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *SizeTableRowDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSizeTableRowDTO := _SizeTableRowDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSizeTableRowDTO)
+	err = json.Unmarshal(data, &varSizeTableRowDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SizeTableRowDTO(varSizeTableRowDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "values")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

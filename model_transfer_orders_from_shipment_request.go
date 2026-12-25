@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &TransferOrdersFromShipmentRequest{}
 // TransferOrdersFromShipmentRequest Запрос переноса заказов из отгрузки.
 type TransferOrdersFromShipmentRequest struct {
 	// Список заказов, которые вы не успеваете подготовить.
-	OrderIds []int64 `json:"orderIds"`
+	OrderIds             []int64 `json:"orderIds"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _TransferOrdersFromShipmentRequest TransferOrdersFromShipmentRequest
@@ -80,6 +80,11 @@ func (o TransferOrdersFromShipmentRequest) MarshalJSON() ([]byte, error) {
 func (o TransferOrdersFromShipmentRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["orderIds"] = o.OrderIds
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *TransferOrdersFromShipmentRequest) UnmarshalJSON(data []byte) (err erro
 
 	varTransferOrdersFromShipmentRequest := _TransferOrdersFromShipmentRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varTransferOrdersFromShipmentRequest)
+	err = json.Unmarshal(data, &varTransferOrdersFromShipmentRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = TransferOrdersFromShipmentRequest(varTransferOrdersFromShipmentRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "orderIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

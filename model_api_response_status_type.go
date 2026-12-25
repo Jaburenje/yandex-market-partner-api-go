@@ -20,14 +20,16 @@ type ApiResponseStatusType string
 
 // List of ApiResponseStatusType
 const (
-	APIRESPONSESTATUSTYPE_OK    ApiResponseStatusType = "OK"
-	APIRESPONSESTATUSTYPE_ERROR ApiResponseStatusType = "ERROR"
+	APIRESPONSESTATUSTYPE_OK                       ApiResponseStatusType = "OK"
+	APIRESPONSESTATUSTYPE_ERROR                    ApiResponseStatusType = "ERROR"
+	APIRESPONSESTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API ApiResponseStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of ApiResponseStatusType enum
 var AllowedApiResponseStatusTypeEnumValues = []ApiResponseStatusType{
 	"OK",
 	"ERROR",
+	"unknown_default_open_api",
 }
 
 func (v *ApiResponseStatusType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *ApiResponseStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ApiResponseStatusType", value)
+	*v = APIRESPONSESTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewApiResponseStatusTypeFromValue returns a pointer to a valid ApiResponseStatusType

@@ -28,8 +28,11 @@ type GetWarehouseStocksRequest struct {
 	// Фильтр по нахождению в архиве.  Передайте `true`, чтобы получить информацию об остатках товаров, которые находятся в архиве. Если фильтр не заполнен или передано `false`, в ответе возвращается информация о товарах, которые не находятся в архиве.
 	Archived *bool `json:"archived,omitempty"`
 	// Фильтр по вашим SKU товаров.  Возвращается информация об остатках всех переданных SKU, включая товары в архиве.  {% note warning \"Такой список возвращается только целиком\" %}  Если вы запрашиваете информацию по конкретным SKU, не заполняйте:  * `pageToken` * `limit` * `archived` * `stocksOnWarehouse`  {% endnote %}
-	OfferIds []string `json:"offerIds,omitempty"`
+	OfferIds             []string `json:"offerIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetWarehouseStocksRequest GetWarehouseStocksRequest
 
 // NewGetWarehouseStocksRequest instantiates a new GetWarehouseStocksRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -238,7 +241,37 @@ func (o GetWarehouseStocksRequest) ToMap() (map[string]interface{}, error) {
 	if o.OfferIds != nil {
 		toSerialize["offerIds"] = o.OfferIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetWarehouseStocksRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetWarehouseStocksRequest := _GetWarehouseStocksRequest{}
+
+	err = json.Unmarshal(data, &varGetWarehouseStocksRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetWarehouseStocksRequest(varGetWarehouseStocksRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "stocksWarehouseId")
+		delete(additionalProperties, "hasStocks")
+		delete(additionalProperties, "withTurnover")
+		delete(additionalProperties, "archived")
+		delete(additionalProperties, "offerIds")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetWarehouseStocksRequest struct {

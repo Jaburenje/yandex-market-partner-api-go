@@ -19,8 +19,11 @@ var _ MappedNullable = &BusinessOrderServicesDTO{}
 
 // BusinessOrderServicesDTO Услуги, добавленные в заказ.
 type BusinessOrderServicesDTO struct {
-	LiftType *OrderLiftType `json:"liftType,omitempty"`
+	LiftType             *OrderLiftType `json:"liftType,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _BusinessOrderServicesDTO BusinessOrderServicesDTO
 
 // NewBusinessOrderServicesDTO instantiates a new BusinessOrderServicesDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o BusinessOrderServicesDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.LiftType) {
 		toSerialize["liftType"] = o.LiftType
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *BusinessOrderServicesDTO) UnmarshalJSON(data []byte) (err error) {
+	varBusinessOrderServicesDTO := _BusinessOrderServicesDTO{}
+
+	err = json.Unmarshal(data, &varBusinessOrderServicesDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = BusinessOrderServicesDTO(varBusinessOrderServicesDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "liftType")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableBusinessOrderServicesDTO struct {

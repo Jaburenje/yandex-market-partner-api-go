@@ -20,9 +20,12 @@ var _ MappedNullable = &CategoryErrorDTO{}
 // CategoryErrorDTO Текст ошибки.
 type CategoryErrorDTO struct {
 	// Идентификатор категории.
-	CategoryId *int64             `json:"categoryId,omitempty"`
-	Type       *CategoryErrorType `json:"type,omitempty"`
+	CategoryId           *int64             `json:"categoryId,omitempty"`
+	Type                 *CategoryErrorType `json:"type,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CategoryErrorDTO CategoryErrorDTO
 
 // NewCategoryErrorDTO instantiates a new CategoryErrorDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o CategoryErrorDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CategoryErrorDTO) UnmarshalJSON(data []byte) (err error) {
+	varCategoryErrorDTO := _CategoryErrorDTO{}
+
+	err = json.Unmarshal(data, &varCategoryErrorDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CategoryErrorDTO(varCategoryErrorDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "categoryId")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCategoryErrorDTO struct {

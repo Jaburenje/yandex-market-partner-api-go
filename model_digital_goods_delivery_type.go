@@ -20,10 +20,11 @@ type DigitalGoodsDeliveryType string
 
 // List of DigitalGoodsDeliveryType
 const (
-	DIGITALGOODSDELIVERYTYPE_EMAIL           DigitalGoodsDeliveryType = "EMAIL"
-	DIGITALGOODSDELIVERYTYPE_ACTIVATION_CODE DigitalGoodsDeliveryType = "ACTIVATION_CODE"
-	DIGITALGOODSDELIVERYTYPE_STEAM_GIFT      DigitalGoodsDeliveryType = "STEAM_GIFT"
-	DIGITALGOODSDELIVERYTYPE_CHAT            DigitalGoodsDeliveryType = "CHAT"
+	DIGITALGOODSDELIVERYTYPE_EMAIL                    DigitalGoodsDeliveryType = "EMAIL"
+	DIGITALGOODSDELIVERYTYPE_ACTIVATION_CODE          DigitalGoodsDeliveryType = "ACTIVATION_CODE"
+	DIGITALGOODSDELIVERYTYPE_STEAM_GIFT               DigitalGoodsDeliveryType = "STEAM_GIFT"
+	DIGITALGOODSDELIVERYTYPE_CHAT                     DigitalGoodsDeliveryType = "CHAT"
+	DIGITALGOODSDELIVERYTYPE_UNKNOWN_DEFAULT_OPEN_API DigitalGoodsDeliveryType = "unknown_default_open_api"
 )
 
 // All allowed values of DigitalGoodsDeliveryType enum
@@ -32,6 +33,7 @@ var AllowedDigitalGoodsDeliveryTypeEnumValues = []DigitalGoodsDeliveryType{
 	"ACTIVATION_CODE",
 	"STEAM_GIFT",
 	"CHAT",
+	"unknown_default_open_api",
 }
 
 func (v *DigitalGoodsDeliveryType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *DigitalGoodsDeliveryType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid DigitalGoodsDeliveryType", value)
+	*v = DIGITALGOODSDELIVERYTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewDigitalGoodsDeliveryTypeFromValue returns a pointer to a valid DigitalGoodsDeliveryType

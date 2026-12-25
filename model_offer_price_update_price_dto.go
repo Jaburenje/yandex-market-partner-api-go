@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -29,7 +28,8 @@ type OfferPriceUpdatePriceDTO struct {
 	// Минимальная цена товара для попадания в акцию «Бестселлеры Маркета». Подробнее об этом способе участия читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/ru/marketing/promos/market/bestsellers#minimum).  При передаче цены ориентируйтесь на значение параметра `maxPromoPrice` (максимально возможная цена для участия в акции) в методе [POST v2/businesses/{businessId}/promos/offers](../../reference/promos/getPromoOffers.md).  Товар не попадет в акцию с помощью этого способа, если:  * Не передать этот параметр. Удалится значение, которое вы указали ранее. * В методе [POST v2/businesses/{businessId}/offer-prices](../../reference/prices/getDefaultPrices.md) для этого товара возвращается параметр `excludedFromBestsellers` со значением `true`.    Но товар по-прежнему сможет попасть в акцию через [автоматическое участие](*auto) или [ручное добавление](*updatePromoOffers).
 	MinimumForBestseller *float32 `json:"minimumForBestseller,omitempty"`
 	// Идентификатор НДС, применяемый для товара:  * `2` — НДС 10%. Например, используется при реализации отдельных продовольственных и медицинских товаров. * `5` — НДС 0%. Например, используется при продаже товаров, вывезенных в таможенной процедуре экспорта, или при оказании услуг по международной перевозке товаров. * `6` — НДС не облагается, используется только для отдельных видов услуг. * `7` — НДС 20%. Основной НДС с 2019 года до 1 января 2026 года. При передаче автоматически заменяется на НДС 22% (14). С 1 июля 2026 года значение будет больше недоступно для передачи. * `10` — НДС 5%. НДС для упрощенной системы налогообложения (УСН). * `11` — НДС 7%. НДС для упрощенной системы налогообложения (УСН). * `14` — НДС 22%. Основной НДС с 1 января 2026 года.  Если параметр не указан, используется НДС, установленный в кабинете.  **Для продавцов :no-translate[Market Yandex Go]** недоступна передача и получение НДС.
-	Vat *int32 `json:"vat,omitempty"`
+	Vat                  *int32 `json:"vat,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OfferPriceUpdatePriceDTO OfferPriceUpdatePriceDTO
@@ -218,6 +218,11 @@ func (o OfferPriceUpdatePriceDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Vat) {
 		toSerialize["vat"] = o.Vat
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -246,15 +251,24 @@ func (o *OfferPriceUpdatePriceDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOfferPriceUpdatePriceDTO := _OfferPriceUpdatePriceDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOfferPriceUpdatePriceDTO)
+	err = json.Unmarshal(data, &varOfferPriceUpdatePriceDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OfferPriceUpdatePriceDTO(varOfferPriceUpdatePriceDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "currencyId")
+		delete(additionalProperties, "discountBase")
+		delete(additionalProperties, "minimumForBestseller")
+		delete(additionalProperties, "vat")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

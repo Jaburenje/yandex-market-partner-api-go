@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &UpdateOfferPricesRequest{}
 // UpdateOfferPricesRequest Запрос на установку общих цен и цен отдельных магазинов.  Ограничения на цену и магазин проверяются для каждого элемента независимо. Ошибки этих полей не отменяют весь запрос.
 type UpdateOfferPricesRequest struct {
 	// Список изменений цен. Один элемент изменяет общую цену товара или его собственную цену в одном магазине.  Для одного `offerId` можно передать разные `campaignId` и общую цену без `campaignId`. Если одна пара «товар и цель обновления» повторяется, все ее вхождения отклоняются с кодом `DUPLICATE_OFFER`. Элементы с другими целями обрабатываются независимо.
-	Offers []OfferPriceUpdateDTO `json:"offers"`
+	Offers               []OfferPriceUpdateDTO `json:"offers"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateOfferPricesRequest UpdateOfferPricesRequest
@@ -80,6 +80,11 @@ func (o UpdateOfferPricesRequest) MarshalJSON() ([]byte, error) {
 func (o UpdateOfferPricesRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["offers"] = o.Offers
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *UpdateOfferPricesRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateOfferPricesRequest := _UpdateOfferPricesRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateOfferPricesRequest)
+	err = json.Unmarshal(data, &varUpdateOfferPricesRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateOfferPricesRequest(varUpdateOfferPricesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offers")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

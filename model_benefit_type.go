@@ -20,13 +20,14 @@ type BenefitType string
 
 // List of BenefitType
 const (
-	BENEFITTYPE_BESTS              BenefitType = "BESTS"
-	BENEFITTYPE_SPLIT_0_0_4        BenefitType = "SPLIT_0_0_4"
-	BENEFITTYPE_SPLIT_0_0_6        BenefitType = "SPLIT_0_0_6"
-	BENEFITTYPE_SPLIT_0_0_12       BenefitType = "SPLIT_0_0_12"
-	BENEFITTYPE_MARKET_SUBSIDY_1_4 BenefitType = "MARKET_SUBSIDY_1_4"
-	BENEFITTYPE_MARKET_SUBSIDY_5_9 BenefitType = "MARKET_SUBSIDY_5_9"
-	BENEFITTYPE_MARKET_SUBSIDY_10  BenefitType = "MARKET_SUBSIDY_10"
+	BENEFITTYPE_BESTS                    BenefitType = "BESTS"
+	BENEFITTYPE_SPLIT_0_0_4              BenefitType = "SPLIT_0_0_4"
+	BENEFITTYPE_SPLIT_0_0_6              BenefitType = "SPLIT_0_0_6"
+	BENEFITTYPE_SPLIT_0_0_12             BenefitType = "SPLIT_0_0_12"
+	BENEFITTYPE_MARKET_SUBSIDY_1_4       BenefitType = "MARKET_SUBSIDY_1_4"
+	BENEFITTYPE_MARKET_SUBSIDY_5_9       BenefitType = "MARKET_SUBSIDY_5_9"
+	BENEFITTYPE_MARKET_SUBSIDY_10        BenefitType = "MARKET_SUBSIDY_10"
+	BENEFITTYPE_UNKNOWN_DEFAULT_OPEN_API BenefitType = "unknown_default_open_api"
 )
 
 // All allowed values of BenefitType enum
@@ -38,6 +39,7 @@ var AllowedBenefitTypeEnumValues = []BenefitType{
 	"MARKET_SUBSIDY_1_4",
 	"MARKET_SUBSIDY_5_9",
 	"MARKET_SUBSIDY_10",
+	"unknown_default_open_api",
 }
 
 func (v *BenefitType) UnmarshalJSON(src []byte) error {
@@ -54,7 +56,8 @@ func (v *BenefitType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid BenefitType", value)
+	*v = BENEFITTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewBenefitTypeFromValue returns a pointer to a valid BenefitType

@@ -20,14 +20,16 @@ type AddOffersToArchiveErrorType string
 
 // List of AddOffersToArchiveErrorType
 const (
-	ADDOFFERSTOARCHIVEERRORTYPE_OFFER_HAS_STOCKS AddOffersToArchiveErrorType = "OFFER_HAS_STOCKS"
-	ADDOFFERSTOARCHIVEERRORTYPE_UNKNOWN          AddOffersToArchiveErrorType = "UNKNOWN"
+	ADDOFFERSTOARCHIVEERRORTYPE_OFFER_HAS_STOCKS         AddOffersToArchiveErrorType = "OFFER_HAS_STOCKS"
+	ADDOFFERSTOARCHIVEERRORTYPE_UNKNOWN                  AddOffersToArchiveErrorType = "UNKNOWN"
+	ADDOFFERSTOARCHIVEERRORTYPE_UNKNOWN_DEFAULT_OPEN_API AddOffersToArchiveErrorType = "unknown_default_open_api"
 )
 
 // All allowed values of AddOffersToArchiveErrorType enum
 var AllowedAddOffersToArchiveErrorTypeEnumValues = []AddOffersToArchiveErrorType{
 	"OFFER_HAS_STOCKS",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *AddOffersToArchiveErrorType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *AddOffersToArchiveErrorType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid AddOffersToArchiveErrorType", value)
+	*v = ADDOFFERSTOARCHIVEERRORTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewAddOffersToArchiveErrorTypeFromValue returns a pointer to a valid AddOffersToArchiveErrorType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,7 +24,8 @@ type GenerateClosureDocumentsRequest struct {
 	CampaignId  int64                          `json:"campaignId"`
 	MonthOfYear ClosureDocumentsMonthOfYearDTO `json:"monthOfYear"`
 	// Типы договоров, по которым нужны закрывающие документы.  Если их не указать, вернется архив с документами по всем найденным договорам.
-	ContractTypes []ClosureDocumentsContractType `json:"contractTypes,omitempty"`
+	ContractTypes        []ClosureDocumentsContractType `json:"contractTypes,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateClosureDocumentsRequest GenerateClosureDocumentsRequest
@@ -145,6 +145,11 @@ func (o GenerateClosureDocumentsRequest) ToMap() (map[string]interface{}, error)
 	if o.ContractTypes != nil {
 		toSerialize["contractTypes"] = o.ContractTypes
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -173,15 +178,22 @@ func (o *GenerateClosureDocumentsRequest) UnmarshalJSON(data []byte) (err error)
 
 	varGenerateClosureDocumentsRequest := _GenerateClosureDocumentsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateClosureDocumentsRequest)
+	err = json.Unmarshal(data, &varGenerateClosureDocumentsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateClosureDocumentsRequest(varGenerateClosureDocumentsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "monthOfYear")
+		delete(additionalProperties, "contractTypes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

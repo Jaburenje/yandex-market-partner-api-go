@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type GenerateGoodsTurnoverRequest struct {
 	// Идентификатор кампании (магазина) — технический идентификатор, который представляет ваш магазин в системе Яндекс Маркета при работе через API. Он однозначно связывается с вашим магазином, но предназначен только для автоматизированного взаимодействия.  Его можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете. Нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:  * блок **Идентификатор кампании**; * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не путайте его с: - идентификатором магазина, который отображается в личном кабинете продавца; - рекламными кампаниями.
 	CampaignId int64 `json:"campaignId"`
 	// Дата, за которую нужно рассчитать оборачиваемость. Если параметр не указан, используется текущая дата.  Формат даты: `ГГГГ-ММ-ДД`.
-	Date *string `json:"date,omitempty"`
+	Date                 *string `json:"date,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateGoodsTurnoverRequest GenerateGoodsTurnoverRequest
@@ -117,6 +117,11 @@ func (o GenerateGoodsTurnoverRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Date) {
 		toSerialize["date"] = o.Date
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -144,15 +149,21 @@ func (o *GenerateGoodsTurnoverRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGenerateGoodsTurnoverRequest := _GenerateGoodsTurnoverRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateGoodsTurnoverRequest)
+	err = json.Unmarshal(data, &varGenerateGoodsTurnoverRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateGoodsTurnoverRequest(varGenerateGoodsTurnoverRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "date")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &CreatedReturnDTO{}
 // CreatedReturnDTO Информация о созданном возврате.
 type CreatedReturnDTO struct {
 	// Идентификатор возврата.
-	Id int64 `json:"id"`
+	Id                   int64 `json:"id"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreatedReturnDTO CreatedReturnDTO
@@ -80,6 +80,11 @@ func (o CreatedReturnDTO) MarshalJSON() ([]byte, error) {
 func (o CreatedReturnDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *CreatedReturnDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCreatedReturnDTO := _CreatedReturnDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreatedReturnDTO)
+	err = json.Unmarshal(data, &varCreatedReturnDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreatedReturnDTO(varCreatedReturnDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

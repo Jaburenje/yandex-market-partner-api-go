@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &DeleteGoodsFeedbackCommentRequest{}
 // DeleteGoodsFeedbackCommentRequest Фильтр запроса отзывов по бизнесу.
 type DeleteGoodsFeedbackCommentRequest struct {
 	// Идентификатор комментария к отзыву.
-	Id int64 `json:"id"`
+	Id                   int64 `json:"id"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeleteGoodsFeedbackCommentRequest DeleteGoodsFeedbackCommentRequest
@@ -80,6 +80,11 @@ func (o DeleteGoodsFeedbackCommentRequest) MarshalJSON() ([]byte, error) {
 func (o DeleteGoodsFeedbackCommentRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *DeleteGoodsFeedbackCommentRequest) UnmarshalJSON(data []byte) (err erro
 
 	varDeleteGoodsFeedbackCommentRequest := _DeleteGoodsFeedbackCommentRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeleteGoodsFeedbackCommentRequest)
+	err = json.Unmarshal(data, &varDeleteGoodsFeedbackCommentRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeleteGoodsFeedbackCommentRequest(varDeleteGoodsFeedbackCommentRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

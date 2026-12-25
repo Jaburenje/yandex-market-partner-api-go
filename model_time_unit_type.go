@@ -20,11 +20,12 @@ type TimeUnitType string
 
 // List of TimeUnitType
 const (
-	TIMEUNITTYPE_HOUR  TimeUnitType = "HOUR"
-	TIMEUNITTYPE_DAY   TimeUnitType = "DAY"
-	TIMEUNITTYPE_WEEK  TimeUnitType = "WEEK"
-	TIMEUNITTYPE_MONTH TimeUnitType = "MONTH"
-	TIMEUNITTYPE_YEAR  TimeUnitType = "YEAR"
+	TIMEUNITTYPE_HOUR                     TimeUnitType = "HOUR"
+	TIMEUNITTYPE_DAY                      TimeUnitType = "DAY"
+	TIMEUNITTYPE_WEEK                     TimeUnitType = "WEEK"
+	TIMEUNITTYPE_MONTH                    TimeUnitType = "MONTH"
+	TIMEUNITTYPE_YEAR                     TimeUnitType = "YEAR"
+	TIMEUNITTYPE_UNKNOWN_DEFAULT_OPEN_API TimeUnitType = "unknown_default_open_api"
 )
 
 // All allowed values of TimeUnitType enum
@@ -34,6 +35,7 @@ var AllowedTimeUnitTypeEnumValues = []TimeUnitType{
 	"WEEK",
 	"MONTH",
 	"YEAR",
+	"unknown_default_open_api",
 }
 
 func (v *TimeUnitType) UnmarshalJSON(src []byte) error {
@@ -50,7 +52,8 @@ func (v *TimeUnitType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid TimeUnitType", value)
+	*v = TIMEUNITTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewTimeUnitTypeFromValue returns a pointer to a valid TimeUnitType

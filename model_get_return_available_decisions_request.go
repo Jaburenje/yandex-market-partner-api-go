@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type GetReturnAvailableDecisionsRequest struct {
 	// Идентификатор кампании (магазина) — технический идентификатор, который представляет ваш магазин в системе Яндекс Маркета при работе через API. Он однозначно связывается с вашим магазином, но предназначен только для автоматизированного взаимодействия.  Его можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете. Нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:  * блок **Идентификатор кампании**; * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не путайте его с: - идентификатором магазина, который отображается в личном кабинете продавца; - рекламными кампаниями.
 	CampaignId int64 `json:"campaignId"`
 	// Идентификатор невыкупа или возврата.
-	ReturnId int64 `json:"returnId"`
+	ReturnId             int64 `json:"returnId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetReturnAvailableDecisionsRequest GetReturnAvailableDecisionsRequest
@@ -108,6 +108,11 @@ func (o GetReturnAvailableDecisionsRequest) ToMap() (map[string]interface{}, err
 	toSerialize := map[string]interface{}{}
 	toSerialize["campaignId"] = o.CampaignId
 	toSerialize["returnId"] = o.ReturnId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *GetReturnAvailableDecisionsRequest) UnmarshalJSON(data []byte) (err err
 
 	varGetReturnAvailableDecisionsRequest := _GetReturnAvailableDecisionsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetReturnAvailableDecisionsRequest)
+	err = json.Unmarshal(data, &varGetReturnAvailableDecisionsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetReturnAvailableDecisionsRequest(varGetReturnAvailableDecisionsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "returnId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

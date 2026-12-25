@@ -20,16 +20,17 @@ type CalculatedTariffType string
 
 // List of CalculatedTariffType
 const (
-	CALCULATEDTARIFFTYPE_AGENCY_COMMISSION      CalculatedTariffType = "AGENCY_COMMISSION"
-	CALCULATEDTARIFFTYPE_PAYMENT_TRANSFER       CalculatedTariffType = "PAYMENT_TRANSFER"
-	CALCULATEDTARIFFTYPE_FEE                    CalculatedTariffType = "FEE"
-	CALCULATEDTARIFFTYPE_DELIVERY_TO_CUSTOMER   CalculatedTariffType = "DELIVERY_TO_CUSTOMER"
-	CALCULATEDTARIFFTYPE_CROSSREGIONAL_DELIVERY CalculatedTariffType = "CROSSREGIONAL_DELIVERY"
-	CALCULATEDTARIFFTYPE_EXPRESS_DELIVERY       CalculatedTariffType = "EXPRESS_DELIVERY"
-	CALCULATEDTARIFFTYPE_SORTING                CalculatedTariffType = "SORTING"
-	CALCULATEDTARIFFTYPE_ORDER_ASSEMBLY         CalculatedTariffType = "ORDER_ASSEMBLY"
-	CALCULATEDTARIFFTYPE_MIDDLE_MILE            CalculatedTariffType = "MIDDLE_MILE"
-	CALCULATEDTARIFFTYPE_ITEM_BOOKING           CalculatedTariffType = "ITEM_BOOKING"
+	CALCULATEDTARIFFTYPE_AGENCY_COMMISSION        CalculatedTariffType = "AGENCY_COMMISSION"
+	CALCULATEDTARIFFTYPE_PAYMENT_TRANSFER         CalculatedTariffType = "PAYMENT_TRANSFER"
+	CALCULATEDTARIFFTYPE_FEE                      CalculatedTariffType = "FEE"
+	CALCULATEDTARIFFTYPE_DELIVERY_TO_CUSTOMER     CalculatedTariffType = "DELIVERY_TO_CUSTOMER"
+	CALCULATEDTARIFFTYPE_CROSSREGIONAL_DELIVERY   CalculatedTariffType = "CROSSREGIONAL_DELIVERY"
+	CALCULATEDTARIFFTYPE_EXPRESS_DELIVERY         CalculatedTariffType = "EXPRESS_DELIVERY"
+	CALCULATEDTARIFFTYPE_SORTING                  CalculatedTariffType = "SORTING"
+	CALCULATEDTARIFFTYPE_ORDER_ASSEMBLY           CalculatedTariffType = "ORDER_ASSEMBLY"
+	CALCULATEDTARIFFTYPE_MIDDLE_MILE              CalculatedTariffType = "MIDDLE_MILE"
+	CALCULATEDTARIFFTYPE_ITEM_BOOKING             CalculatedTariffType = "ITEM_BOOKING"
+	CALCULATEDTARIFFTYPE_UNKNOWN_DEFAULT_OPEN_API CalculatedTariffType = "unknown_default_open_api"
 )
 
 // All allowed values of CalculatedTariffType enum
@@ -44,6 +45,7 @@ var AllowedCalculatedTariffTypeEnumValues = []CalculatedTariffType{
 	"ORDER_ASSEMBLY",
 	"MIDDLE_MILE",
 	"ITEM_BOOKING",
+	"unknown_default_open_api",
 }
 
 func (v *CalculatedTariffType) UnmarshalJSON(src []byte) error {
@@ -60,7 +62,8 @@ func (v *CalculatedTariffType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid CalculatedTariffType", value)
+	*v = CALCULATEDTARIFFTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewCalculatedTariffTypeFromValue returns a pointer to a valid CalculatedTariffType

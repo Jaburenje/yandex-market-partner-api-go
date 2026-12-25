@@ -20,14 +20,16 @@ type ShipmentType string
 
 // List of ShipmentType
 const (
-	SHIPMENTTYPE_IMPORT   ShipmentType = "IMPORT"
-	SHIPMENTTYPE_WITHDRAW ShipmentType = "WITHDRAW"
+	SHIPMENTTYPE_IMPORT                   ShipmentType = "IMPORT"
+	SHIPMENTTYPE_WITHDRAW                 ShipmentType = "WITHDRAW"
+	SHIPMENTTYPE_UNKNOWN_DEFAULT_OPEN_API ShipmentType = "unknown_default_open_api"
 )
 
 // All allowed values of ShipmentType enum
 var AllowedShipmentTypeEnumValues = []ShipmentType{
 	"IMPORT",
 	"WITHDRAW",
+	"unknown_default_open_api",
 }
 
 func (v *ShipmentType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *ShipmentType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ShipmentType", value)
+	*v = SHIPMENTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewShipmentTypeFromValue returns a pointer to a valid ShipmentType

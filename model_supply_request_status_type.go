@@ -39,6 +39,7 @@ const (
 	SUPPLYREQUESTSTATUSTYPE_READY_TO_WITHDRAW              SupplyRequestStatusType = "READY_TO_WITHDRAW"
 	SUPPLYREQUESTSTATUSTYPE_NEED_PREPARATION               SupplyRequestStatusType = "NEED_PREPARATION"
 	SUPPLYREQUESTSTATUSTYPE_WAREHOUSE_SIGNED_ACT           SupplyRequestStatusType = "WAREHOUSE_SIGNED_ACT"
+	SUPPLYREQUESTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API       SupplyRequestStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of SupplyRequestStatusType enum
@@ -62,6 +63,7 @@ var AllowedSupplyRequestStatusTypeEnumValues = []SupplyRequestStatusType{
 	"READY_TO_WITHDRAW",
 	"NEED_PREPARATION",
 	"WAREHOUSE_SIGNED_ACT",
+	"unknown_default_open_api",
 }
 
 func (v *SupplyRequestStatusType) UnmarshalJSON(src []byte) error {
@@ -78,7 +80,8 @@ func (v *SupplyRequestStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid SupplyRequestStatusType", value)
+	*v = SUPPLYREQUESTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewSupplyRequestStatusTypeFromValue returns a pointer to a valid SupplyRequestStatusType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,7 +24,8 @@ type BaseCampaignOfferDTO struct {
 	OfferId string `json:"offerId" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
 	// {% note warning \"Параметр устарел и будет отключен 19.10.2026.\" %}  Вместо него используйте методы скрытия товаров с витрины  * [GET v2/campaigns/{campaignId}/hidden-offers](../../reference/hidden-offers/getHiddenOffers.md) — просмотр скрытых товаров; * [POST v2/campaigns/{campaignId}/hidden-offers](../../reference/hidden-offers/addHiddenOffers.md) — скрытие товаров; * [POST v2/campaigns/{campaignId}/hidden-offers/delete](../../reference/hidden-offers/deleteHiddenOffers.md) — возобновление показа.  {% endnote %}  Есть ли товар в продаже.
 	// Deprecated
-	Available *bool `json:"available,omitempty"`
+	Available            *bool `json:"available,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BaseCampaignOfferDTO BaseCampaignOfferDTO
@@ -121,6 +121,11 @@ func (o BaseCampaignOfferDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Available) {
 		toSerialize["available"] = o.Available
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -148,15 +153,21 @@ func (o *BaseCampaignOfferDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varBaseCampaignOfferDTO := _BaseCampaignOfferDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBaseCampaignOfferDTO)
+	err = json.Unmarshal(data, &varBaseCampaignOfferDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BaseCampaignOfferDTO(varBaseCampaignOfferDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "available")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

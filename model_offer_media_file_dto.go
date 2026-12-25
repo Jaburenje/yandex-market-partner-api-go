@@ -22,9 +22,12 @@ type OfferMediaFileDTO struct {
 	Url       *string `json:"url,omitempty"`
 	MarketUrl *string `json:"marketUrl,omitempty"`
 	// Название медиафайла.
-	Title       *string                   `json:"title,omitempty"`
-	UploadState *MediaFileUploadStateType `json:"uploadState,omitempty"`
+	Title                *string                   `json:"title,omitempty"`
+	UploadState          *MediaFileUploadStateType `json:"uploadState,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OfferMediaFileDTO OfferMediaFileDTO
 
 // NewOfferMediaFileDTO instantiates a new OfferMediaFileDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -193,7 +196,36 @@ func (o OfferMediaFileDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UploadState) {
 		toSerialize["uploadState"] = o.UploadState
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OfferMediaFileDTO) UnmarshalJSON(data []byte) (err error) {
+	varOfferMediaFileDTO := _OfferMediaFileDTO{}
+
+	err = json.Unmarshal(data, &varOfferMediaFileDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OfferMediaFileDTO(varOfferMediaFileDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "marketUrl")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "uploadState")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOfferMediaFileDTO struct {

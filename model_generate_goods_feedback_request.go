@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GenerateGoodsFeedbackRequest{}
 // GenerateGoodsFeedbackRequest Данные, необходимые для генерации отчета.
 type GenerateGoodsFeedbackRequest struct {
 	// Идентификатор кабинета. {% if audience == \"partner\" %}Чтобы его узнать, воспользуйтесь запросом [GET v2/campaigns](../../reference/campaigns/getCampaigns.md).  ℹ️ [Что такое кабинет и магазин на Маркете](https://yandex.ru/support/marketplace/account/introduction.html) {% endif %}
-	BusinessId int64 `json:"businessId"`
+	BusinessId           int64 `json:"businessId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateGoodsFeedbackRequest GenerateGoodsFeedbackRequest
@@ -80,6 +80,11 @@ func (o GenerateGoodsFeedbackRequest) MarshalJSON() ([]byte, error) {
 func (o GenerateGoodsFeedbackRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["businessId"] = o.BusinessId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GenerateGoodsFeedbackRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGenerateGoodsFeedbackRequest := _GenerateGoodsFeedbackRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateGoodsFeedbackRequest)
+	err = json.Unmarshal(data, &varGenerateGoodsFeedbackRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateGoodsFeedbackRequest(varGenerateGoodsFeedbackRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "businessId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

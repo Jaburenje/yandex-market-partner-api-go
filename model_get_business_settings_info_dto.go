@@ -23,8 +23,11 @@ type GetBusinessSettingsInfoDTO struct {
 	Settings          *BusinessSettingsDTO           `json:"settings,omitempty"`
 	SubscriptionLevel *BusinessSubscriptionLevelType `json:"subscriptionLevel,omitempty"`
 	// Свойства кабинета.
-	Traits []BusinessTraitType `json:"traits,omitempty"`
+	Traits               []BusinessTraitType `json:"traits,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetBusinessSettingsInfoDTO GetBusinessSettingsInfoDTO
 
 // NewGetBusinessSettingsInfoDTO instantiates a new GetBusinessSettingsInfoDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -194,7 +197,36 @@ func (o GetBusinessSettingsInfoDTO) ToMap() (map[string]interface{}, error) {
 	if o.Traits != nil {
 		toSerialize["traits"] = o.Traits
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetBusinessSettingsInfoDTO) UnmarshalJSON(data []byte) (err error) {
+	varGetBusinessSettingsInfoDTO := _GetBusinessSettingsInfoDTO{}
+
+	err = json.Unmarshal(data, &varGetBusinessSettingsInfoDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetBusinessSettingsInfoDTO(varGetBusinessSettingsInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "info")
+		delete(additionalProperties, "settings")
+		delete(additionalProperties, "subscriptionLevel")
+		delete(additionalProperties, "traits")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetBusinessSettingsInfoDTO struct {

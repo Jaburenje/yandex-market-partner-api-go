@@ -29,6 +29,7 @@ const (
 	RETURNREQUESTDECISIONTYPE_DECLINE_REFUND                  ReturnRequestDecisionType = "DECLINE_REFUND"
 	RETURNREQUESTDECISIONTYPE_PARTIAL_MONEY_REFUND            ReturnRequestDecisionType = "PARTIAL_MONEY_REFUND"
 	RETURNREQUESTDECISIONTYPE_OTHER_DECISION                  ReturnRequestDecisionType = "OTHER_DECISION"
+	RETURNREQUESTDECISIONTYPE_UNKNOWN_DEFAULT_OPEN_API        ReturnRequestDecisionType = "unknown_default_open_api"
 )
 
 // All allowed values of ReturnRequestDecisionType enum
@@ -42,6 +43,7 @@ var AllowedReturnRequestDecisionTypeEnumValues = []ReturnRequestDecisionType{
 	"DECLINE_REFUND",
 	"PARTIAL_MONEY_REFUND",
 	"OTHER_DECISION",
+	"unknown_default_open_api",
 }
 
 func (v *ReturnRequestDecisionType) UnmarshalJSON(src []byte) error {
@@ -58,7 +60,8 @@ func (v *ReturnRequestDecisionType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ReturnRequestDecisionType", value)
+	*v = RETURNREQUESTDECISIONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewReturnRequestDecisionTypeFromValue returns a pointer to a valid ReturnRequestDecisionType

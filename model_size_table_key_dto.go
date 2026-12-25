@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type SizeTableKeyDTO struct {
 	// Идентификатор бренда на Маркете. Возвращается только для таблиц бренда.
 	VendorId *int64 `json:"vendorId,omitempty"`
 	// Идентификатор пола на Маркете.
-	GenderId *int64 `json:"genderId,omitempty"`
+	GenderId             *int64 `json:"genderId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SizeTableKeyDTO SizeTableKeyDTO
@@ -154,6 +154,11 @@ func (o SizeTableKeyDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.GenderId) {
 		toSerialize["genderId"] = o.GenderId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -181,15 +186,22 @@ func (o *SizeTableKeyDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSizeTableKeyDTO := _SizeTableKeyDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSizeTableKeyDTO)
+	err = json.Unmarshal(data, &varSizeTableKeyDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SizeTableKeyDTO(varSizeTableKeyDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "categoryId")
+		delete(additionalProperties, "vendorId")
+		delete(additionalProperties, "genderId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

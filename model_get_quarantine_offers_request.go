@@ -28,8 +28,11 @@ type GetQuarantineOffersRequest struct {
 	// Фильтр по брендам.
 	VendorNames []string `json:"vendorNames,omitempty"`
 	// Фильтр по тегам.
-	Tags []string `json:"tags,omitempty"`
+	Tags                 []string `json:"tags,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetQuarantineOffersRequest GetQuarantineOffersRequest
 
 // NewGetQuarantineOffersRequest instantiates a new GetQuarantineOffersRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -238,7 +241,37 @@ func (o GetQuarantineOffersRequest) ToMap() (map[string]interface{}, error) {
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetQuarantineOffersRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetQuarantineOffersRequest := _GetQuarantineOffersRequest{}
+
+	err = json.Unmarshal(data, &varGetQuarantineOffersRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetQuarantineOffersRequest(varGetQuarantineOffersRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerIds")
+		delete(additionalProperties, "cardStatuses")
+		delete(additionalProperties, "categoryIds")
+		delete(additionalProperties, "vendorNames")
+		delete(additionalProperties, "tags")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetQuarantineOffersRequest struct {

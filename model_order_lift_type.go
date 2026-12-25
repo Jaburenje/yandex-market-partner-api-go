@@ -20,12 +20,13 @@ type OrderLiftType string
 
 // List of OrderLiftType
 const (
-	ORDERLIFTTYPE_NOT_NEEDED     OrderLiftType = "NOT_NEEDED"
-	ORDERLIFTTYPE_MANUAL         OrderLiftType = "MANUAL"
-	ORDERLIFTTYPE_ELEVATOR       OrderLiftType = "ELEVATOR"
-	ORDERLIFTTYPE_CARGO_ELEVATOR OrderLiftType = "CARGO_ELEVATOR"
-	ORDERLIFTTYPE_FREE           OrderLiftType = "FREE"
-	ORDERLIFTTYPE_UNKNOWN        OrderLiftType = "UNKNOWN"
+	ORDERLIFTTYPE_NOT_NEEDED               OrderLiftType = "NOT_NEEDED"
+	ORDERLIFTTYPE_MANUAL                   OrderLiftType = "MANUAL"
+	ORDERLIFTTYPE_ELEVATOR                 OrderLiftType = "ELEVATOR"
+	ORDERLIFTTYPE_CARGO_ELEVATOR           OrderLiftType = "CARGO_ELEVATOR"
+	ORDERLIFTTYPE_FREE                     OrderLiftType = "FREE"
+	ORDERLIFTTYPE_UNKNOWN                  OrderLiftType = "UNKNOWN"
+	ORDERLIFTTYPE_UNKNOWN_DEFAULT_OPEN_API OrderLiftType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderLiftType enum
@@ -36,6 +37,7 @@ var AllowedOrderLiftTypeEnumValues = []OrderLiftType{
 	"CARGO_ELEVATOR",
 	"FREE",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *OrderLiftType) UnmarshalJSON(src []byte) error {
@@ -52,7 +54,8 @@ func (v *OrderLiftType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderLiftType", value)
+	*v = ORDERLIFTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderLiftTypeFromValue returns a pointer to a valid OrderLiftType

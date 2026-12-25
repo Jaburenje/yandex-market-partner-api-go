@@ -19,8 +19,11 @@ var _ MappedNullable = &TaxationInfoDTO{}
 
 // TaxationInfoDTO Информация о налогообложении.
 type TaxationInfoDTO struct {
-	Vat *VatRateType `json:"vat,omitempty"`
+	Vat                  *VatRateType `json:"vat,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _TaxationInfoDTO TaxationInfoDTO
 
 // NewTaxationInfoDTO instantiates a new TaxationInfoDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o TaxationInfoDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Vat) {
 		toSerialize["vat"] = o.Vat
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *TaxationInfoDTO) UnmarshalJSON(data []byte) (err error) {
+	varTaxationInfoDTO := _TaxationInfoDTO{}
+
+	err = json.Unmarshal(data, &varTaxationInfoDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = TaxationInfoDTO(varTaxationInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "vat")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableTaxationInfoDTO struct {

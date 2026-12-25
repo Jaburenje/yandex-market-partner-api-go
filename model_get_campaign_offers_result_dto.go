@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &GetCampaignOffersResultDTO{}
 type GetCampaignOffersResultDTO struct {
 	Paging *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
 	// Страница списка товаров.
-	Offers []GetCampaignOfferDTO `json:"offers"`
+	Offers               []GetCampaignOfferDTO `json:"offers"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetCampaignOffersResultDTO GetCampaignOffersResultDTO
@@ -116,6 +116,11 @@ func (o GetCampaignOffersResultDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["paging"] = o.Paging
 	}
 	toSerialize["offers"] = o.Offers
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *GetCampaignOffersResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetCampaignOffersResultDTO := _GetCampaignOffersResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetCampaignOffersResultDTO)
+	err = json.Unmarshal(data, &varGetCampaignOffersResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetCampaignOffersResultDTO(varGetCampaignOffersResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "paging")
+		delete(additionalProperties, "offers")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

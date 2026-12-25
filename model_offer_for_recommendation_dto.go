@@ -24,8 +24,11 @@ type OfferForRecommendationDTO struct {
 	Price           *BasePriceDTO             `json:"price,omitempty"`
 	Competitiveness *PriceCompetitivenessType `json:"competitiveness,omitempty"`
 	// Количество показов карточки товара за последние 7 дней.
-	Shows *int64 `json:"shows,omitempty"`
+	Shows                *int64 `json:"shows,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OfferForRecommendationDTO OfferForRecommendationDTO
 
 // NewOfferForRecommendationDTO instantiates a new OfferForRecommendationDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -194,7 +197,36 @@ func (o OfferForRecommendationDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Shows) {
 		toSerialize["shows"] = o.Shows
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OfferForRecommendationDTO) UnmarshalJSON(data []byte) (err error) {
+	varOfferForRecommendationDTO := _OfferForRecommendationDTO{}
+
+	err = json.Unmarshal(data, &varOfferForRecommendationDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OfferForRecommendationDTO(varOfferForRecommendationDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "competitiveness")
+		delete(additionalProperties, "shows")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOfferForRecommendationDTO struct {

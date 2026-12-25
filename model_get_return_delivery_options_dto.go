@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,7 +20,8 @@ var _ MappedNullable = &GetReturnDeliveryOptionsDTO{}
 
 // GetReturnDeliveryOptionsDTO Информация о пунктах выдачи, которые могут принять возврат указанных товаров.
 type GetReturnDeliveryOptionsDTO struct {
-	PickupDelivery PickupReturnDeliveryOptionsDTO `json:"pickupDelivery"`
+	PickupDelivery       PickupReturnDeliveryOptionsDTO `json:"pickupDelivery"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetReturnDeliveryOptionsDTO GetReturnDeliveryOptionsDTO
@@ -79,6 +79,11 @@ func (o GetReturnDeliveryOptionsDTO) MarshalJSON() ([]byte, error) {
 func (o GetReturnDeliveryOptionsDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["pickupDelivery"] = o.PickupDelivery
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *GetReturnDeliveryOptionsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetReturnDeliveryOptionsDTO := _GetReturnDeliveryOptionsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetReturnDeliveryOptionsDTO)
+	err = json.Unmarshal(data, &varGetReturnDeliveryOptionsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetReturnDeliveryOptionsDTO(varGetReturnDeliveryOptionsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "pickupDelivery")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

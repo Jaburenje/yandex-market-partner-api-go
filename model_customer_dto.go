@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,7 +27,8 @@ type CustomerDTO struct {
 	// Отчество.
 	MiddleName *string `json:"middleName,omitempty"`
 	// Номер телефона.  Формат: `+<код_страны><код_региона><номер_телефона>`.
-	Phone string `json:"phone" validate:"regexp=^\\+[0-9]+$"`
+	Phone                string `json:"phone" validate:"regexp=^\\+[0-9]+$"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CustomerDTO CustomerDTO
@@ -173,6 +173,11 @@ func (o CustomerDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["middleName"] = o.MiddleName
 	}
 	toSerialize["phone"] = o.Phone
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -202,15 +207,23 @@ func (o *CustomerDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCustomerDTO := _CustomerDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCustomerDTO)
+	err = json.Unmarshal(data, &varCustomerDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CustomerDTO(varCustomerDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "firstName")
+		delete(additionalProperties, "lastName")
+		delete(additionalProperties, "middleName")
+		delete(additionalProperties, "phone")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

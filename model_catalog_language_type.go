@@ -20,14 +20,16 @@ type CatalogLanguageType string
 
 // List of CatalogLanguageType
 const (
-	CATALOGLANGUAGETYPE_RU CatalogLanguageType = "RU"
-	CATALOGLANGUAGETYPE_UZ CatalogLanguageType = "UZ"
+	CATALOGLANGUAGETYPE_RU                       CatalogLanguageType = "RU"
+	CATALOGLANGUAGETYPE_UZ                       CatalogLanguageType = "UZ"
+	CATALOGLANGUAGETYPE_UNKNOWN_DEFAULT_OPEN_API CatalogLanguageType = "unknown_default_open_api"
 )
 
 // All allowed values of CatalogLanguageType enum
 var AllowedCatalogLanguageTypeEnumValues = []CatalogLanguageType{
 	"RU",
 	"UZ",
+	"unknown_default_open_api",
 }
 
 func (v *CatalogLanguageType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *CatalogLanguageType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid CatalogLanguageType", value)
+	*v = CATALOGLANGUAGETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewCatalogLanguageTypeFromValue returns a pointer to a valid CatalogLanguageType

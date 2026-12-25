@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &SetOrderShipmentBoxesResponse{}
 
 // SetOrderShipmentBoxesResponse struct for SetOrderShipmentBoxesResponse
 type SetOrderShipmentBoxesResponse struct {
-	Status ApiResponseStatusType `json:"status"`
-	Result *ShipmentBoxesDTO     `json:"result,omitempty"`
+	Status               ApiResponseStatusType `json:"status"`
+	Result               *ShipmentBoxesDTO     `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SetOrderShipmentBoxesResponse SetOrderShipmentBoxesResponse
@@ -115,6 +115,11 @@ func (o SetOrderShipmentBoxesResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *SetOrderShipmentBoxesResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varSetOrderShipmentBoxesResponse := _SetOrderShipmentBoxesResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSetOrderShipmentBoxesResponse)
+	err = json.Unmarshal(data, &varSetOrderShipmentBoxesResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SetOrderShipmentBoxesResponse(varSetOrderShipmentBoxesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

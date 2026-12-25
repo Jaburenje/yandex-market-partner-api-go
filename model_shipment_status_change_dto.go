@@ -24,8 +24,11 @@ type ShipmentStatusChangeDTO struct {
 	// Описание статуса отгрузки.
 	Description *string `json:"description,omitempty"`
 	// Время последнего изменения статуса отгрузки.  Формат даты: ISO 8601 со смещением относительно UTC.
-	UpdateTime *time.Time `json:"updateTime,omitempty"`
+	UpdateTime           *time.Time `json:"updateTime,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ShipmentStatusChangeDTO ShipmentStatusChangeDTO
 
 // NewShipmentStatusChangeDTO instantiates a new ShipmentStatusChangeDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o ShipmentStatusChangeDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UpdateTime) {
 		toSerialize["updateTime"] = o.UpdateTime
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ShipmentStatusChangeDTO) UnmarshalJSON(data []byte) (err error) {
+	varShipmentStatusChangeDTO := _ShipmentStatusChangeDTO{}
+
+	err = json.Unmarshal(data, &varShipmentStatusChangeDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ShipmentStatusChangeDTO(varShipmentStatusChangeDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "updateTime")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableShipmentStatusChangeDTO struct {

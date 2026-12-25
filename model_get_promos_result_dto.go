@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GetPromosResultDTO{}
 // GetPromosResultDTO Информация об акциях Маркета.
 type GetPromosResultDTO struct {
 	// Акции Маркета.
-	Promos []GetPromoDTO `json:"promos"`
+	Promos               []GetPromoDTO `json:"promos"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetPromosResultDTO GetPromosResultDTO
@@ -80,6 +80,11 @@ func (o GetPromosResultDTO) MarshalJSON() ([]byte, error) {
 func (o GetPromosResultDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["promos"] = o.Promos
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GetPromosResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetPromosResultDTO := _GetPromosResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPromosResultDTO)
+	err = json.Unmarshal(data, &varGetPromosResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPromosResultDTO(varGetPromosResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "promos")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

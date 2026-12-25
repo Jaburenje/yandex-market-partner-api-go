@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &PriceQuarantineVerdictDTO{}
 type PriceQuarantineVerdictDTO struct {
 	Type *PriceQuarantineVerdictType `json:"type,omitempty"`
 	// Цена, из-за которой товар попал в карантин, и значения для сравнения. Конкретный набор параметров зависит от типа карантина.
-	Params []PriceQuarantineVerdictParameterDTO `json:"params"`
+	Params               []PriceQuarantineVerdictParameterDTO `json:"params"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PriceQuarantineVerdictDTO PriceQuarantineVerdictDTO
@@ -116,6 +116,11 @@ func (o PriceQuarantineVerdictDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["type"] = o.Type
 	}
 	toSerialize["params"] = o.Params
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *PriceQuarantineVerdictDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varPriceQuarantineVerdictDTO := _PriceQuarantineVerdictDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPriceQuarantineVerdictDTO)
+	err = json.Unmarshal(data, &varPriceQuarantineVerdictDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PriceQuarantineVerdictDTO(varPriceQuarantineVerdictDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "params")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

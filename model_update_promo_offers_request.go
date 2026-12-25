@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type UpdatePromoOffersRequest struct {
 	// Идентификатор акции.
 	PromoId string `json:"promoId"`
 	// Товары, которые необходимо добавить в акцию или цены которых нужно изменить.
-	Offers []UpdatePromoOfferDTO `json:"offers"`
+	Offers               []UpdatePromoOfferDTO `json:"offers"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdatePromoOffersRequest UpdatePromoOffersRequest
@@ -108,6 +108,11 @@ func (o UpdatePromoOffersRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["promoId"] = o.PromoId
 	toSerialize["offers"] = o.Offers
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *UpdatePromoOffersRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdatePromoOffersRequest := _UpdatePromoOffersRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdatePromoOffersRequest)
+	err = json.Unmarshal(data, &varUpdatePromoOffersRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdatePromoOffersRequest(varUpdatePromoOffersRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "promoId")
+		delete(additionalProperties, "offers")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

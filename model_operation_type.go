@@ -25,6 +25,7 @@ const (
 	OPERATIONTYPE_ORDER_STORAGE_LIMIT_DATE_UPDATE OperationType = "ORDER_STORAGE_LIMIT_DATE_UPDATE"
 	OPERATIONTYPE_ORDER_STATUS_UPDATE             OperationType = "ORDER_STATUS_UPDATE"
 	OPERATIONTYPE_RETURN_CANCELLATION             OperationType = "RETURN_CANCELLATION"
+	OPERATIONTYPE_UNKNOWN_DEFAULT_OPEN_API        OperationType = "unknown_default_open_api"
 )
 
 // All allowed values of OperationType enum
@@ -34,6 +35,7 @@ var AllowedOperationTypeEnumValues = []OperationType{
 	"ORDER_STORAGE_LIMIT_DATE_UPDATE",
 	"ORDER_STATUS_UPDATE",
 	"RETURN_CANCELLATION",
+	"unknown_default_open_api",
 }
 
 func (v *OperationType) UnmarshalJSON(src []byte) error {
@@ -50,7 +52,8 @@ func (v *OperationType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OperationType", value)
+	*v = OPERATIONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOperationTypeFromValue returns a pointer to a valid OperationType

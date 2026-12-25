@@ -27,7 +27,10 @@ type OrderBusinessBuyerDTO struct {
 	OrganizationName *string `json:"organizationName,omitempty"`
 	// Юридический адрес.
 	OrganizationJurAddress *string `json:"organizationJurAddress,omitempty"`
+	AdditionalProperties   map[string]interface{}
 }
+
+type _OrderBusinessBuyerDTO OrderBusinessBuyerDTO
 
 // NewOrderBusinessBuyerDTO instantiates a new OrderBusinessBuyerDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o OrderBusinessBuyerDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.OrganizationJurAddress) {
 		toSerialize["organizationJurAddress"] = o.OrganizationJurAddress
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrderBusinessBuyerDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrderBusinessBuyerDTO := _OrderBusinessBuyerDTO{}
+
+	err = json.Unmarshal(data, &varOrderBusinessBuyerDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrderBusinessBuyerDTO(varOrderBusinessBuyerDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "inn")
+		delete(additionalProperties, "kpp")
+		delete(additionalProperties, "organizationName")
+		delete(additionalProperties, "organizationJurAddress")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrderBusinessBuyerDTO struct {

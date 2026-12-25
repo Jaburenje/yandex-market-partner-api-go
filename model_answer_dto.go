@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -36,7 +35,8 @@ type AnswerDTO struct {
 	CreatedAt time.Time `json:"createdAt"`
 	Votes     VotesDTO  `json:"votes"`
 	// Список комментариев.
-	Comments []CommentDTO `json:"comments,omitempty"`
+	Comments             []CommentDTO `json:"comments,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AnswerDTO AnswerDTO
@@ -321,6 +321,11 @@ func (o AnswerDTO) ToMap() (map[string]interface{}, error) {
 	if o.Comments != nil {
 		toSerialize["comments"] = o.Comments
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -354,15 +359,28 @@ func (o *AnswerDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varAnswerDTO := _AnswerDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAnswerDTO)
+	err = json.Unmarshal(data, &varAnswerDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AnswerDTO(varAnswerDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "text")
+		delete(additionalProperties, "canModify")
+		delete(additionalProperties, "author")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "questionId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "votes")
+		delete(additionalProperties, "comments")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

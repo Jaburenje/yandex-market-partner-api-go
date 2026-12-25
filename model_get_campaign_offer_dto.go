@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -32,7 +31,8 @@ type GetCampaignOfferDTO struct {
 	// Ошибки, препятствующие размещению товара на витрине.
 	Errors []OfferErrorDTO `json:"errors,omitempty"`
 	// Предупреждения, не препятствующие размещению товара на витрине.
-	Warnings []OfferErrorDTO `json:"warnings,omitempty"`
+	Warnings             []OfferErrorDTO `json:"warnings,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetCampaignOfferDTO GetCampaignOfferDTO
@@ -305,6 +305,11 @@ func (o GetCampaignOfferDTO) ToMap() (map[string]interface{}, error) {
 	if o.Warnings != nil {
 		toSerialize["warnings"] = o.Warnings
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -332,15 +337,26 @@ func (o *GetCampaignOfferDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetCampaignOfferDTO := _GetCampaignOfferDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetCampaignOfferDTO)
+	err = json.Unmarshal(data, &varGetCampaignOfferDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetCampaignOfferDTO(varGetCampaignOfferDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "available")
+		delete(additionalProperties, "basicPrice")
+		delete(additionalProperties, "campaignPrice")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "errors")
+		delete(additionalProperties, "warnings")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

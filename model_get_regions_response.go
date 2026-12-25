@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &GetRegionsResponse{}
 // GetRegionsResponse struct for GetRegionsResponse
 type GetRegionsResponse struct {
 	// Регион доставки.
-	Regions []RegionDTO                        `json:"regions"`
-	Paging  *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	Regions              []RegionDTO                        `json:"regions"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetRegionsResponse GetRegionsResponse
@@ -116,6 +116,11 @@ func (o GetRegionsResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Paging) {
 		toSerialize["paging"] = o.Paging
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *GetRegionsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetRegionsResponse := _GetRegionsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetRegionsResponse)
+	err = json.Unmarshal(data, &varGetRegionsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetRegionsResponse(varGetRegionsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "regions")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -29,7 +28,8 @@ type SizeChartInfoDTO struct {
 	// Обязательная ли размерная сетка. В таблице должна быть хотя бы одна обязательная сетка, а каждую обязательную сетку в таблице нужно заполнить во всех строках. У обмеров всегда `false`.
 	Required bool `json:"required"`
 	// Справочник значений размерной сетки. Заполнен только у стандартных размерных сеток Маркета: в ячейке такой колонки передавайте значение из справочника.  Если список пустой, значение задается текстом.
-	SizeValues []SizeChartValueDTO `json:"sizeValues"`
+	SizeValues           []SizeChartValueDTO `json:"sizeValues"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SizeChartInfoDTO SizeChartInfoDTO
@@ -191,6 +191,11 @@ func (o SizeChartInfoDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["columnType"] = o.ColumnType
 	toSerialize["required"] = o.Required
 	toSerialize["sizeValues"] = o.SizeValues
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -222,15 +227,24 @@ func (o *SizeChartInfoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSizeChartInfoDTO := _SizeChartInfoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSizeChartInfoDTO)
+	err = json.Unmarshal(data, &varSizeChartInfoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SizeChartInfoDTO(varSizeChartInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sizeChartId")
+		delete(additionalProperties, "sizeChartName")
+		delete(additionalProperties, "columnType")
+		delete(additionalProperties, "required")
+		delete(additionalProperties, "sizeValues")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

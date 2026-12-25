@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type OrderParcelBoxDTO struct {
 	// Идентификатор грузового места.
 	Id int64 `json:"id"`
 	// Идентификатор грузового места в системе магазина.
-	FulfilmentId string `json:"fulfilmentId"`
+	FulfilmentId         string `json:"fulfilmentId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderParcelBoxDTO OrderParcelBoxDTO
@@ -108,6 +108,11 @@ func (o OrderParcelBoxDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["fulfilmentId"] = o.FulfilmentId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *OrderParcelBoxDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderParcelBoxDTO := _OrderParcelBoxDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderParcelBoxDTO)
+	err = json.Unmarshal(data, &varOrderParcelBoxDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderParcelBoxDTO(varOrderParcelBoxDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "fulfilmentId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

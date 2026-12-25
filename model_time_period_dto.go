@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,7 +24,8 @@ type TimePeriodDTO struct {
 	TimePeriod int32        `json:"timePeriod"`
 	TimeUnit   TimeUnitType `json:"timeUnit"`
 	// Комментарий.
-	Comment *string `json:"comment,omitempty"`
+	Comment              *string `json:"comment,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _TimePeriodDTO TimePeriodDTO
@@ -144,6 +144,11 @@ func (o TimePeriodDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Comment) {
 		toSerialize["comment"] = o.Comment
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -172,15 +177,22 @@ func (o *TimePeriodDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varTimePeriodDTO := _TimePeriodDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varTimePeriodDTO)
+	err = json.Unmarshal(data, &varTimePeriodDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = TimePeriodDTO(varTimePeriodDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "timePeriod")
+		delete(additionalProperties, "timeUnit")
+		delete(additionalProperties, "comment")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

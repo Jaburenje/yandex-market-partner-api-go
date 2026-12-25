@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GetOrderIdentifiersStatusDTO{}
 // GetOrderIdentifiersStatusDTO Информация по проверке кодов маркировки.
 type GetOrderIdentifiersStatusDTO struct {
 	// Список идентификаторов товаров и информация по проверке кодов.
-	Items []OrderItemValidationStatusDTO `json:"items"`
+	Items                []OrderItemValidationStatusDTO `json:"items"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOrderIdentifiersStatusDTO GetOrderIdentifiersStatusDTO
@@ -80,6 +80,11 @@ func (o GetOrderIdentifiersStatusDTO) MarshalJSON() ([]byte, error) {
 func (o GetOrderIdentifiersStatusDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["items"] = o.Items
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GetOrderIdentifiersStatusDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetOrderIdentifiersStatusDTO := _GetOrderIdentifiersStatusDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOrderIdentifiersStatusDTO)
+	err = json.Unmarshal(data, &varGetOrderIdentifiersStatusDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOrderIdentifiersStatusDTO(varGetOrderIdentifiersStatusDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "items")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

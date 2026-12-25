@@ -24,8 +24,11 @@ type ParameterValueConstraintsDTO struct {
 	// Максимальное число.
 	MaxValue *float64 `json:"maxValue,omitempty"`
 	// Максимальная длина текста.
-	MaxLength *int32 `json:"maxLength,omitempty"`
+	MaxLength            *int32 `json:"maxLength,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ParameterValueConstraintsDTO ParameterValueConstraintsDTO
 
 // NewParameterValueConstraintsDTO instantiates a new ParameterValueConstraintsDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o ParameterValueConstraintsDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.MaxLength) {
 		toSerialize["maxLength"] = o.MaxLength
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ParameterValueConstraintsDTO) UnmarshalJSON(data []byte) (err error) {
+	varParameterValueConstraintsDTO := _ParameterValueConstraintsDTO{}
+
+	err = json.Unmarshal(data, &varParameterValueConstraintsDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ParameterValueConstraintsDTO(varParameterValueConstraintsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "minValue")
+		delete(additionalProperties, "maxValue")
+		delete(additionalProperties, "maxLength")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableParameterValueConstraintsDTO struct {

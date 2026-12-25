@@ -21,8 +21,11 @@ var _ MappedNullable = &QuestionsTextContentAuthorDTO{}
 type QuestionsTextContentAuthorDTO struct {
 	Type *QuestionsTextContentAuthorType `json:"type,omitempty"`
 	// Имя автора или название кабинета.
-	Name *string `json:"name,omitempty"`
+	Name                 *string `json:"name,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _QuestionsTextContentAuthorDTO QuestionsTextContentAuthorDTO
 
 // NewQuestionsTextContentAuthorDTO instantiates a new QuestionsTextContentAuthorDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o QuestionsTextContentAuthorDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *QuestionsTextContentAuthorDTO) UnmarshalJSON(data []byte) (err error) {
+	varQuestionsTextContentAuthorDTO := _QuestionsTextContentAuthorDTO{}
+
+	err = json.Unmarshal(data, &varQuestionsTextContentAuthorDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = QuestionsTextContentAuthorDTO(varQuestionsTextContentAuthorDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "name")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableQuestionsTextContentAuthorDTO struct {

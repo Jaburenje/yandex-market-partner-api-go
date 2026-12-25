@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -25,7 +24,8 @@ type SupplyRequestDocumentDTO struct {
 	Type SupplyRequestDocumentType `json:"type"`
 	Url  string                    `json:"url"`
 	// Дата и время создания документа.
-	CreatedAt time.Time `json:"createdAt"`
+	CreatedAt            time.Time `json:"createdAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SupplyRequestDocumentDTO SupplyRequestDocumentDTO
@@ -135,6 +135,11 @@ func (o SupplyRequestDocumentDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["type"] = o.Type
 	toSerialize["url"] = o.Url
 	toSerialize["createdAt"] = o.CreatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -164,15 +169,22 @@ func (o *SupplyRequestDocumentDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSupplyRequestDocumentDTO := _SupplyRequestDocumentDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSupplyRequestDocumentDTO)
+	err = json.Unmarshal(data, &varSupplyRequestDocumentDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SupplyRequestDocumentDTO(varSupplyRequestDocumentDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "createdAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

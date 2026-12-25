@@ -29,8 +29,11 @@ type OrderShipmentDTO struct {
 	// **Только для модели DBS**  Информация для отслеживания посылки.
 	Tracks []OrderTrackDTO `json:"tracks,omitempty"`
 	// Список грузовых мест.
-	Boxes []OrderParcelBoxDTO `json:"boxes,omitempty"`
+	Boxes                []OrderParcelBoxDTO `json:"boxes,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrderShipmentDTO OrderShipmentDTO
 
 // NewOrderShipmentDTO instantiates a new OrderShipmentDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -239,7 +242,37 @@ func (o OrderShipmentDTO) ToMap() (map[string]interface{}, error) {
 	if o.Boxes != nil {
 		toSerialize["boxes"] = o.Boxes
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrderShipmentDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrderShipmentDTO := _OrderShipmentDTO{}
+
+	err = json.Unmarshal(data, &varOrderShipmentDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrderShipmentDTO(varOrderShipmentDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "shipmentDate")
+		delete(additionalProperties, "shipmentTime")
+		delete(additionalProperties, "tracks")
+		delete(additionalProperties, "boxes")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrderShipmentDTO struct {

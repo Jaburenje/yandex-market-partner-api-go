@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type CategoryDTO struct {
 	// Название категории.
 	Name string `json:"name"`
 	// Дочерние категории.
-	Children []CategoryDTO `json:"children,omitempty"`
+	Children             []CategoryDTO `json:"children,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CategoryDTO CategoryDTO
@@ -146,6 +146,11 @@ func (o CategoryDTO) ToMap() (map[string]interface{}, error) {
 	if o.Children != nil {
 		toSerialize["children"] = o.Children
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -174,15 +179,22 @@ func (o *CategoryDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCategoryDTO := _CategoryDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCategoryDTO)
+	err = json.Unmarshal(data, &varCategoryDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CategoryDTO(varCategoryDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "children")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

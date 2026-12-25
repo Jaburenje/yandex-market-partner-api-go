@@ -20,14 +20,16 @@ type WarehouseStatusType string
 
 // List of WarehouseStatusType
 const (
-	WAREHOUSESTATUSTYPE_DISABLED_MANUALLY WarehouseStatusType = "DISABLED_MANUALLY"
-	WAREHOUSESTATUSTYPE_OTHER             WarehouseStatusType = "OTHER"
+	WAREHOUSESTATUSTYPE_DISABLED_MANUALLY        WarehouseStatusType = "DISABLED_MANUALLY"
+	WAREHOUSESTATUSTYPE_OTHER                    WarehouseStatusType = "OTHER"
+	WAREHOUSESTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API WarehouseStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of WarehouseStatusType enum
 var AllowedWarehouseStatusTypeEnumValues = []WarehouseStatusType{
 	"DISABLED_MANUALLY",
 	"OTHER",
+	"unknown_default_open_api",
 }
 
 func (v *WarehouseStatusType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *WarehouseStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid WarehouseStatusType", value)
+	*v = WAREHOUSESTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewWarehouseStatusTypeFromValue returns a pointer to a valid WarehouseStatusType

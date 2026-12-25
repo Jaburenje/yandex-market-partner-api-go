@@ -22,8 +22,11 @@ type ChatCustomerDTO struct {
 	// Публичное имя покупателя в Яндекс Паспорте, которое отображается в сервисах Яндекса.
 	Name *string `json:"name,omitempty"`
 	// Публичный идентификатор пользователя в Яндекс Паспорте.  {% cut \"Примеры, где используется\" %}  * Маркет: `https://market.yandex.ru/user/{public-id}/reviews` * Дзен: `https://zen.yandex.ru/user/{public-id}` * Отзывы: `https://yandex.ru/user/{public-id}`  {% endcut %}  Подробнее о публичных данных читайте в [документации Яндекс ID](https://yandex.ru/support/id/ru/data/public-data).
-	PublicId *string `json:"publicId,omitempty"`
+	PublicId             *string `json:"publicId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ChatCustomerDTO ChatCustomerDTO
 
 // NewChatCustomerDTO instantiates a new ChatCustomerDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o ChatCustomerDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PublicId) {
 		toSerialize["publicId"] = o.PublicId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ChatCustomerDTO) UnmarshalJSON(data []byte) (err error) {
+	varChatCustomerDTO := _ChatCustomerDTO{}
+
+	err = json.Unmarshal(data, &varChatCustomerDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ChatCustomerDTO(varChatCustomerDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "publicId")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableChatCustomerDTO struct {

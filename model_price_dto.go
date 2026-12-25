@@ -25,8 +25,11 @@ type PriceDTO struct {
 	DiscountBase *float32      `json:"discountBase,omitempty"`
 	CurrencyId   *CurrencyType `json:"currencyId,omitempty"`
 	// Идентификатор НДС, применяемый для товара:  * `2` — НДС 10%. Например, используется при реализации отдельных продовольственных и медицинских товаров. * `5` — НДС 0%. Например, используется при продаже товаров, вывезенных в таможенной процедуре экспорта, или при оказании услуг по международной перевозке товаров. * `6` — НДС не облагается, используется только для отдельных видов услуг. * `7` — НДС 20%. Основной НДС с 2019 года до 1 января 2026 года. При передаче автоматически заменяется на НДС 22% (14). С 1 июля 2026 года значение будет больше недоступно для передачи. * `10` — НДС 5%. НДС для упрощенной системы налогообложения (УСН). * `11` — НДС 7%. НДС для упрощенной системы налогообложения (УСН). * `14` — НДС 22%. Основной НДС с 1 января 2026 года.  Если параметр не указан, используется НДС, установленный в кабинете.  **Для продавцов :no-translate[Market Yandex Go]** недоступна передача и получение НДС.
-	Vat *int32 `json:"vat,omitempty"`
+	Vat                  *int32 `json:"vat,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _PriceDTO PriceDTO
 
 // NewPriceDTO instantiates a new PriceDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -195,7 +198,36 @@ func (o PriceDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Vat) {
 		toSerialize["vat"] = o.Vat
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *PriceDTO) UnmarshalJSON(data []byte) (err error) {
+	varPriceDTO := _PriceDTO{}
+
+	err = json.Unmarshal(data, &varPriceDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PriceDTO(varPriceDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "discountBase")
+		delete(additionalProperties, "currencyId")
+		delete(additionalProperties, "vat")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullablePriceDTO struct {

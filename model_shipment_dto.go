@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -46,7 +45,8 @@ type ShipmentDTO struct {
 	Signature     SignatureDTO             `json:"signature"`
 	CurrentStatus *ShipmentStatusChangeDTO `json:"currentStatus,omitempty"`
 	// Доступные действия над отгрузкой.
-	AvailableActions []ShipmentActionType `json:"availableActions"`
+	AvailableActions     []ShipmentActionType `json:"availableActions"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ShipmentDTO ShipmentDTO
@@ -557,6 +557,11 @@ func (o ShipmentDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["currentStatus"] = o.CurrentStatus
 	}
 	toSerialize["availableActions"] = o.AvailableActions
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -592,15 +597,35 @@ func (o *ShipmentDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varShipmentDTO := _ShipmentDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varShipmentDTO)
+	err = json.Unmarshal(data, &varShipmentDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ShipmentDTO(varShipmentDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "planIntervalFrom")
+		delete(additionalProperties, "planIntervalTo")
+		delete(additionalProperties, "shipmentType")
+		delete(additionalProperties, "warehouse")
+		delete(additionalProperties, "warehouseTo")
+		delete(additionalProperties, "externalId")
+		delete(additionalProperties, "deliveryService")
+		delete(additionalProperties, "palletsCount")
+		delete(additionalProperties, "orderIds")
+		delete(additionalProperties, "draftCount")
+		delete(additionalProperties, "plannedCount")
+		delete(additionalProperties, "factCount")
+		delete(additionalProperties, "signature")
+		delete(additionalProperties, "currentStatus")
+		delete(additionalProperties, "availableActions")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

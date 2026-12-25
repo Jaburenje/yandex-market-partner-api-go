@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type ValueRestrictionDTO struct {
 	// Идентификатор ограничивающей характеристики.
 	LimitingParameterId int64 `json:"limitingParameterId"`
 	// Значения ограничивающей характеристики и соответствующие допустимые значения текущей характеристики.
-	LimitedValues []OptionValuesLimitedDTO `json:"limitedValues"`
+	LimitedValues        []OptionValuesLimitedDTO `json:"limitedValues"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ValueRestrictionDTO ValueRestrictionDTO
@@ -108,6 +108,11 @@ func (o ValueRestrictionDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["limitingParameterId"] = o.LimitingParameterId
 	toSerialize["limitedValues"] = o.LimitedValues
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *ValueRestrictionDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varValueRestrictionDTO := _ValueRestrictionDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varValueRestrictionDTO)
+	err = json.Unmarshal(data, &varValueRestrictionDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ValueRestrictionDTO(varValueRestrictionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "limitingParameterId")
+		delete(additionalProperties, "limitedValues")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -20,9 +20,10 @@ type EacVerificationStatusType string
 
 // List of EacVerificationStatusType
 const (
-	EACVERIFICATIONSTATUSTYPE_ACCEPTED    EacVerificationStatusType = "ACCEPTED"
-	EACVERIFICATIONSTATUSTYPE_REJECTED    EacVerificationStatusType = "REJECTED"
-	EACVERIFICATIONSTATUSTYPE_NEED_UPDATE EacVerificationStatusType = "NEED_UPDATE"
+	EACVERIFICATIONSTATUSTYPE_ACCEPTED                 EacVerificationStatusType = "ACCEPTED"
+	EACVERIFICATIONSTATUSTYPE_REJECTED                 EacVerificationStatusType = "REJECTED"
+	EACVERIFICATIONSTATUSTYPE_NEED_UPDATE              EacVerificationStatusType = "NEED_UPDATE"
+	EACVERIFICATIONSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API EacVerificationStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of EacVerificationStatusType enum
@@ -30,6 +31,7 @@ var AllowedEacVerificationStatusTypeEnumValues = []EacVerificationStatusType{
 	"ACCEPTED",
 	"REJECTED",
 	"NEED_UPDATE",
+	"unknown_default_open_api",
 }
 
 func (v *EacVerificationStatusType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *EacVerificationStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid EacVerificationStatusType", value)
+	*v = EACVERIFICATIONSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewEacVerificationStatusTypeFromValue returns a pointer to a valid EacVerificationStatusType

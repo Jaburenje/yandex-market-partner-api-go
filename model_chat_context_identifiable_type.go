@@ -20,14 +20,16 @@ type ChatContextIdentifiableType string
 
 // List of ChatContextIdentifiableType
 const (
-	CHATCONTEXTIDENTIFIABLETYPE_ORDER  ChatContextIdentifiableType = "ORDER"
-	CHATCONTEXTIDENTIFIABLETYPE_RETURN ChatContextIdentifiableType = "RETURN"
+	CHATCONTEXTIDENTIFIABLETYPE_ORDER                    ChatContextIdentifiableType = "ORDER"
+	CHATCONTEXTIDENTIFIABLETYPE_RETURN                   ChatContextIdentifiableType = "RETURN"
+	CHATCONTEXTIDENTIFIABLETYPE_UNKNOWN_DEFAULT_OPEN_API ChatContextIdentifiableType = "unknown_default_open_api"
 )
 
 // All allowed values of ChatContextIdentifiableType enum
 var AllowedChatContextIdentifiableTypeEnumValues = []ChatContextIdentifiableType{
 	"ORDER",
 	"RETURN",
+	"unknown_default_open_api",
 }
 
 func (v *ChatContextIdentifiableType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *ChatContextIdentifiableType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ChatContextIdentifiableType", value)
+	*v = CHATCONTEXTIDENTIFIABLETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewChatContextIdentifiableTypeFromValue returns a pointer to a valid ChatContextIdentifiableType

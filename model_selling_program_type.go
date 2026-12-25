@@ -20,11 +20,12 @@ type SellingProgramType string
 
 // List of SellingProgramType
 const (
-	SELLINGPROGRAMTYPE_FBY     SellingProgramType = "FBY"
-	SELLINGPROGRAMTYPE_FBS     SellingProgramType = "FBS"
-	SELLINGPROGRAMTYPE_DBS     SellingProgramType = "DBS"
-	SELLINGPROGRAMTYPE_EXPRESS SellingProgramType = "EXPRESS"
-	SELLINGPROGRAMTYPE_LAAS    SellingProgramType = "LAAS"
+	SELLINGPROGRAMTYPE_FBY                      SellingProgramType = "FBY"
+	SELLINGPROGRAMTYPE_FBS                      SellingProgramType = "FBS"
+	SELLINGPROGRAMTYPE_DBS                      SellingProgramType = "DBS"
+	SELLINGPROGRAMTYPE_EXPRESS                  SellingProgramType = "EXPRESS"
+	SELLINGPROGRAMTYPE_LAAS                     SellingProgramType = "LAAS"
+	SELLINGPROGRAMTYPE_UNKNOWN_DEFAULT_OPEN_API SellingProgramType = "unknown_default_open_api"
 )
 
 // All allowed values of SellingProgramType enum
@@ -34,6 +35,7 @@ var AllowedSellingProgramTypeEnumValues = []SellingProgramType{
 	"DBS",
 	"EXPRESS",
 	"LAAS",
+	"unknown_default_open_api",
 }
 
 func (v *SellingProgramType) UnmarshalJSON(src []byte) error {
@@ -50,7 +52,8 @@ func (v *SellingProgramType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid SellingProgramType", value)
+	*v = SELLINGPROGRAMTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewSellingProgramTypeFromValue returns a pointer to a valid SellingProgramType

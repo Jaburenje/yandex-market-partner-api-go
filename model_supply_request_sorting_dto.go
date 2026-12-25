@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &SupplyRequestSortingDTO{}
 
 // SupplyRequestSortingDTO Параметры сортировки.
 type SupplyRequestSortingDTO struct {
-	Direction SortOrderType                  `json:"direction"`
-	Attribute SupplyRequestSortAttributeType `json:"attribute"`
+	Direction            SortOrderType                  `json:"direction"`
+	Attribute            SupplyRequestSortAttributeType `json:"attribute"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SupplyRequestSortingDTO SupplyRequestSortingDTO
@@ -106,6 +106,11 @@ func (o SupplyRequestSortingDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["direction"] = o.Direction
 	toSerialize["attribute"] = o.Attribute
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *SupplyRequestSortingDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSupplyRequestSortingDTO := _SupplyRequestSortingDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSupplyRequestSortingDTO)
+	err = json.Unmarshal(data, &varSupplyRequestSortingDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SupplyRequestSortingDTO(varSupplyRequestSortingDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "direction")
+		delete(additionalProperties, "attribute")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

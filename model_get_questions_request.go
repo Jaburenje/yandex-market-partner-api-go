@@ -28,9 +28,12 @@ type GetQuestionsRequest struct {
 	// Дата окончания периода создания вопроса.  Если параметр не указан, используется текущая дата.  Максимальный интервал 1 месяц.
 	DateTo *string `json:"dateTo,omitempty"`
 	// Нужен ли ответ на вопрос.  * `true` — только вопросы, которые ждут ответа. * `false` — все вопросы.
-	NeedAnswer *bool                  `json:"needAnswer,omitempty"`
-	Sort       *QuestionSortOrderType `json:"sort,omitempty"`
+	NeedAnswer           *bool                  `json:"needAnswer,omitempty"`
+	Sort                 *QuestionSortOrderType `json:"sort,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetQuestionsRequest GetQuestionsRequest
 
 // NewGetQuestionsRequest instantiates a new GetQuestionsRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -275,7 +278,38 @@ func (o GetQuestionsRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Sort) {
 		toSerialize["sort"] = o.Sort
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetQuestionsRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetQuestionsRequest := _GetQuestionsRequest{}
+
+	err = json.Unmarshal(data, &varGetQuestionsRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetQuestionsRequest(varGetQuestionsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "categoryIds")
+		delete(additionalProperties, "questionIds")
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		delete(additionalProperties, "needAnswer")
+		delete(additionalProperties, "sort")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetQuestionsRequest struct {

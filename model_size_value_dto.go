@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type SizeValueDTO struct {
 	// Значение размера или обмера.
 	SizeValue string `json:"sizeValue"`
 	// Номер строки таблицы, начиная с 0. Значения с одинаковым `rowIndex` в разных колонках описывают один размер.  Номера могут идти с пропусками, а порядок строк может не совпадать с порядком размеров. Собирайте строки по значению `rowIndex`, а не по позиции значения в `sizes`.
-	RowIndex int32 `json:"rowIndex"`
+	RowIndex             int32 `json:"rowIndex"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SizeValueDTO SizeValueDTO
@@ -145,6 +145,11 @@ func (o SizeValueDTO) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["sizeValue"] = o.SizeValue
 	toSerialize["rowIndex"] = o.RowIndex
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -173,15 +178,22 @@ func (o *SizeValueDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSizeValueDTO := _SizeValueDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSizeValueDTO)
+	err = json.Unmarshal(data, &varSizeValueDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SizeValueDTO(varSizeValueDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sizeValueId")
+		delete(additionalProperties, "sizeValue")
+		delete(additionalProperties, "rowIndex")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &GetQuarantineOffersResultDTO{}
 type GetQuarantineOffersResultDTO struct {
 	Paging *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
 	// Страница списка товаров в карантине.
-	Offers []QuarantineOfferDTO `json:"offers"`
+	Offers               []QuarantineOfferDTO `json:"offers"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetQuarantineOffersResultDTO GetQuarantineOffersResultDTO
@@ -116,6 +116,11 @@ func (o GetQuarantineOffersResultDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["paging"] = o.Paging
 	}
 	toSerialize["offers"] = o.Offers
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *GetQuarantineOffersResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetQuarantineOffersResultDTO := _GetQuarantineOffersResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetQuarantineOffersResultDTO)
+	err = json.Unmarshal(data, &varGetQuarantineOffersResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetQuarantineOffersResultDTO(varGetQuarantineOffersResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "paging")
+		delete(additionalProperties, "offers")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

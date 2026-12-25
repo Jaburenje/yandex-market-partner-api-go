@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &SearchShipmentsResponseDTO{}
 // SearchShipmentsResponseDTO Информация об отгрузках.
 type SearchShipmentsResponseDTO struct {
 	// Список с информацией об отгрузках.
-	Shipments []ShipmentInfoDTO                  `json:"shipments"`
-	Paging    *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	Shipments            []ShipmentInfoDTO                  `json:"shipments"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SearchShipmentsResponseDTO SearchShipmentsResponseDTO
@@ -116,6 +116,11 @@ func (o SearchShipmentsResponseDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Paging) {
 		toSerialize["paging"] = o.Paging
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *SearchShipmentsResponseDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSearchShipmentsResponseDTO := _SearchShipmentsResponseDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSearchShipmentsResponseDTO)
+	err = json.Unmarshal(data, &varSearchShipmentsResponseDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SearchShipmentsResponseDTO(varSearchShipmentsResponseDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "shipments")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -26,8 +26,11 @@ type GetDocumentsRequest struct {
 	// Типы документов.
 	DocumentTypes []DocumentType `json:"documentTypes,omitempty"`
 	// Статусы документов.
-	DocumentStatuses []DocumentStatusType `json:"documentStatuses,omitempty"`
+	DocumentStatuses     []DocumentStatusType `json:"documentStatuses,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetDocumentsRequest GetDocumentsRequest
 
 // NewGetDocumentsRequest instantiates a new GetDocumentsRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -200,7 +203,36 @@ func (o GetDocumentsRequest) ToMap() (map[string]interface{}, error) {
 	if o.DocumentStatuses != nil {
 		toSerialize["documentStatuses"] = o.DocumentStatuses
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetDocumentsRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetDocumentsRequest := _GetDocumentsRequest{}
+
+	err = json.Unmarshal(data, &varGetDocumentsRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetDocumentsRequest(varGetDocumentsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "documentIds")
+		delete(additionalProperties, "documentNumbers")
+		delete(additionalProperties, "documentTypes")
+		delete(additionalProperties, "documentStatuses")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetDocumentsRequest struct {

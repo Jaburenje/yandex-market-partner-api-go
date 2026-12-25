@@ -20,14 +20,16 @@ type ShowsSalesGroupingType string
 
 // List of ShowsSalesGroupingType
 const (
-	SHOWSSALESGROUPINGTYPE_CATEGORIES ShowsSalesGroupingType = "CATEGORIES"
-	SHOWSSALESGROUPINGTYPE_OFFERS     ShowsSalesGroupingType = "OFFERS"
+	SHOWSSALESGROUPINGTYPE_CATEGORIES               ShowsSalesGroupingType = "CATEGORIES"
+	SHOWSSALESGROUPINGTYPE_OFFERS                   ShowsSalesGroupingType = "OFFERS"
+	SHOWSSALESGROUPINGTYPE_UNKNOWN_DEFAULT_OPEN_API ShowsSalesGroupingType = "unknown_default_open_api"
 )
 
 // All allowed values of ShowsSalesGroupingType enum
 var AllowedShowsSalesGroupingTypeEnumValues = []ShowsSalesGroupingType{
 	"CATEGORIES",
 	"OFFERS",
+	"unknown_default_open_api",
 }
 
 func (v *ShowsSalesGroupingType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *ShowsSalesGroupingType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ShowsSalesGroupingType", value)
+	*v = SHOWSSALESGROUPINGTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewShowsSalesGroupingTypeFromValue returns a pointer to a valid ShowsSalesGroupingType

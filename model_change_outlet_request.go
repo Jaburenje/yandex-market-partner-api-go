@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -38,7 +37,8 @@ type ChangeOutletRequest struct {
 	// Информация об условиях доставки для данной точки продаж.  Обязательный параметр, если параметр `type=DEPOT` или `type=MIXED`.
 	DeliveryRules []OutletDeliveryRuleDTO `json:"deliveryRules,omitempty"`
 	// Срок хранения заказа в собственном пункте выдачи заказов. Считается в днях.
-	StoragePeriod *int64 `json:"storagePeriod,omitempty"`
+	StoragePeriod        *int64 `json:"storagePeriod,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ChangeOutletRequest ChangeOutletRequest
@@ -411,6 +411,11 @@ func (o ChangeOutletRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.StoragePeriod) {
 		toSerialize["storagePeriod"] = o.StoragePeriod
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -442,15 +447,30 @@ func (o *ChangeOutletRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varChangeOutletRequest := _ChangeOutletRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varChangeOutletRequest)
+	err = json.Unmarshal(data, &varChangeOutletRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ChangeOutletRequest(varChangeOutletRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "coords")
+		delete(additionalProperties, "isMain")
+		delete(additionalProperties, "shopOutletCode")
+		delete(additionalProperties, "visibility")
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "phones")
+		delete(additionalProperties, "workingSchedule")
+		delete(additionalProperties, "deliveryRules")
+		delete(additionalProperties, "storagePeriod")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

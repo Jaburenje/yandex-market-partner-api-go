@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type SetOrderBoxLayoutRequest struct {
 	// Список коробок.
 	Boxes []OrderBoxLayoutDTO `json:"boxes"`
 	// Передайте `true`, если вы собираетесь удалить часть товаров из заказа.
-	AllowRemove *bool `json:"allowRemove,omitempty"`
+	AllowRemove          *bool `json:"allowRemove,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SetOrderBoxLayoutRequest SetOrderBoxLayoutRequest
@@ -121,6 +121,11 @@ func (o SetOrderBoxLayoutRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AllowRemove) {
 		toSerialize["allowRemove"] = o.AllowRemove
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -148,15 +153,21 @@ func (o *SetOrderBoxLayoutRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varSetOrderBoxLayoutRequest := _SetOrderBoxLayoutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSetOrderBoxLayoutRequest)
+	err = json.Unmarshal(data, &varSetOrderBoxLayoutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SetOrderBoxLayoutRequest(varSetOrderBoxLayoutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "boxes")
+		delete(additionalProperties, "allowRemove")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

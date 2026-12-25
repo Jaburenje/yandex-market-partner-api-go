@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type SupplyRequestIdDTO struct {
 	// Номер заявки на маркетплейсе.  Также указывается в кабинете продавца на Маркете.
 	MarketplaceRequestId *string `json:"marketplaceRequestId,omitempty"`
 	// Номер заявки на складе.  Также указывается в кабинете продавца на Маркете.
-	WarehouseRequestId *string `json:"warehouseRequestId,omitempty"`
+	WarehouseRequestId   *string `json:"warehouseRequestId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SupplyRequestIdDTO SupplyRequestIdDTO
@@ -154,6 +154,11 @@ func (o SupplyRequestIdDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.WarehouseRequestId) {
 		toSerialize["warehouseRequestId"] = o.WarehouseRequestId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -181,15 +186,22 @@ func (o *SupplyRequestIdDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSupplyRequestIdDTO := _SupplyRequestIdDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSupplyRequestIdDTO)
+	err = json.Unmarshal(data, &varSupplyRequestIdDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SupplyRequestIdDTO(varSupplyRequestIdDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "marketplaceRequestId")
+		delete(additionalProperties, "warehouseRequestId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

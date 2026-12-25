@@ -32,6 +32,7 @@ const (
 	OFFERMAPPINGERRORTYPE_INVALID_PICKER_URL          OfferMappingErrorType = "INVALID_PICKER_URL"
 	OFFERMAPPINGERRORTYPE_LOCKED_DIMENSIONS           OfferMappingErrorType = "LOCKED_DIMENSIONS"
 	OFFERMAPPINGERRORTYPE_INVALID_COMMODITY_CODE      OfferMappingErrorType = "INVALID_COMMODITY_CODE"
+	OFFERMAPPINGERRORTYPE_UNKNOWN_DEFAULT_OPEN_API    OfferMappingErrorType = "unknown_default_open_api"
 )
 
 // All allowed values of OfferMappingErrorType enum
@@ -48,6 +49,7 @@ var AllowedOfferMappingErrorTypeEnumValues = []OfferMappingErrorType{
 	"INVALID_PICKER_URL",
 	"LOCKED_DIMENSIONS",
 	"INVALID_COMMODITY_CODE",
+	"unknown_default_open_api",
 }
 
 func (v *OfferMappingErrorType) UnmarshalJSON(src []byte) error {
@@ -64,7 +66,8 @@ func (v *OfferMappingErrorType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OfferMappingErrorType", value)
+	*v = OFFERMAPPINGERRORTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOfferMappingErrorTypeFromValue returns a pointer to a valid OfferMappingErrorType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &UpdatePricesRequest{}
 // UpdatePricesRequest Запрос на установку цен на товары.
 type UpdatePricesRequest struct {
 	// Список товаров.
-	Offers []OfferPriceDTO `json:"offers"`
+	Offers               []OfferPriceDTO `json:"offers"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdatePricesRequest UpdatePricesRequest
@@ -80,6 +80,11 @@ func (o UpdatePricesRequest) MarshalJSON() ([]byte, error) {
 func (o UpdatePricesRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["offers"] = o.Offers
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *UpdatePricesRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdatePricesRequest := _UpdatePricesRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdatePricesRequest)
+	err = json.Unmarshal(data, &varUpdatePricesRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdatePricesRequest(varUpdatePricesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offers")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

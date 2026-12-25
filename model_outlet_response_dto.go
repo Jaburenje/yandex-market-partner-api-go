@@ -20,8 +20,11 @@ var _ MappedNullable = &OutletResponseDTO{}
 // OutletResponseDTO Результат выполнения запроса. Выводится, если `status=\"OK\"`.
 type OutletResponseDTO struct {
 	// Идентификатор точки продаж, присвоенный Маркетом.
-	Id *int64 `json:"id,omitempty"`
+	Id                   *int64 `json:"id,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OutletResponseDTO OutletResponseDTO
 
 // NewOutletResponseDTO instantiates a new OutletResponseDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -85,7 +88,33 @@ func (o OutletResponseDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OutletResponseDTO) UnmarshalJSON(data []byte) (err error) {
+	varOutletResponseDTO := _OutletResponseDTO{}
+
+	err = json.Unmarshal(data, &varOutletResponseDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OutletResponseDTO(varOutletResponseDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOutletResponseDTO struct {

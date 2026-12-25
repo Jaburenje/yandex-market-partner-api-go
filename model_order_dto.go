@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -59,8 +58,9 @@ type OrderDTO struct {
 	Notes     *string            `json:"notes,omitempty"`
 	TaxSystem OrderTaxSystemType `json:"taxSystem"`
 	// **Только для модели DBS**  Запрошена ли отмена.
-	CancelRequested *bool   `json:"cancelRequested,omitempty"`
-	ExpiryDate      *string `json:"expiryDate,omitempty"`
+	CancelRequested      *bool   `json:"cancelRequested,omitempty"`
+	ExpiryDate           *string `json:"expiryDate,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderDTO OrderDTO
@@ -807,6 +807,11 @@ func (o OrderDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ExpiryDate) {
 		toSerialize["expiryDate"] = o.ExpiryDate
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -848,15 +853,43 @@ func (o *OrderDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderDTO := _OrderDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderDTO)
+	err = json.Unmarshal(data, &varOrderDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderDTO(varOrderDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "externalOrderId")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "substatus")
+		delete(additionalProperties, "creationDate")
+		delete(additionalProperties, "updatedAt")
+		delete(additionalProperties, "currency")
+		delete(additionalProperties, "itemsTotal")
+		delete(additionalProperties, "deliveryTotal")
+		delete(additionalProperties, "buyerItemsTotal")
+		delete(additionalProperties, "buyerTotal")
+		delete(additionalProperties, "buyerItemsTotalBeforeDiscount")
+		delete(additionalProperties, "buyerTotalBeforeDiscount")
+		delete(additionalProperties, "paymentType")
+		delete(additionalProperties, "paymentMethod")
+		delete(additionalProperties, "fake")
+		delete(additionalProperties, "items")
+		delete(additionalProperties, "subsidies")
+		delete(additionalProperties, "delivery")
+		delete(additionalProperties, "buyer")
+		delete(additionalProperties, "notes")
+		delete(additionalProperties, "taxSystem")
+		delete(additionalProperties, "cancelRequested")
+		delete(additionalProperties, "expiryDate")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

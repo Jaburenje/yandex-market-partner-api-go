@@ -20,9 +20,10 @@ type OperationStatusType string
 
 // List of OperationStatusType
 const (
-	OPERATIONSTATUSTYPE_IN_PROGRESS OperationStatusType = "IN_PROGRESS"
-	OPERATIONSTATUSTYPE_DONE        OperationStatusType = "DONE"
-	OPERATIONSTATUSTYPE_FAILED      OperationStatusType = "FAILED"
+	OPERATIONSTATUSTYPE_IN_PROGRESS              OperationStatusType = "IN_PROGRESS"
+	OPERATIONSTATUSTYPE_DONE                     OperationStatusType = "DONE"
+	OPERATIONSTATUSTYPE_FAILED                   OperationStatusType = "FAILED"
+	OPERATIONSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API OperationStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of OperationStatusType enum
@@ -30,6 +31,7 @@ var AllowedOperationStatusTypeEnumValues = []OperationStatusType{
 	"IN_PROGRESS",
 	"DONE",
 	"FAILED",
+	"unknown_default_open_api",
 }
 
 func (v *OperationStatusType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *OperationStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OperationStatusType", value)
+	*v = OPERATIONSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOperationStatusTypeFromValue returns a pointer to a valid OperationStatusType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &CreateSizeTablesRequest{}
 // CreateSizeTablesRequest Таблицы размеров для создания.
 type CreateSizeTablesRequest struct {
 	// Таблицы размеров. Обрабатываются по порядку, каждая независимо от остальных.  Суммарно во всех таблицах — не больше 5000 ячеек. Если ячеек больше, запрос не обрабатывается.
-	SizeTables []CreateSizeTableDTO `json:"sizeTables"`
+	SizeTables           []CreateSizeTableDTO `json:"sizeTables"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateSizeTablesRequest CreateSizeTablesRequest
@@ -80,6 +80,11 @@ func (o CreateSizeTablesRequest) MarshalJSON() ([]byte, error) {
 func (o CreateSizeTablesRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["sizeTables"] = o.SizeTables
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *CreateSizeTablesRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateSizeTablesRequest := _CreateSizeTablesRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateSizeTablesRequest)
+	err = json.Unmarshal(data, &varCreateSizeTablesRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateSizeTablesRequest(varCreateSizeTablesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sizeTables")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

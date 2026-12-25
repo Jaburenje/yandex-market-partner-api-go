@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -33,9 +32,10 @@ type CampaignSettingsDTO struct {
 	ShowInPremium *bool `json:"showInPremium,omitempty"`
 	// {% note warning \"Параметр устарел и будет отключен 12.10.2026.\" %}     {% endnote %}  Признак использования внешней интернет-статистики. Возможные значения: * `false` — внешняя интернет-статистика не используется. * `true` — внешняя интернет-статистика используется.
 	// Deprecated
-	UseOpenStat *bool                           `json:"useOpenStat,omitempty"`
-	LocalRegion *CampaignSettingsLocalRegionDTO `json:"localRegion,omitempty"`
-	Taxation    TaxationInfoDTO                 `json:"taxation"`
+	UseOpenStat          *bool                           `json:"useOpenStat,omitempty"`
+	LocalRegion          *CampaignSettingsLocalRegionDTO `json:"localRegion,omitempty"`
+	Taxation             TaxationInfoDTO                 `json:"taxation"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CampaignSettingsDTO CampaignSettingsDTO
@@ -312,6 +312,11 @@ func (o CampaignSettingsDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["localRegion"] = o.LocalRegion
 	}
 	toSerialize["taxation"] = o.Taxation
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -339,15 +344,26 @@ func (o *CampaignSettingsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCampaignSettingsDTO := _CampaignSettingsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCampaignSettingsDTO)
+	err = json.Unmarshal(data, &varCampaignSettingsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CampaignSettingsDTO(varCampaignSettingsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "countryRegion")
+		delete(additionalProperties, "shopName")
+		delete(additionalProperties, "showInContext")
+		delete(additionalProperties, "showInPremium")
+		delete(additionalProperties, "useOpenStat")
+		delete(additionalProperties, "localRegion")
+		delete(additionalProperties, "taxation")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

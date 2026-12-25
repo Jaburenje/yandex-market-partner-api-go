@@ -20,14 +20,16 @@ type CampaignSettingsScheduleSourceType string
 
 // List of CampaignSettingsScheduleSourceType
 const (
-	CAMPAIGNSETTINGSSCHEDULESOURCETYPE_WEB CampaignSettingsScheduleSourceType = "WEB"
-	CAMPAIGNSETTINGSSCHEDULESOURCETYPE_YML CampaignSettingsScheduleSourceType = "YML"
+	CAMPAIGNSETTINGSSCHEDULESOURCETYPE_WEB                      CampaignSettingsScheduleSourceType = "WEB"
+	CAMPAIGNSETTINGSSCHEDULESOURCETYPE_YML                      CampaignSettingsScheduleSourceType = "YML"
+	CAMPAIGNSETTINGSSCHEDULESOURCETYPE_UNKNOWN_DEFAULT_OPEN_API CampaignSettingsScheduleSourceType = "unknown_default_open_api"
 )
 
 // All allowed values of CampaignSettingsScheduleSourceType enum
 var AllowedCampaignSettingsScheduleSourceTypeEnumValues = []CampaignSettingsScheduleSourceType{
 	"WEB",
 	"YML",
+	"unknown_default_open_api",
 }
 
 func (v *CampaignSettingsScheduleSourceType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *CampaignSettingsScheduleSourceType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid CampaignSettingsScheduleSourceType", value)
+	*v = CAMPAIGNSETTINGSSCHEDULESOURCETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewCampaignSettingsScheduleSourceTypeFromValue returns a pointer to a valid CampaignSettingsScheduleSourceType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &UpdateGoodsFeedbackCommentRequest{}
 // UpdateGoodsFeedbackCommentRequest Комментарий к отзыву.
 type UpdateGoodsFeedbackCommentRequest struct {
 	// Идентификатор отзыва.
-	FeedbackId int64                         `json:"feedbackId"`
-	Comment    UpdateGoodsFeedbackCommentDTO `json:"comment"`
+	FeedbackId           int64                         `json:"feedbackId"`
+	Comment              UpdateGoodsFeedbackCommentDTO `json:"comment"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateGoodsFeedbackCommentRequest UpdateGoodsFeedbackCommentRequest
@@ -107,6 +107,11 @@ func (o UpdateGoodsFeedbackCommentRequest) ToMap() (map[string]interface{}, erro
 	toSerialize := map[string]interface{}{}
 	toSerialize["feedbackId"] = o.FeedbackId
 	toSerialize["comment"] = o.Comment
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *UpdateGoodsFeedbackCommentRequest) UnmarshalJSON(data []byte) (err erro
 
 	varUpdateGoodsFeedbackCommentRequest := _UpdateGoodsFeedbackCommentRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateGoodsFeedbackCommentRequest)
+	err = json.Unmarshal(data, &varUpdateGoodsFeedbackCommentRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateGoodsFeedbackCommentRequest(varUpdateGoodsFeedbackCommentRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "feedbackId")
+		delete(additionalProperties, "comment")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

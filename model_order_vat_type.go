@@ -20,19 +20,20 @@ type OrderVatType string
 
 // List of OrderVatType
 const (
-	ORDERVATTYPE_NO_VAT        OrderVatType = "NO_VAT"
-	ORDERVATTYPE_VAT_0         OrderVatType = "VAT_0"
-	ORDERVATTYPE_VAT_10        OrderVatType = "VAT_10"
-	ORDERVATTYPE_VAT_10_110    OrderVatType = "VAT_10_110"
-	ORDERVATTYPE_VAT_20        OrderVatType = "VAT_20"
-	ORDERVATTYPE_VAT_20_120    OrderVatType = "VAT_20_120"
-	ORDERVATTYPE_VAT_18        OrderVatType = "VAT_18"
-	ORDERVATTYPE_VAT_18_118    OrderVatType = "VAT_18_118"
-	ORDERVATTYPE_VAT_12        OrderVatType = "VAT_12"
-	ORDERVATTYPE_VAT_05        OrderVatType = "VAT_05"
-	ORDERVATTYPE_VAT_07        OrderVatType = "VAT_07"
-	ORDERVATTYPE_VAT_22        OrderVatType = "VAT_22"
-	ORDERVATTYPE_UNKNOWN_VALUE OrderVatType = "UNKNOWN_VALUE"
+	ORDERVATTYPE_NO_VAT                   OrderVatType = "NO_VAT"
+	ORDERVATTYPE_VAT_0                    OrderVatType = "VAT_0"
+	ORDERVATTYPE_VAT_10                   OrderVatType = "VAT_10"
+	ORDERVATTYPE_VAT_10_110               OrderVatType = "VAT_10_110"
+	ORDERVATTYPE_VAT_20                   OrderVatType = "VAT_20"
+	ORDERVATTYPE_VAT_20_120               OrderVatType = "VAT_20_120"
+	ORDERVATTYPE_VAT_18                   OrderVatType = "VAT_18"
+	ORDERVATTYPE_VAT_18_118               OrderVatType = "VAT_18_118"
+	ORDERVATTYPE_VAT_12                   OrderVatType = "VAT_12"
+	ORDERVATTYPE_VAT_05                   OrderVatType = "VAT_05"
+	ORDERVATTYPE_VAT_07                   OrderVatType = "VAT_07"
+	ORDERVATTYPE_VAT_22                   OrderVatType = "VAT_22"
+	ORDERVATTYPE_UNKNOWN_VALUE            OrderVatType = "UNKNOWN_VALUE"
+	ORDERVATTYPE_UNKNOWN_DEFAULT_OPEN_API OrderVatType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderVatType enum
@@ -50,6 +51,7 @@ var AllowedOrderVatTypeEnumValues = []OrderVatType{
 	"VAT_07",
 	"VAT_22",
 	"UNKNOWN_VALUE",
+	"unknown_default_open_api",
 }
 
 func (v *OrderVatType) UnmarshalJSON(src []byte) error {
@@ -66,7 +68,8 @@ func (v *OrderVatType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderVatType", value)
+	*v = ORDERVATTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderVatTypeFromValue returns a pointer to a valid OrderVatType

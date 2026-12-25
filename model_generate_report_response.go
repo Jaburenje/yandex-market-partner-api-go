@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GenerateReportResponse{}
 
 // GenerateReportResponse Ответ на запрос генерации отчета или документа.
 type GenerateReportResponse struct {
-	Status ApiResponseStatusType `json:"status"`
-	Result *GenerateReportDTO    `json:"result,omitempty"`
+	Status               ApiResponseStatusType `json:"status"`
+	Result               *GenerateReportDTO    `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateReportResponse GenerateReportResponse
@@ -115,6 +115,11 @@ func (o GenerateReportResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *GenerateReportResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGenerateReportResponse := _GenerateReportResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateReportResponse)
+	err = json.Unmarshal(data, &varGenerateReportResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateReportResponse(varGenerateReportResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

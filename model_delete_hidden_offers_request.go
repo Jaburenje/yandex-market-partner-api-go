@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &DeleteHiddenOffersRequest{}
 // DeleteHiddenOffersRequest Запрос на возобновление показа оферов.
 type DeleteHiddenOffersRequest struct {
 	// Список скрытых товаров.
-	HiddenOffers []HiddenOfferDTO `json:"hiddenOffers"`
+	HiddenOffers         []HiddenOfferDTO `json:"hiddenOffers"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeleteHiddenOffersRequest DeleteHiddenOffersRequest
@@ -80,6 +80,11 @@ func (o DeleteHiddenOffersRequest) MarshalJSON() ([]byte, error) {
 func (o DeleteHiddenOffersRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["hiddenOffers"] = o.HiddenOffers
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *DeleteHiddenOffersRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varDeleteHiddenOffersRequest := _DeleteHiddenOffersRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeleteHiddenOffersRequest)
+	err = json.Unmarshal(data, &varDeleteHiddenOffersRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeleteHiddenOffersRequest(varDeleteHiddenOffersRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "hiddenOffers")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

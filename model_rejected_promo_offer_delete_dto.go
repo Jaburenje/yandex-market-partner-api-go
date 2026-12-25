@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &RejectedPromoOfferDeleteDTO{}
 // RejectedPromoOfferDeleteDTO Информация о товаре и ошибки, которые появились при его удалении.
 type RejectedPromoOfferDeleteDTO struct {
 	// Ваш SKU — идентификатор товара в вашей системе.  Правила использования SKU:  * У каждого товара SKU должен быть свой.  * Уже заданный SKU нельзя освободить и использовать заново для другого товара. Каждый товар должен получать новый идентификатор, до того никогда не использовавшийся в вашем каталоге.  SKU товара можно изменить в кабинете продавца на Маркете. О том, как это сделать, читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/assortment/operations/edit-sku).  {% note warning %}  Пробельные символы в начале и конце значения автоматически удаляются. Например, `\"  SKU123  \"` и `\"SKU123\"` будут обработаны как одинаковые значения.  {% endnote %}  [Что такое SKU и как его назначать](https://yandex.ru/support/marketplace/assortment/add/index.html#fields)
-	OfferId string                             `json:"offerId" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
-	Reason  RejectedPromoOfferDeleteReasonType `json:"reason"`
+	OfferId              string                             `json:"offerId" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
+	Reason               RejectedPromoOfferDeleteReasonType `json:"reason"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _RejectedPromoOfferDeleteDTO RejectedPromoOfferDeleteDTO
@@ -107,6 +107,11 @@ func (o RejectedPromoOfferDeleteDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["offerId"] = o.OfferId
 	toSerialize["reason"] = o.Reason
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *RejectedPromoOfferDeleteDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varRejectedPromoOfferDeleteDTO := _RejectedPromoOfferDeleteDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varRejectedPromoOfferDeleteDTO)
+	err = json.Unmarshal(data, &varRejectedPromoOfferDeleteDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = RejectedPromoOfferDeleteDTO(varRejectedPromoOfferDeleteDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "reason")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

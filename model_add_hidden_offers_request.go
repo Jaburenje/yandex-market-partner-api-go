@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &AddHiddenOffersRequest{}
 // AddHiddenOffersRequest Запрос на скрытие оферов.
 type AddHiddenOffersRequest struct {
 	// Список скрытых товаров.  В рамках одного запроса все значения `offerId` должны быть уникальными. Не допускается передача двух объектов с одинаковым `offerId`.
-	HiddenOffers []HiddenOfferDTO `json:"hiddenOffers"`
+	HiddenOffers         []HiddenOfferDTO `json:"hiddenOffers"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AddHiddenOffersRequest AddHiddenOffersRequest
@@ -80,6 +80,11 @@ func (o AddHiddenOffersRequest) MarshalJSON() ([]byte, error) {
 func (o AddHiddenOffersRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["hiddenOffers"] = o.HiddenOffers
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *AddHiddenOffersRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varAddHiddenOffersRequest := _AddHiddenOffersRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAddHiddenOffersRequest)
+	err = json.Unmarshal(data, &varAddHiddenOffersRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AddHiddenOffersRequest(varAddHiddenOffersRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "hiddenOffers")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

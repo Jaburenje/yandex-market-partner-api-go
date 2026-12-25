@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,7 +24,8 @@ type ChatMessagePayloadDTO struct {
 	Name string `json:"name"`
 	Url  string `json:"url"`
 	// Размер файла в байтах.
-	Size int32 `json:"size"`
+	Size                 int32 `json:"size"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ChatMessagePayloadDTO ChatMessagePayloadDTO
@@ -135,6 +135,11 @@ func (o ChatMessagePayloadDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["name"] = o.Name
 	toSerialize["url"] = o.Url
 	toSerialize["size"] = o.Size
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -164,15 +169,22 @@ func (o *ChatMessagePayloadDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varChatMessagePayloadDTO := _ChatMessagePayloadDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varChatMessagePayloadDTO)
+	err = json.Unmarshal(data, &varChatMessagePayloadDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ChatMessagePayloadDTO(varChatMessagePayloadDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "size")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

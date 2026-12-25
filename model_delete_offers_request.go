@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &DeleteOffersRequest{}
 // DeleteOffersRequest Фильтрации удаляемых товаров по offerIds.
 type DeleteOffersRequest struct {
 	// Список SKU товаров, которые нужно удалить.
-	OfferIds []string `json:"offerIds"`
+	OfferIds             []string `json:"offerIds"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeleteOffersRequest DeleteOffersRequest
@@ -80,6 +80,11 @@ func (o DeleteOffersRequest) MarshalJSON() ([]byte, error) {
 func (o DeleteOffersRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["offerIds"] = o.OfferIds
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *DeleteOffersRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varDeleteOffersRequest := _DeleteOffersRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeleteOffersRequest)
+	err = json.Unmarshal(data, &varDeleteOffersRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeleteOffersRequest(varDeleteOffersRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -20,14 +20,16 @@ type ReturnType string
 
 // List of ReturnType
 const (
-	RETURNTYPE_UNREDEEMED ReturnType = "UNREDEEMED"
-	RETURNTYPE_RETURN     ReturnType = "RETURN"
+	RETURNTYPE_UNREDEEMED               ReturnType = "UNREDEEMED"
+	RETURNTYPE_RETURN                   ReturnType = "RETURN"
+	RETURNTYPE_UNKNOWN_DEFAULT_OPEN_API ReturnType = "unknown_default_open_api"
 )
 
 // All allowed values of ReturnType enum
 var AllowedReturnTypeEnumValues = []ReturnType{
 	"UNREDEEMED",
 	"RETURN",
+	"unknown_default_open_api",
 }
 
 func (v *ReturnType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *ReturnType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ReturnType", value)
+	*v = RETURNTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewReturnTypeFromValue returns a pointer to a valid ReturnType

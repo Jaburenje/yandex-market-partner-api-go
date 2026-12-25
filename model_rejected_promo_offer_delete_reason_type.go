@@ -20,12 +20,14 @@ type RejectedPromoOfferDeleteReasonType string
 
 // List of RejectedPromoOfferDeleteReasonType
 const (
-	REJECTEDPROMOOFFERDELETEREASONTYPE_OFFER_DOES_NOT_EXIST RejectedPromoOfferDeleteReasonType = "OFFER_DOES_NOT_EXIST"
+	REJECTEDPROMOOFFERDELETEREASONTYPE_OFFER_DOES_NOT_EXIST     RejectedPromoOfferDeleteReasonType = "OFFER_DOES_NOT_EXIST"
+	REJECTEDPROMOOFFERDELETEREASONTYPE_UNKNOWN_DEFAULT_OPEN_API RejectedPromoOfferDeleteReasonType = "unknown_default_open_api"
 )
 
 // All allowed values of RejectedPromoOfferDeleteReasonType enum
 var AllowedRejectedPromoOfferDeleteReasonTypeEnumValues = []RejectedPromoOfferDeleteReasonType{
 	"OFFER_DOES_NOT_EXIST",
+	"unknown_default_open_api",
 }
 
 func (v *RejectedPromoOfferDeleteReasonType) UnmarshalJSON(src []byte) error {
@@ -42,7 +44,8 @@ func (v *RejectedPromoOfferDeleteReasonType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid RejectedPromoOfferDeleteReasonType", value)
+	*v = REJECTEDPROMOOFFERDELETEREASONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewRejectedPromoOfferDeleteReasonTypeFromValue returns a pointer to a valid RejectedPromoOfferDeleteReasonType

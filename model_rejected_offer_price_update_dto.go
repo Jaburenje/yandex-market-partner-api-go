@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type RejectedOfferPriceUpdateDTO struct {
 	// Идентификатор кампании (магазина) — технический идентификатор, который представляет ваш магазин в системе Яндекс Маркета при работе через API. Он однозначно связывается с вашим магазином, но предназначен только для автоматизированного взаимодействия.  Его можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете. Нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:  * блок **Идентификатор кампании**; * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не путайте его с: - идентификатором магазина, который отображается в личном кабинете продавца; - рекламными кампаниями.
 	CampaignId *int64 `json:"campaignId,omitempty"`
 	// Причины отклонения элемента.
-	Errors []ApiTypedErrorDTO `json:"errors"`
+	Errors               []ApiTypedErrorDTO `json:"errors"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _RejectedOfferPriceUpdateDTO RejectedOfferPriceUpdateDTO
@@ -145,6 +145,11 @@ func (o RejectedOfferPriceUpdateDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["campaignId"] = o.CampaignId
 	}
 	toSerialize["errors"] = o.Errors
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -173,15 +178,22 @@ func (o *RejectedOfferPriceUpdateDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varRejectedOfferPriceUpdateDTO := _RejectedOfferPriceUpdateDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varRejectedOfferPriceUpdateDTO)
+	err = json.Unmarshal(data, &varRejectedOfferPriceUpdateDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = RejectedOfferPriceUpdateDTO(varRejectedOfferPriceUpdateDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "errors")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -30,6 +30,7 @@ const (
 	RETURNDECISIONTYPE_PARTIAL_MONEY_REFUND            ReturnDecisionType = "PARTIAL_MONEY_REFUND"
 	RETURNDECISIONTYPE_OTHER_DECISION                  ReturnDecisionType = "OTHER_DECISION"
 	RETURNDECISIONTYPE_UNKNOWN                         ReturnDecisionType = "UNKNOWN"
+	RETURNDECISIONTYPE_UNKNOWN_DEFAULT_OPEN_API        ReturnDecisionType = "unknown_default_open_api"
 )
 
 // All allowed values of ReturnDecisionType enum
@@ -44,6 +45,7 @@ var AllowedReturnDecisionTypeEnumValues = []ReturnDecisionType{
 	"PARTIAL_MONEY_REFUND",
 	"OTHER_DECISION",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *ReturnDecisionType) UnmarshalJSON(src []byte) error {
@@ -60,7 +62,8 @@ func (v *ReturnDecisionType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ReturnDecisionType", value)
+	*v = RETURNDECISIONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewReturnDecisionTypeFromValue returns a pointer to a valid ReturnDecisionType

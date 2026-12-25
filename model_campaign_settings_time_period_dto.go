@@ -22,8 +22,11 @@ type CampaignSettingsTimePeriodDTO struct {
 	// Формат даты: `ДД-ММ-ГГГГ`.
 	FromDate *string `json:"fromDate,omitempty"`
 	// Формат даты: `ДД-ММ-ГГГГ`.
-	ToDate *string `json:"toDate,omitempty"`
+	ToDate               *string `json:"toDate,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CampaignSettingsTimePeriodDTO CampaignSettingsTimePeriodDTO
 
 // NewCampaignSettingsTimePeriodDTO instantiates a new CampaignSettingsTimePeriodDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o CampaignSettingsTimePeriodDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ToDate) {
 		toSerialize["toDate"] = o.ToDate
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CampaignSettingsTimePeriodDTO) UnmarshalJSON(data []byte) (err error) {
+	varCampaignSettingsTimePeriodDTO := _CampaignSettingsTimePeriodDTO{}
+
+	err = json.Unmarshal(data, &varCampaignSettingsTimePeriodDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CampaignSettingsTimePeriodDTO(varCampaignSettingsTimePeriodDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "fromDate")
+		delete(additionalProperties, "toDate")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCampaignSettingsTimePeriodDTO struct {

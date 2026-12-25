@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type EtrnIdentifierDTO struct {
 	// Наименование идентификатора.
 	Identifier string `json:"identifier" validate:"regexp=^YLOG_ID$"`
 	// Значение идентификатора.
-	Value string `json:"value" validate:"regexp=^SCM_[0-9]{1\\,19}$"`
+	Value                string `json:"value" validate:"regexp=^SCM_[0-9]{1\\,19}$"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _EtrnIdentifierDTO EtrnIdentifierDTO
@@ -108,6 +108,11 @@ func (o EtrnIdentifierDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["identifier"] = o.Identifier
 	toSerialize["value"] = o.Value
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *EtrnIdentifierDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varEtrnIdentifierDTO := _EtrnIdentifierDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varEtrnIdentifierDTO)
+	err = json.Unmarshal(data, &varEtrnIdentifierDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = EtrnIdentifierDTO(varEtrnIdentifierDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "identifier")
+		delete(additionalProperties, "value")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

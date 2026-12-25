@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type BusinessOrderBoxLayoutDTO struct {
 	// Идентификатор коробки.
 	BoxId int64 `json:"boxId"`
 	// Идентификатор грузового места в системе магазина.
-	Barcode string `json:"barcode"`
+	Barcode              string `json:"barcode"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BusinessOrderBoxLayoutDTO BusinessOrderBoxLayoutDTO
@@ -136,6 +136,11 @@ func (o BusinessOrderBoxLayoutDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["items"] = o.Items
 	toSerialize["boxId"] = o.BoxId
 	toSerialize["barcode"] = o.Barcode
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *BusinessOrderBoxLayoutDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varBusinessOrderBoxLayoutDTO := _BusinessOrderBoxLayoutDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBusinessOrderBoxLayoutDTO)
+	err = json.Unmarshal(data, &varBusinessOrderBoxLayoutDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BusinessOrderBoxLayoutDTO(varBusinessOrderBoxLayoutDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "items")
+		delete(additionalProperties, "boxId")
+		delete(additionalProperties, "barcode")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

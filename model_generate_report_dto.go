@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,6 +24,7 @@ type GenerateReportDTO struct {
 	ReportId string `json:"reportId" validate:"regexp=^[A-Za-z0-9_-]+$"`
 	// Ожидаемая продолжительность генерации в миллисекундах.
 	EstimatedGenerationTime int64 `json:"estimatedGenerationTime"`
+	AdditionalProperties    map[string]interface{}
 }
 
 type _GenerateReportDTO GenerateReportDTO
@@ -108,6 +108,11 @@ func (o GenerateReportDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["reportId"] = o.ReportId
 	toSerialize["estimatedGenerationTime"] = o.EstimatedGenerationTime
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *GenerateReportDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGenerateReportDTO := _GenerateReportDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateReportDTO)
+	err = json.Unmarshal(data, &varGenerateReportDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateReportDTO(varGenerateReportDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reportId")
+		delete(additionalProperties, "estimatedGenerationTime")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

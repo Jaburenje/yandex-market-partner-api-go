@@ -50,9 +50,12 @@ type OrderDeliveryAddressDTO struct {
 	// Телефон получателя заказа.
 	Phone *string `json:"phone,omitempty"`
 	// Фамилия, имя и отчество получателя заказа.
-	Recipient *string `json:"recipient,omitempty"`
-	Gps       *GpsDTO `json:"gps,omitempty"`
+	Recipient            *string `json:"recipient,omitempty"`
+	Gps                  *GpsDTO `json:"gps,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrderDeliveryAddressDTO OrderDeliveryAddressDTO
 
 // NewOrderDeliveryAddressDTO instantiates a new OrderDeliveryAddressDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -676,7 +679,49 @@ func (o OrderDeliveryAddressDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Gps) {
 		toSerialize["gps"] = o.Gps
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrderDeliveryAddressDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrderDeliveryAddressDTO := _OrderDeliveryAddressDTO{}
+
+	err = json.Unmarshal(data, &varOrderDeliveryAddressDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrderDeliveryAddressDTO(varOrderDeliveryAddressDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "country")
+		delete(additionalProperties, "postcode")
+		delete(additionalProperties, "city")
+		delete(additionalProperties, "district")
+		delete(additionalProperties, "subway")
+		delete(additionalProperties, "street")
+		delete(additionalProperties, "house")
+		delete(additionalProperties, "estate")
+		delete(additionalProperties, "block")
+		delete(additionalProperties, "building")
+		delete(additionalProperties, "entrance")
+		delete(additionalProperties, "entryphone")
+		delete(additionalProperties, "floor")
+		delete(additionalProperties, "apartment")
+		delete(additionalProperties, "phone")
+		delete(additionalProperties, "recipient")
+		delete(additionalProperties, "gps")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrderDeliveryAddressDTO struct {

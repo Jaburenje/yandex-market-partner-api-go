@@ -20,14 +20,16 @@ type LicenseType string
 
 // List of LicenseType
 const (
-	LICENSETYPE_ALCOHOL LicenseType = "ALCOHOL"
-	LICENSETYPE_UNKNOWN LicenseType = "UNKNOWN"
+	LICENSETYPE_ALCOHOL                  LicenseType = "ALCOHOL"
+	LICENSETYPE_UNKNOWN                  LicenseType = "UNKNOWN"
+	LICENSETYPE_UNKNOWN_DEFAULT_OPEN_API LicenseType = "unknown_default_open_api"
 )
 
 // All allowed values of LicenseType enum
 var AllowedLicenseTypeEnumValues = []LicenseType{
 	"ALCOHOL",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *LicenseType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *LicenseType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid LicenseType", value)
+	*v = LICENSETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewLicenseTypeFromValue returns a pointer to a valid LicenseType

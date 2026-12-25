@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,7 +20,8 @@ var _ MappedNullable = &UpdateGoodsQuestionTextEntityDTO{}
 
 // UpdateGoodsQuestionTextEntityDTO Информация о созданном ответе или комментария.  Возвращается только для запроса создания.
 type UpdateGoodsQuestionTextEntityDTO struct {
-	Entity TypedQuestionsTextEntityIdDTO `json:"entity"`
+	Entity               TypedQuestionsTextEntityIdDTO `json:"entity"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateGoodsQuestionTextEntityDTO UpdateGoodsQuestionTextEntityDTO
@@ -79,6 +79,11 @@ func (o UpdateGoodsQuestionTextEntityDTO) MarshalJSON() ([]byte, error) {
 func (o UpdateGoodsQuestionTextEntityDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["entity"] = o.Entity
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *UpdateGoodsQuestionTextEntityDTO) UnmarshalJSON(data []byte) (err error
 
 	varUpdateGoodsQuestionTextEntityDTO := _UpdateGoodsQuestionTextEntityDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateGoodsQuestionTextEntityDTO)
+	err = json.Unmarshal(data, &varUpdateGoodsQuestionTextEntityDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateGoodsQuestionTextEntityDTO(varUpdateGoodsQuestionTextEntityDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "entity")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

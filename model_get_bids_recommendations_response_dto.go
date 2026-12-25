@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GetBidsRecommendationsResponseDTO{}
 // GetBidsRecommendationsResponseDTO Список товаров с рекомендованными ставками.
 type GetBidsRecommendationsResponseDTO struct {
 	// Список товаров с рекомендованными ставками.
-	Recommendations []SkuBidRecommendationItemDTO `json:"recommendations"`
+	Recommendations      []SkuBidRecommendationItemDTO `json:"recommendations"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetBidsRecommendationsResponseDTO GetBidsRecommendationsResponseDTO
@@ -80,6 +80,11 @@ func (o GetBidsRecommendationsResponseDTO) MarshalJSON() ([]byte, error) {
 func (o GetBidsRecommendationsResponseDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["recommendations"] = o.Recommendations
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GetBidsRecommendationsResponseDTO) UnmarshalJSON(data []byte) (err erro
 
 	varGetBidsRecommendationsResponseDTO := _GetBidsRecommendationsResponseDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetBidsRecommendationsResponseDTO)
+	err = json.Unmarshal(data, &varGetBidsRecommendationsResponseDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetBidsRecommendationsResponseDTO(varGetBidsRecommendationsResponseDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "recommendations")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

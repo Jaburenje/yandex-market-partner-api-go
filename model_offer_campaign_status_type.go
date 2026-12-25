@@ -20,16 +20,17 @@ type OfferCampaignStatusType string
 
 // List of OfferCampaignStatusType
 const (
-	OFFERCAMPAIGNSTATUSTYPE_PUBLISHED              OfferCampaignStatusType = "PUBLISHED"
-	OFFERCAMPAIGNSTATUSTYPE_CHECKING               OfferCampaignStatusType = "CHECKING"
-	OFFERCAMPAIGNSTATUSTYPE_DISABLED_BY_PARTNER    OfferCampaignStatusType = "DISABLED_BY_PARTNER"
-	OFFERCAMPAIGNSTATUSTYPE_DISABLED_AUTOMATICALLY OfferCampaignStatusType = "DISABLED_AUTOMATICALLY"
-	OFFERCAMPAIGNSTATUSTYPE_REJECTED_BY_MARKET     OfferCampaignStatusType = "REJECTED_BY_MARKET"
-	OFFERCAMPAIGNSTATUSTYPE_CREATING_CARD          OfferCampaignStatusType = "CREATING_CARD"
-	OFFERCAMPAIGNSTATUSTYPE_NO_CARD                OfferCampaignStatusType = "NO_CARD"
-	OFFERCAMPAIGNSTATUSTYPE_NO_STOCKS              OfferCampaignStatusType = "NO_STOCKS"
-	OFFERCAMPAIGNSTATUSTYPE_ARCHIVED               OfferCampaignStatusType = "ARCHIVED"
-	OFFERCAMPAIGNSTATUSTYPE_READY_FOR_PUBLICATION  OfferCampaignStatusType = "READY_FOR_PUBLICATION"
+	OFFERCAMPAIGNSTATUSTYPE_PUBLISHED                OfferCampaignStatusType = "PUBLISHED"
+	OFFERCAMPAIGNSTATUSTYPE_CHECKING                 OfferCampaignStatusType = "CHECKING"
+	OFFERCAMPAIGNSTATUSTYPE_DISABLED_BY_PARTNER      OfferCampaignStatusType = "DISABLED_BY_PARTNER"
+	OFFERCAMPAIGNSTATUSTYPE_DISABLED_AUTOMATICALLY   OfferCampaignStatusType = "DISABLED_AUTOMATICALLY"
+	OFFERCAMPAIGNSTATUSTYPE_REJECTED_BY_MARKET       OfferCampaignStatusType = "REJECTED_BY_MARKET"
+	OFFERCAMPAIGNSTATUSTYPE_CREATING_CARD            OfferCampaignStatusType = "CREATING_CARD"
+	OFFERCAMPAIGNSTATUSTYPE_NO_CARD                  OfferCampaignStatusType = "NO_CARD"
+	OFFERCAMPAIGNSTATUSTYPE_NO_STOCKS                OfferCampaignStatusType = "NO_STOCKS"
+	OFFERCAMPAIGNSTATUSTYPE_ARCHIVED                 OfferCampaignStatusType = "ARCHIVED"
+	OFFERCAMPAIGNSTATUSTYPE_READY_FOR_PUBLICATION    OfferCampaignStatusType = "READY_FOR_PUBLICATION"
+	OFFERCAMPAIGNSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API OfferCampaignStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of OfferCampaignStatusType enum
@@ -44,6 +45,7 @@ var AllowedOfferCampaignStatusTypeEnumValues = []OfferCampaignStatusType{
 	"NO_STOCKS",
 	"ARCHIVED",
 	"READY_FOR_PUBLICATION",
+	"unknown_default_open_api",
 }
 
 func (v *OfferCampaignStatusType) UnmarshalJSON(src []byte) error {
@@ -60,7 +62,8 @@ func (v *OfferCampaignStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OfferCampaignStatusType", value)
+	*v = OFFERCAMPAIGNSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOfferCampaignStatusTypeFromValue returns a pointer to a valid OfferCampaignStatusType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,8 +23,9 @@ type GenerateKeyIndicatorsRequest struct {
 	// Идентификатор кабинета. {% if audience == \"partner\" %}Чтобы его узнать, воспользуйтесь запросом [GET v2/campaigns](../../reference/campaigns/getCampaigns.md).  ℹ️ [Что такое кабинет и магазин на Маркете](https://yandex.ru/support/marketplace/account/introduction.html) {% endif %}
 	BusinessId *int64 `json:"businessId,omitempty"`
 	// Идентификатор кампании (магазина) — технический идентификатор, который представляет ваш магазин в системе Яндекс Маркета при работе через API. Он однозначно связывается с вашим магазином, но предназначен только для автоматизированного взаимодействия.  Его можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете. Нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:  * блок **Идентификатор кампании**; * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не путайте его с: - идентификатором магазина, который отображается в личном кабинете продавца; - рекламными кампаниями.
-	CampaignId        *int64                                   `json:"campaignId,omitempty"`
-	DetalizationLevel KeyIndicatorsReportDetalizationLevelType `json:"detalizationLevel"`
+	CampaignId           *int64                                   `json:"campaignId,omitempty"`
+	DetalizationLevel    KeyIndicatorsReportDetalizationLevelType `json:"detalizationLevel"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateKeyIndicatorsRequest GenerateKeyIndicatorsRequest
@@ -153,6 +153,11 @@ func (o GenerateKeyIndicatorsRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["campaignId"] = o.CampaignId
 	}
 	toSerialize["detalizationLevel"] = o.DetalizationLevel
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -180,15 +185,22 @@ func (o *GenerateKeyIndicatorsRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGenerateKeyIndicatorsRequest := _GenerateKeyIndicatorsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateKeyIndicatorsRequest)
+	err = json.Unmarshal(data, &varGenerateKeyIndicatorsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateKeyIndicatorsRequest(varGenerateKeyIndicatorsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "businessId")
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "detalizationLevel")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

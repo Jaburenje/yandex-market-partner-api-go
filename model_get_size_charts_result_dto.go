@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type GetSizeChartsResultDTO struct {
 	// Идентификатор размерной характеристики из запроса.
 	SizeParameterId int64 `json:"sizeParameterId"`
 	// Размерные сетки и обмеры, которые можно использовать в таблицах размеров: сначала сетки, затем обмеры.
-	SizeCharts []SizeChartInfoDTO `json:"sizeCharts"`
+	SizeCharts           []SizeChartInfoDTO `json:"sizeCharts"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetSizeChartsResultDTO GetSizeChartsResultDTO
@@ -108,6 +108,11 @@ func (o GetSizeChartsResultDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["sizeParameterId"] = o.SizeParameterId
 	toSerialize["sizeCharts"] = o.SizeCharts
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *GetSizeChartsResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetSizeChartsResultDTO := _GetSizeChartsResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetSizeChartsResultDTO)
+	err = json.Unmarshal(data, &varGetSizeChartsResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetSizeChartsResultDTO(varGetSizeChartsResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sizeParameterId")
+		delete(additionalProperties, "sizeCharts")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

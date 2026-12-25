@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &PriceQuarantineVerdictParameterDTO{}
 type PriceQuarantineVerdictParameterDTO struct {
 	Name PriceQuarantineVerdictParamNameType `json:"name"`
 	// Значение параметра.
-	Value string `json:"value"`
+	Value                string `json:"value"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PriceQuarantineVerdictParameterDTO PriceQuarantineVerdictParameterDTO
@@ -107,6 +107,11 @@ func (o PriceQuarantineVerdictParameterDTO) ToMap() (map[string]interface{}, err
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
 	toSerialize["value"] = o.Value
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *PriceQuarantineVerdictParameterDTO) UnmarshalJSON(data []byte) (err err
 
 	varPriceQuarantineVerdictParameterDTO := _PriceQuarantineVerdictParameterDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPriceQuarantineVerdictParameterDTO)
+	err = json.Unmarshal(data, &varPriceQuarantineVerdictParameterDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PriceQuarantineVerdictParameterDTO(varPriceQuarantineVerdictParameterDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "value")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

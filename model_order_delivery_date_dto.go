@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &OrderDeliveryDateDTO{}
 // OrderDeliveryDateDTO Информация о новой дате доставки заказа.
 type OrderDeliveryDateDTO struct {
 	// Новая дата доставки заказа.  Формат даты: `ГГГГ-ММ-ДД`.
-	ToDate string `json:"toDate"`
+	ToDate               string `json:"toDate"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderDeliveryDateDTO OrderDeliveryDateDTO
@@ -80,6 +80,11 @@ func (o OrderDeliveryDateDTO) MarshalJSON() ([]byte, error) {
 func (o OrderDeliveryDateDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["toDate"] = o.ToDate
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *OrderDeliveryDateDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderDeliveryDateDTO := _OrderDeliveryDateDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderDeliveryDateDTO)
+	err = json.Unmarshal(data, &varOrderDeliveryDateDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderDeliveryDateDTO(varOrderDeliveryDateDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "toDate")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

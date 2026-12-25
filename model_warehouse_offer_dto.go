@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -28,7 +27,8 @@ type WarehouseOfferDTO struct {
 	// Информация об остатках.
 	Stocks []WarehouseStockDTO `json:"stocks"`
 	// Дата и время последнего обновления информации об остатках.  Формат даты и времени: ISO 8601 со смещением относительно UTC. Например, `2023-11-21T00:42:42+03:00`.
-	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
+	UpdatedAt            *time.Time `json:"updatedAt,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WarehouseOfferDTO WarehouseOfferDTO
@@ -182,6 +182,11 @@ func (o WarehouseOfferDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UpdatedAt) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -210,15 +215,23 @@ func (o *WarehouseOfferDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varWarehouseOfferDTO := _WarehouseOfferDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWarehouseOfferDTO)
+	err = json.Unmarshal(data, &varWarehouseOfferDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WarehouseOfferDTO(varWarehouseOfferDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "turnoverSummary")
+		delete(additionalProperties, "stocks")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

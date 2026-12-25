@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,7 +27,8 @@ type PromoOfferBestPriceLevelsDTO struct {
 	// Максимальная цена для участия на уровне **Супербестселлер**.  Указывается в рублях.
 	SuperBestLevel int64 `json:"superBestLevel"`
 	// Максимальная цена для участия на уровне **Топ-бестселлер**.  Указывается в рублях.
-	TopBestLevel int64 `json:"topBestLevel"`
+	TopBestLevel         int64 `json:"topBestLevel"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PromoOfferBestPriceLevelsDTO PromoOfferBestPriceLevelsDTO
@@ -164,6 +164,11 @@ func (o PromoOfferBestPriceLevelsDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["bestLevel"] = o.BestLevel
 	toSerialize["superBestLevel"] = o.SuperBestLevel
 	toSerialize["topBestLevel"] = o.TopBestLevel
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -194,15 +199,23 @@ func (o *PromoOfferBestPriceLevelsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varPromoOfferBestPriceLevelsDTO := _PromoOfferBestPriceLevelsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPromoOfferBestPriceLevelsDTO)
+	err = json.Unmarshal(data, &varPromoOfferBestPriceLevelsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PromoOfferBestPriceLevelsDTO(varPromoOfferBestPriceLevelsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "lightBestLevel")
+		delete(additionalProperties, "bestLevel")
+		delete(additionalProperties, "superBestLevel")
+		delete(additionalProperties, "topBestLevel")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

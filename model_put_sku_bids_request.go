@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &PutSkuBidsRequest{}
 // PutSkuBidsRequest description.
 type PutSkuBidsRequest struct {
 	// Список товаров и ставки для продвижения, которые на них нужно установить.
-	Bids []SkuBidItemDTO `json:"bids"`
+	Bids                 []SkuBidItemDTO `json:"bids"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PutSkuBidsRequest PutSkuBidsRequest
@@ -80,6 +80,11 @@ func (o PutSkuBidsRequest) MarshalJSON() ([]byte, error) {
 func (o PutSkuBidsRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["bids"] = o.Bids
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *PutSkuBidsRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varPutSkuBidsRequest := _PutSkuBidsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPutSkuBidsRequest)
+	err = json.Unmarshal(data, &varPutSkuBidsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PutSkuBidsRequest(varPutSkuBidsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "bids")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

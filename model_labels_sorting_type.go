@@ -22,12 +22,14 @@ type LabelsSortingType string
 const (
 	LABELSSORTINGTYPE_SORT_BY_GIVEN_ORDER      LabelsSortingType = "SORT_BY_GIVEN_ORDER"
 	LABELSSORTINGTYPE_SORT_BY_ORDER_CREATED_AT LabelsSortingType = "SORT_BY_ORDER_CREATED_AT"
+	LABELSSORTINGTYPE_UNKNOWN_DEFAULT_OPEN_API LabelsSortingType = "unknown_default_open_api"
 )
 
 // All allowed values of LabelsSortingType enum
 var AllowedLabelsSortingTypeEnumValues = []LabelsSortingType{
 	"SORT_BY_GIVEN_ORDER",
 	"SORT_BY_ORDER_CREATED_AT",
+	"unknown_default_open_api",
 }
 
 func (v *LabelsSortingType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *LabelsSortingType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid LabelsSortingType", value)
+	*v = LABELSSORTINGTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewLabelsSortingTypeFromValue returns a pointer to a valid LabelsSortingType

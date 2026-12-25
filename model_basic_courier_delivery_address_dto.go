@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &BasicCourierDeliveryAddressDTO{}
 // BasicCourierDeliveryAddressDTO Адрес доставки.
 type BasicCourierDeliveryAddressDTO struct {
 	// Полный адрес с точностью до номера дома.
-	FullAddress string `json:"fullAddress"`
+	FullAddress          string `json:"fullAddress"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BasicCourierDeliveryAddressDTO BasicCourierDeliveryAddressDTO
@@ -80,6 +80,11 @@ func (o BasicCourierDeliveryAddressDTO) MarshalJSON() ([]byte, error) {
 func (o BasicCourierDeliveryAddressDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["fullAddress"] = o.FullAddress
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *BasicCourierDeliveryAddressDTO) UnmarshalJSON(data []byte) (err error) 
 
 	varBasicCourierDeliveryAddressDTO := _BasicCourierDeliveryAddressDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBasicCourierDeliveryAddressDTO)
+	err = json.Unmarshal(data, &varBasicCourierDeliveryAddressDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BasicCourierDeliveryAddressDTO(varBasicCourierDeliveryAddressDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "fullAddress")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

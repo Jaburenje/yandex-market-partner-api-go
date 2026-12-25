@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,7 +24,8 @@ type ScheduleDayDTO struct {
 	// Время начала рабочего дня.  Формат: `ЧЧ:ММ`.
 	StartTime string `json:"startTime" validate:"regexp=^([0-1][0-9]|2[0-3]):[0-5][0-9]$"`
 	// Время конца рабочего дня.  Формат: `ЧЧ:ММ`.
-	EndTime string `json:"endTime" validate:"regexp=^([0-1][0-9]|2[0-3]):[0-5][0-9]$"`
+	EndTime              string `json:"endTime" validate:"regexp=^([0-1][0-9]|2[0-3]):[0-5][0-9]$"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ScheduleDayDTO ScheduleDayDTO
@@ -135,6 +135,11 @@ func (o ScheduleDayDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["day"] = o.Day
 	toSerialize["startTime"] = o.StartTime
 	toSerialize["endTime"] = o.EndTime
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -164,15 +169,22 @@ func (o *ScheduleDayDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varScheduleDayDTO := _ScheduleDayDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varScheduleDayDTO)
+	err = json.Unmarshal(data, &varScheduleDayDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ScheduleDayDTO(varScheduleDayDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "day")
+		delete(additionalProperties, "startTime")
+		delete(additionalProperties, "endTime")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

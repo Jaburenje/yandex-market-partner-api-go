@@ -20,9 +20,10 @@ type WarehouseProgramType string
 
 // List of WarehouseProgramType
 const (
-	WAREHOUSEPROGRAMTYPE_FBS     WarehouseProgramType = "FBS"
-	WAREHOUSEPROGRAMTYPE_DBS     WarehouseProgramType = "DBS"
-	WAREHOUSEPROGRAMTYPE_EXPRESS WarehouseProgramType = "EXPRESS"
+	WAREHOUSEPROGRAMTYPE_FBS                      WarehouseProgramType = "FBS"
+	WAREHOUSEPROGRAMTYPE_DBS                      WarehouseProgramType = "DBS"
+	WAREHOUSEPROGRAMTYPE_EXPRESS                  WarehouseProgramType = "EXPRESS"
+	WAREHOUSEPROGRAMTYPE_UNKNOWN_DEFAULT_OPEN_API WarehouseProgramType = "unknown_default_open_api"
 )
 
 // All allowed values of WarehouseProgramType enum
@@ -30,6 +31,7 @@ var AllowedWarehouseProgramTypeEnumValues = []WarehouseProgramType{
 	"FBS",
 	"DBS",
 	"EXPRESS",
+	"unknown_default_open_api",
 }
 
 func (v *WarehouseProgramType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *WarehouseProgramType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid WarehouseProgramType", value)
+	*v = WAREHOUSEPROGRAMTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewWarehouseProgramTypeFromValue returns a pointer to a valid WarehouseProgramType

@@ -20,9 +20,10 @@ type OrdersStatsShopServiceType string
 
 // List of OrdersStatsShopServiceType
 const (
-	ORDERSSTATSSHOPSERVICETYPE_INSTALLATION OrdersStatsShopServiceType = "INSTALLATION"
-	ORDERSSTATSSHOPSERVICETYPE_ASSEMBLY     OrdersStatsShopServiceType = "ASSEMBLY"
-	ORDERSSTATSSHOPSERVICETYPE_UTILIZATION  OrdersStatsShopServiceType = "UTILIZATION"
+	ORDERSSTATSSHOPSERVICETYPE_INSTALLATION             OrdersStatsShopServiceType = "INSTALLATION"
+	ORDERSSTATSSHOPSERVICETYPE_ASSEMBLY                 OrdersStatsShopServiceType = "ASSEMBLY"
+	ORDERSSTATSSHOPSERVICETYPE_UTILIZATION              OrdersStatsShopServiceType = "UTILIZATION"
+	ORDERSSTATSSHOPSERVICETYPE_UNKNOWN_DEFAULT_OPEN_API OrdersStatsShopServiceType = "unknown_default_open_api"
 )
 
 // All allowed values of OrdersStatsShopServiceType enum
@@ -30,6 +31,7 @@ var AllowedOrdersStatsShopServiceTypeEnumValues = []OrdersStatsShopServiceType{
 	"INSTALLATION",
 	"ASSEMBLY",
 	"UTILIZATION",
+	"unknown_default_open_api",
 }
 
 func (v *OrdersStatsShopServiceType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *OrdersStatsShopServiceType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrdersStatsShopServiceType", value)
+	*v = ORDERSSTATSSHOPSERVICETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrdersStatsShopServiceTypeFromValue returns a pointer to a valid OrdersStatsShopServiceType

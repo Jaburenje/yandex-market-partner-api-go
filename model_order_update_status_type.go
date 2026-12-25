@@ -20,14 +20,16 @@ type OrderUpdateStatusType string
 
 // List of OrderUpdateStatusType
 const (
-	ORDERUPDATESTATUSTYPE_OK    OrderUpdateStatusType = "OK"
-	ORDERUPDATESTATUSTYPE_ERROR OrderUpdateStatusType = "ERROR"
+	ORDERUPDATESTATUSTYPE_OK                       OrderUpdateStatusType = "OK"
+	ORDERUPDATESTATUSTYPE_ERROR                    OrderUpdateStatusType = "ERROR"
+	ORDERUPDATESTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API OrderUpdateStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderUpdateStatusType enum
 var AllowedOrderUpdateStatusTypeEnumValues = []OrderUpdateStatusType{
 	"OK",
 	"ERROR",
+	"unknown_default_open_api",
 }
 
 func (v *OrderUpdateStatusType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *OrderUpdateStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderUpdateStatusType", value)
+	*v = ORDERUPDATESTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderUpdateStatusTypeFromValue returns a pointer to a valid OrderUpdateStatusType

@@ -20,9 +20,10 @@ type OrderDeliveryPartnerType string
 
 // List of OrderDeliveryPartnerType
 const (
-	ORDERDELIVERYPARTNERTYPE_SHOP          OrderDeliveryPartnerType = "SHOP"
-	ORDERDELIVERYPARTNERTYPE_YANDEX_MARKET OrderDeliveryPartnerType = "YANDEX_MARKET"
-	ORDERDELIVERYPARTNERTYPE_UNKNOWN       OrderDeliveryPartnerType = "UNKNOWN"
+	ORDERDELIVERYPARTNERTYPE_SHOP                     OrderDeliveryPartnerType = "SHOP"
+	ORDERDELIVERYPARTNERTYPE_YANDEX_MARKET            OrderDeliveryPartnerType = "YANDEX_MARKET"
+	ORDERDELIVERYPARTNERTYPE_UNKNOWN                  OrderDeliveryPartnerType = "UNKNOWN"
+	ORDERDELIVERYPARTNERTYPE_UNKNOWN_DEFAULT_OPEN_API OrderDeliveryPartnerType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderDeliveryPartnerType enum
@@ -30,6 +31,7 @@ var AllowedOrderDeliveryPartnerTypeEnumValues = []OrderDeliveryPartnerType{
 	"SHOP",
 	"YANDEX_MARKET",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *OrderDeliveryPartnerType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *OrderDeliveryPartnerType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderDeliveryPartnerType", value)
+	*v = ORDERDELIVERYPARTNERTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderDeliveryPartnerTypeFromValue returns a pointer to a valid OrderDeliveryPartnerType

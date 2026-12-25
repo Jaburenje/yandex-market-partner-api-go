@@ -20,14 +20,16 @@ type CategoryErrorType string
 
 // List of CategoryErrorType
 const (
-	CATEGORYERRORTYPE_UNKNOWN_CATEGORY     CategoryErrorType = "UNKNOWN_CATEGORY"
-	CATEGORYERRORTYPE_CATEGORY_IS_NOT_LEAF CategoryErrorType = "CATEGORY_IS_NOT_LEAF"
+	CATEGORYERRORTYPE_UNKNOWN_CATEGORY         CategoryErrorType = "UNKNOWN_CATEGORY"
+	CATEGORYERRORTYPE_CATEGORY_IS_NOT_LEAF     CategoryErrorType = "CATEGORY_IS_NOT_LEAF"
+	CATEGORYERRORTYPE_UNKNOWN_DEFAULT_OPEN_API CategoryErrorType = "unknown_default_open_api"
 )
 
 // All allowed values of CategoryErrorType enum
 var AllowedCategoryErrorTypeEnumValues = []CategoryErrorType{
 	"UNKNOWN_CATEGORY",
 	"CATEGORY_IS_NOT_LEAF",
+	"unknown_default_open_api",
 }
 
 func (v *CategoryErrorType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *CategoryErrorType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid CategoryErrorType", value)
+	*v = CATEGORYERRORTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewCategoryErrorTypeFromValue returns a pointer to a valid CategoryErrorType

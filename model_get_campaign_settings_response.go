@@ -19,8 +19,11 @@ var _ MappedNullable = &GetCampaignSettingsResponse{}
 
 // GetCampaignSettingsResponse Ответ на запрос настроек магазина.
 type GetCampaignSettingsResponse struct {
-	Settings *CampaignSettingsDTO `json:"settings,omitempty"`
+	Settings             *CampaignSettingsDTO `json:"settings,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetCampaignSettingsResponse GetCampaignSettingsResponse
 
 // NewGetCampaignSettingsResponse instantiates a new GetCampaignSettingsResponse object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o GetCampaignSettingsResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Settings) {
 		toSerialize["settings"] = o.Settings
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetCampaignSettingsResponse) UnmarshalJSON(data []byte) (err error) {
+	varGetCampaignSettingsResponse := _GetCampaignSettingsResponse{}
+
+	err = json.Unmarshal(data, &varGetCampaignSettingsResponse)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetCampaignSettingsResponse(varGetCampaignSettingsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "settings")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetCampaignSettingsResponse struct {

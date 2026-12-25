@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -32,7 +31,8 @@ type CreateOrderDTO struct {
 	// Признак создания черновика заказа.  * `true` — Маркет создаст заказ в статусе `RESERVED` и будет ждать подтверждения от магазина. * `false` — Маркет создаст заказ в статусе `PROCESSING` с подстатусом `STARTED` и начнёт его обработку, дополнительных подтверждений не требуется.
 	Draft *bool `json:"draft,omitempty"`
 	// Признак тестового заказа.  * `true` — позволяет проверить работу магазина и его API на [тестовых заказах](../../concepts/sandbox.md). Такой заказ не будет отгружен и не влияет на остатки. * `false` — настоящий заказ.
-	Fake *bool `json:"fake,omitempty"`
+	Fake                 *bool `json:"fake,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateOrderDTO CreateOrderDTO
@@ -298,6 +298,11 @@ func (o CreateOrderDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Fake) {
 		toSerialize["fake"] = o.Fake
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -330,15 +335,27 @@ func (o *CreateOrderDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateOrderDTO := _CreateOrderDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateOrderDTO)
+	err = json.Unmarshal(data, &varCreateOrderDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateOrderDTO(varCreateOrderDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "externalOrderId")
+		delete(additionalProperties, "itemsDelivery")
+		delete(additionalProperties, "destination")
+		delete(additionalProperties, "customer")
+		delete(additionalProperties, "packaging")
+		delete(additionalProperties, "paymentType")
+		delete(additionalProperties, "draft")
+		delete(additionalProperties, "fake")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

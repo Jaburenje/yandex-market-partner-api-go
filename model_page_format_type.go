@@ -20,10 +20,11 @@ type PageFormatType string
 
 // List of PageFormatType
 const (
-	PAGEFORMATTYPE_A9_HORIZONTALLY PageFormatType = "A9_HORIZONTALLY"
-	PAGEFORMATTYPE_A9              PageFormatType = "A9"
-	PAGEFORMATTYPE_A7              PageFormatType = "A7"
-	PAGEFORMATTYPE_A4              PageFormatType = "A4"
+	PAGEFORMATTYPE_A9_HORIZONTALLY          PageFormatType = "A9_HORIZONTALLY"
+	PAGEFORMATTYPE_A9                       PageFormatType = "A9"
+	PAGEFORMATTYPE_A7                       PageFormatType = "A7"
+	PAGEFORMATTYPE_A4                       PageFormatType = "A4"
+	PAGEFORMATTYPE_UNKNOWN_DEFAULT_OPEN_API PageFormatType = "unknown_default_open_api"
 )
 
 // All allowed values of PageFormatType enum
@@ -32,6 +33,7 @@ var AllowedPageFormatTypeEnumValues = []PageFormatType{
 	"A9",
 	"A7",
 	"A4",
+	"unknown_default_open_api",
 }
 
 func (v *PageFormatType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *PageFormatType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid PageFormatType", value)
+	*v = PAGEFORMATTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewPageFormatTypeFromValue returns a pointer to a valid PageFormatType

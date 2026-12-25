@@ -20,12 +20,13 @@ type LicenseCheckStatusType string
 
 // List of LicenseCheckStatusType
 const (
-	LICENSECHECKSTATUSTYPE_NEW         LicenseCheckStatusType = "NEW"
-	LICENSECHECKSTATUSTYPE_SUCCESS     LicenseCheckStatusType = "SUCCESS"
-	LICENSECHECKSTATUSTYPE_FAIL        LicenseCheckStatusType = "FAIL"
-	LICENSECHECKSTATUSTYPE_REVOKE      LicenseCheckStatusType = "REVOKE"
-	LICENSECHECKSTATUSTYPE_DONT_WANT   LicenseCheckStatusType = "DONT_WANT"
-	LICENSECHECKSTATUSTYPE_FAIL_MANUAL LicenseCheckStatusType = "FAIL_MANUAL"
+	LICENSECHECKSTATUSTYPE_NEW                      LicenseCheckStatusType = "NEW"
+	LICENSECHECKSTATUSTYPE_SUCCESS                  LicenseCheckStatusType = "SUCCESS"
+	LICENSECHECKSTATUSTYPE_FAIL                     LicenseCheckStatusType = "FAIL"
+	LICENSECHECKSTATUSTYPE_REVOKE                   LicenseCheckStatusType = "REVOKE"
+	LICENSECHECKSTATUSTYPE_DONT_WANT                LicenseCheckStatusType = "DONT_WANT"
+	LICENSECHECKSTATUSTYPE_FAIL_MANUAL              LicenseCheckStatusType = "FAIL_MANUAL"
+	LICENSECHECKSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API LicenseCheckStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of LicenseCheckStatusType enum
@@ -36,6 +37,7 @@ var AllowedLicenseCheckStatusTypeEnumValues = []LicenseCheckStatusType{
 	"REVOKE",
 	"DONT_WANT",
 	"FAIL_MANUAL",
+	"unknown_default_open_api",
 }
 
 func (v *LicenseCheckStatusType) UnmarshalJSON(src []byte) error {
@@ -52,7 +54,8 @@ func (v *LicenseCheckStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid LicenseCheckStatusType", value)
+	*v = LICENSECHECKSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewLicenseCheckStatusTypeFromValue returns a pointer to a valid LicenseCheckStatusType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -32,7 +31,8 @@ type SizeTableDTO struct {
 	Editable bool             `json:"editable"`
 	Key      *SizeTableKeyDTO `json:"key,omitempty"`
 	// Колонки таблицы: размерные сетки и обмеры. Колонки без значений не возвращаются.
-	SizeCharts []SizeChartDTO `json:"sizeCharts"`
+	SizeCharts           []SizeChartDTO `json:"sizeCharts"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SizeTableDTO SizeTableDTO
@@ -255,6 +255,11 @@ func (o SizeTableDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["key"] = o.Key
 	}
 	toSerialize["sizeCharts"] = o.SizeCharts
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -287,15 +292,26 @@ func (o *SizeTableDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSizeTableDTO := _SizeTableDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSizeTableDTO)
+	err = json.Unmarshal(data, &varSizeTableDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SizeTableDTO(varSizeTableDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sizeTableId")
+		delete(additionalProperties, "sizeTableName")
+		delete(additionalProperties, "sizeTableType")
+		delete(additionalProperties, "sizeParameterId")
+		delete(additionalProperties, "editable")
+		delete(additionalProperties, "key")
+		delete(additionalProperties, "sizeCharts")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

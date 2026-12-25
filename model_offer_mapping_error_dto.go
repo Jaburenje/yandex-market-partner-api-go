@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,7 +24,8 @@ type OfferMappingErrorDTO struct {
 	// Идентификатор характеристики, с которой связана ошибка или предупреждение.
 	ParameterId *int64 `json:"parameterId,omitempty"`
 	// Текст ошибки или предупреждения.
-	Message string `json:"message"`
+	Message              string `json:"message"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OfferMappingErrorDTO OfferMappingErrorDTO
@@ -144,6 +144,11 @@ func (o OfferMappingErrorDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["parameterId"] = o.ParameterId
 	}
 	toSerialize["message"] = o.Message
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -172,15 +177,22 @@ func (o *OfferMappingErrorDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOfferMappingErrorDTO := _OfferMappingErrorDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOfferMappingErrorDTO)
+	err = json.Unmarshal(data, &varOfferMappingErrorDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OfferMappingErrorDTO(varOfferMappingErrorDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "parameterId")
+		delete(additionalProperties, "message")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

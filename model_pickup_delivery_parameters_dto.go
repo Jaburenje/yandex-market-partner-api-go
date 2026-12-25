@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &PickupDeliveryParametersDTO{}
 // PickupDeliveryParametersDTO Информация о доставке в пункт выдачи.  Не передавайте вместе с `courierDelivery`.
 type PickupDeliveryParametersDTO struct {
 	// Идентификаторы пунктов выдачи.
-	LogisticPointsIds []int64 `json:"logisticPointsIds"`
+	LogisticPointsIds    []int64 `json:"logisticPointsIds"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PickupDeliveryParametersDTO PickupDeliveryParametersDTO
@@ -80,6 +80,11 @@ func (o PickupDeliveryParametersDTO) MarshalJSON() ([]byte, error) {
 func (o PickupDeliveryParametersDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["logisticPointsIds"] = o.LogisticPointsIds
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *PickupDeliveryParametersDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varPickupDeliveryParametersDTO := _PickupDeliveryParametersDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPickupDeliveryParametersDTO)
+	err = json.Unmarshal(data, &varPickupDeliveryParametersDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PickupDeliveryParametersDTO(varPickupDeliveryParametersDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "logisticPointsIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -20,13 +20,14 @@ type DayOfWeekType string
 
 // List of DayOfWeekType
 const (
-	DAYOFWEEKTYPE_MONDAY    DayOfWeekType = "MONDAY"
-	DAYOFWEEKTYPE_TUESDAY   DayOfWeekType = "TUESDAY"
-	DAYOFWEEKTYPE_WEDNESDAY DayOfWeekType = "WEDNESDAY"
-	DAYOFWEEKTYPE_THURSDAY  DayOfWeekType = "THURSDAY"
-	DAYOFWEEKTYPE_FRIDAY    DayOfWeekType = "FRIDAY"
-	DAYOFWEEKTYPE_SATURDAY  DayOfWeekType = "SATURDAY"
-	DAYOFWEEKTYPE_SUNDAY    DayOfWeekType = "SUNDAY"
+	DAYOFWEEKTYPE_MONDAY                   DayOfWeekType = "MONDAY"
+	DAYOFWEEKTYPE_TUESDAY                  DayOfWeekType = "TUESDAY"
+	DAYOFWEEKTYPE_WEDNESDAY                DayOfWeekType = "WEDNESDAY"
+	DAYOFWEEKTYPE_THURSDAY                 DayOfWeekType = "THURSDAY"
+	DAYOFWEEKTYPE_FRIDAY                   DayOfWeekType = "FRIDAY"
+	DAYOFWEEKTYPE_SATURDAY                 DayOfWeekType = "SATURDAY"
+	DAYOFWEEKTYPE_SUNDAY                   DayOfWeekType = "SUNDAY"
+	DAYOFWEEKTYPE_UNKNOWN_DEFAULT_OPEN_API DayOfWeekType = "unknown_default_open_api"
 )
 
 // All allowed values of DayOfWeekType enum
@@ -38,6 +39,7 @@ var AllowedDayOfWeekTypeEnumValues = []DayOfWeekType{
 	"FRIDAY",
 	"SATURDAY",
 	"SUNDAY",
+	"unknown_default_open_api",
 }
 
 func (v *DayOfWeekType) UnmarshalJSON(src []byte) error {
@@ -54,7 +56,8 @@ func (v *DayOfWeekType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid DayOfWeekType", value)
+	*v = DAYOFWEEKTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewDayOfWeekTypeFromValue returns a pointer to a valid DayOfWeekType

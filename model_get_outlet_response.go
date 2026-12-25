@@ -19,8 +19,11 @@ var _ MappedNullable = &GetOutletResponse{}
 
 // GetOutletResponse Ответ на запрос информации о точке продаж.
 type GetOutletResponse struct {
-	Outlet *FullOutletDTO `json:"outlet,omitempty"`
+	Outlet               *FullOutletDTO `json:"outlet,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetOutletResponse GetOutletResponse
 
 // NewGetOutletResponse instantiates a new GetOutletResponse object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o GetOutletResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Outlet) {
 		toSerialize["outlet"] = o.Outlet
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetOutletResponse) UnmarshalJSON(data []byte) (err error) {
+	varGetOutletResponse := _GetOutletResponse{}
+
+	err = json.Unmarshal(data, &varGetOutletResponse)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetOutletResponse(varGetOutletResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "outlet")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetOutletResponse struct {

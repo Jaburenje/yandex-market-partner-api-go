@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &BusinessOrderEacDTO{}
 type BusinessOrderEacDTO struct {
 	EacType OrderDeliveryEacType `json:"eacType"`
 	// Код подтверждения ЭАПП (для типа `MERCHANT_TO_COURIER`).
-	EacCode *string `json:"eacCode,omitempty"`
+	EacCode              *string `json:"eacCode,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BusinessOrderEacDTO BusinessOrderEacDTO
@@ -116,6 +116,11 @@ func (o BusinessOrderEacDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EacCode) {
 		toSerialize["eacCode"] = o.EacCode
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *BusinessOrderEacDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varBusinessOrderEacDTO := _BusinessOrderEacDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBusinessOrderEacDTO)
+	err = json.Unmarshal(data, &varBusinessOrderEacDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BusinessOrderEacDTO(varBusinessOrderEacDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "eacType")
+		delete(additionalProperties, "eacCode")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

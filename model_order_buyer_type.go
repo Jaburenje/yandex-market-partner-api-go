@@ -20,14 +20,16 @@ type OrderBuyerType string
 
 // List of OrderBuyerType
 const (
-	ORDERBUYERTYPE_PERSON   OrderBuyerType = "PERSON"
-	ORDERBUYERTYPE_BUSINESS OrderBuyerType = "BUSINESS"
+	ORDERBUYERTYPE_PERSON                   OrderBuyerType = "PERSON"
+	ORDERBUYERTYPE_BUSINESS                 OrderBuyerType = "BUSINESS"
+	ORDERBUYERTYPE_UNKNOWN_DEFAULT_OPEN_API OrderBuyerType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderBuyerType enum
 var AllowedOrderBuyerTypeEnumValues = []OrderBuyerType{
 	"PERSON",
 	"BUSINESS",
+	"unknown_default_open_api",
 }
 
 func (v *OrderBuyerType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *OrderBuyerType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderBuyerType", value)
+	*v = ORDERBUYERTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderBuyerTypeFromValue returns a pointer to a valid OrderBuyerType

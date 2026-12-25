@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -37,7 +36,8 @@ type BusinessOrderItemDTO struct {
 	// Информация о статусах отдельных единиц товара в заказе.  Если данных о статусах отдельных единиц товара нет, поле отсутствует.
 	ItemStatuses []OrderItemUnitStatusDTO `json:"itemStatuses,omitempty"`
 	// Признаки товара.
-	Tags []OrderItemTagType `json:"tags,omitempty"`
+	Tags                 []OrderItemTagType `json:"tags,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BusinessOrderItemDTO BusinessOrderItemDTO
@@ -352,6 +352,11 @@ func (o BusinessOrderItemDTO) ToMap() (map[string]interface{}, error) {
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -382,15 +387,28 @@ func (o *BusinessOrderItemDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varBusinessOrderItemDTO := _BusinessOrderItemDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBusinessOrderItemDTO)
+	err = json.Unmarshal(data, &varBusinessOrderItemDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BusinessOrderItemDTO(varBusinessOrderItemDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "offerName")
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "prices")
+		delete(additionalProperties, "instances")
+		delete(additionalProperties, "requiredInstanceTypes")
+		delete(additionalProperties, "itemStatuses")
+		delete(additionalProperties, "tags")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

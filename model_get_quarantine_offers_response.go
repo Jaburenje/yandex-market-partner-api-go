@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetQuarantineOffersResponse{}
 
 // GetQuarantineOffersResponse Ответ на запрос списка товаров в карантине.
 type GetQuarantineOffersResponse struct {
-	Status ApiResponseStatusType         `json:"status"`
-	Result *GetQuarantineOffersResultDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType         `json:"status"`
+	Result               *GetQuarantineOffersResultDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetQuarantineOffersResponse GetQuarantineOffersResponse
@@ -115,6 +115,11 @@ func (o GetQuarantineOffersResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *GetQuarantineOffersResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetQuarantineOffersResponse := _GetQuarantineOffersResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetQuarantineOffersResponse)
+	err = json.Unmarshal(data, &varGetQuarantineOffersResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetQuarantineOffersResponse(varGetQuarantineOffersResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

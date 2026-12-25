@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type BidRecommendationItemDTO struct {
 	// Доля показов.
 	ShowPercent int64 `json:"showPercent"`
 	// Список доступных субсидий.  Чтобы получить необходимый инструмент продвижения, установите ставку, которая будет рекомендована для этого инструмента или выше.
-	Benefits []BenefitType `json:"benefits,omitempty"`
+	Benefits             []BenefitType `json:"benefits,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BidRecommendationItemDTO BidRecommendationItemDTO
@@ -146,6 +146,11 @@ func (o BidRecommendationItemDTO) ToMap() (map[string]interface{}, error) {
 	if o.Benefits != nil {
 		toSerialize["benefits"] = o.Benefits
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -174,15 +179,22 @@ func (o *BidRecommendationItemDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varBidRecommendationItemDTO := _BidRecommendationItemDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBidRecommendationItemDTO)
+	err = json.Unmarshal(data, &varBidRecommendationItemDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BidRecommendationItemDTO(varBidRecommendationItemDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "bid")
+		delete(additionalProperties, "showPercent")
+		delete(additionalProperties, "benefits")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

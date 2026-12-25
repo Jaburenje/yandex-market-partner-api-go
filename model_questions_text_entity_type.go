@@ -20,9 +20,10 @@ type QuestionsTextEntityType string
 
 // List of QuestionsTextEntityType
 const (
-	QUESTIONSTEXTENTITYTYPE_QUESTION QuestionsTextEntityType = "QUESTION"
-	QUESTIONSTEXTENTITYTYPE_ANSWER   QuestionsTextEntityType = "ANSWER"
-	QUESTIONSTEXTENTITYTYPE_COMMENT  QuestionsTextEntityType = "COMMENT"
+	QUESTIONSTEXTENTITYTYPE_QUESTION                 QuestionsTextEntityType = "QUESTION"
+	QUESTIONSTEXTENTITYTYPE_ANSWER                   QuestionsTextEntityType = "ANSWER"
+	QUESTIONSTEXTENTITYTYPE_COMMENT                  QuestionsTextEntityType = "COMMENT"
+	QUESTIONSTEXTENTITYTYPE_UNKNOWN_DEFAULT_OPEN_API QuestionsTextEntityType = "unknown_default_open_api"
 )
 
 // All allowed values of QuestionsTextEntityType enum
@@ -30,6 +31,7 @@ var AllowedQuestionsTextEntityTypeEnumValues = []QuestionsTextEntityType{
 	"QUESTION",
 	"ANSWER",
 	"COMMENT",
+	"unknown_default_open_api",
 }
 
 func (v *QuestionsTextEntityType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *QuestionsTextEntityType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid QuestionsTextEntityType", value)
+	*v = QUESTIONSTEXTENTITYTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewQuestionsTextEntityTypeFromValue returns a pointer to a valid QuestionsTextEntityType

@@ -24,8 +24,11 @@ type ReturnInstanceDTO struct {
 	// Код идентификации единицы товара в системе [«Честный ЗНАК»](https://честныйзнак.рф/) или [«ASL BELGISI»](https://aslbelgisi.uz) (для продавцов :no-translate[Market Yandex Go]).
 	Cis *string `json:"cis,omitempty"`
 	// Международный идентификатор мобильного оборудования.
-	Imei *string `json:"imei,omitempty"`
+	Imei                 *string `json:"imei,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ReturnInstanceDTO ReturnInstanceDTO
 
 // NewReturnInstanceDTO instantiates a new ReturnInstanceDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -194,7 +197,36 @@ func (o ReturnInstanceDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Imei) {
 		toSerialize["imei"] = o.Imei
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ReturnInstanceDTO) UnmarshalJSON(data []byte) (err error) {
+	varReturnInstanceDTO := _ReturnInstanceDTO{}
+
+	err = json.Unmarshal(data, &varReturnInstanceDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ReturnInstanceDTO(varReturnInstanceDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "stockType")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "cis")
+		delete(additionalProperties, "imei")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableReturnInstanceDTO struct {

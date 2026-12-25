@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type GetStocksOnPartnerWarehousesRequest struct {
 	// Фильтр по нахождению в архиве.  Передайте `true`, чтобы получить информацию об остатках товаров, которые находятся в архиве. Если фильтр не заполнен или передано `false`, в ответе возвращается информация о товарах, которые не находятся в архиве.
 	Archived *bool `json:"archived,omitempty"`
 	// Фильтр по вашим SKU товаров.  Возвращается информация об остатках всех переданных SKU, включая товары в архиве.  {% note warning \"Такой список возвращается только целиком\" %}  Если вы запрашиваете информацию по конкретным SKU, не заполняйте:  * `pageToken` * `limit` * `archived`  {% endnote %}
-	OfferIds []string `json:"offerIds,omitempty"`
+	OfferIds             []string `json:"offerIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetStocksOnPartnerWarehousesRequest GetStocksOnPartnerWarehousesRequest
@@ -155,6 +155,11 @@ func (o GetStocksOnPartnerWarehousesRequest) ToMap() (map[string]interface{}, er
 	if o.OfferIds != nil {
 		toSerialize["offerIds"] = o.OfferIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -182,15 +187,22 @@ func (o *GetStocksOnPartnerWarehousesRequest) UnmarshalJSON(data []byte) (err er
 
 	varGetStocksOnPartnerWarehousesRequest := _GetStocksOnPartnerWarehousesRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetStocksOnPartnerWarehousesRequest)
+	err = json.Unmarshal(data, &varGetStocksOnPartnerWarehousesRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetStocksOnPartnerWarehousesRequest(varGetStocksOnPartnerWarehousesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "partnerWarehouseId")
+		delete(additionalProperties, "archived")
+		delete(additionalProperties, "offerIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

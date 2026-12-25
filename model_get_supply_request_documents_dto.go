@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GetSupplyRequestDocumentsDTO{}
 // GetSupplyRequestDocumentsDTO Информация о документах по заявке.
 type GetSupplyRequestDocumentsDTO struct {
 	// Список документов.
-	Documents []SupplyRequestDocumentDTO `json:"documents"`
+	Documents            []SupplyRequestDocumentDTO `json:"documents"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetSupplyRequestDocumentsDTO GetSupplyRequestDocumentsDTO
@@ -80,6 +80,11 @@ func (o GetSupplyRequestDocumentsDTO) MarshalJSON() ([]byte, error) {
 func (o GetSupplyRequestDocumentsDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["documents"] = o.Documents
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GetSupplyRequestDocumentsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetSupplyRequestDocumentsDTO := _GetSupplyRequestDocumentsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetSupplyRequestDocumentsDTO)
+	err = json.Unmarshal(data, &varGetSupplyRequestDocumentsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetSupplyRequestDocumentsDTO(varGetSupplyRequestDocumentsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "documents")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

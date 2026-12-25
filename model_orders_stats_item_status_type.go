@@ -20,14 +20,16 @@ type OrdersStatsItemStatusType string
 
 // List of OrdersStatsItemStatusType
 const (
-	ORDERSSTATSITEMSTATUSTYPE_REJECTED OrdersStatsItemStatusType = "REJECTED"
-	ORDERSSTATSITEMSTATUSTYPE_RETURNED OrdersStatsItemStatusType = "RETURNED"
+	ORDERSSTATSITEMSTATUSTYPE_REJECTED                 OrdersStatsItemStatusType = "REJECTED"
+	ORDERSSTATSITEMSTATUSTYPE_RETURNED                 OrdersStatsItemStatusType = "RETURNED"
+	ORDERSSTATSITEMSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API OrdersStatsItemStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of OrdersStatsItemStatusType enum
 var AllowedOrdersStatsItemStatusTypeEnumValues = []OrdersStatsItemStatusType{
 	"REJECTED",
 	"RETURNED",
+	"unknown_default_open_api",
 }
 
 func (v *OrdersStatsItemStatusType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *OrdersStatsItemStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrdersStatsItemStatusType", value)
+	*v = ORDERSSTATSITEMSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrdersStatsItemStatusTypeFromValue returns a pointer to a valid OrdersStatsItemStatusType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type GenerateBoostConsolidatedRequest struct {
 	// Начало периода, включительно.  Формат даты: `ГГГГ-ММ-ДД`.
 	DateFrom string `json:"dateFrom"`
 	// Конец периода, включительно.  Формат даты: `ГГГГ-ММ-ДД`.
-	DateTo string `json:"dateTo"`
+	DateTo               string `json:"dateTo"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateBoostConsolidatedRequest GenerateBoostConsolidatedRequest
@@ -136,6 +136,11 @@ func (o GenerateBoostConsolidatedRequest) ToMap() (map[string]interface{}, error
 	toSerialize["businessId"] = o.BusinessId
 	toSerialize["dateFrom"] = o.DateFrom
 	toSerialize["dateTo"] = o.DateTo
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *GenerateBoostConsolidatedRequest) UnmarshalJSON(data []byte) (err error
 
 	varGenerateBoostConsolidatedRequest := _GenerateBoostConsolidatedRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateBoostConsolidatedRequest)
+	err = json.Unmarshal(data, &varGenerateBoostConsolidatedRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateBoostConsolidatedRequest(varGenerateBoostConsolidatedRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "businessId")
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

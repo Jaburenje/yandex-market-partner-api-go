@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,6 +24,7 @@ type OrdersShipmentInfoDTO struct {
 	OrderIdsWithLabels []int64 `json:"orderIdsWithLabels"`
 	// Идентификаторы заказов в отгрузке, для которых нельзя распечатать ярлыки.
 	OrderIdsWithoutLabels []int64 `json:"orderIdsWithoutLabels"`
+	AdditionalProperties  map[string]interface{}
 }
 
 type _OrdersShipmentInfoDTO OrdersShipmentInfoDTO
@@ -108,6 +108,11 @@ func (o OrdersShipmentInfoDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["orderIdsWithLabels"] = o.OrderIdsWithLabels
 	toSerialize["orderIdsWithoutLabels"] = o.OrderIdsWithoutLabels
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *OrdersShipmentInfoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrdersShipmentInfoDTO := _OrdersShipmentInfoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrdersShipmentInfoDTO)
+	err = json.Unmarshal(data, &varOrdersShipmentInfoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrdersShipmentInfoDTO(varOrdersShipmentInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "orderIdsWithLabels")
+		delete(additionalProperties, "orderIdsWithoutLabels")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

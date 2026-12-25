@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type GenerateJewelryFiscalReportRequest struct {
 	// Начало периода, включительно.  Формат даты: `ГГГГ-ММ-ДД`.
 	DateFrom string `json:"dateFrom"`
 	// Конец периода, включительно.  Формат даты: `ГГГГ-ММ-ДД`.
-	DateTo string `json:"dateTo"`
+	DateTo               string `json:"dateTo"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateJewelryFiscalReportRequest GenerateJewelryFiscalReportRequest
@@ -136,6 +136,11 @@ func (o GenerateJewelryFiscalReportRequest) ToMap() (map[string]interface{}, err
 	toSerialize["campaignId"] = o.CampaignId
 	toSerialize["dateFrom"] = o.DateFrom
 	toSerialize["dateTo"] = o.DateTo
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *GenerateJewelryFiscalReportRequest) UnmarshalJSON(data []byte) (err err
 
 	varGenerateJewelryFiscalReportRequest := _GenerateJewelryFiscalReportRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateJewelryFiscalReportRequest)
+	err = json.Unmarshal(data, &varGenerateJewelryFiscalReportRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateJewelryFiscalReportRequest(varGenerateJewelryFiscalReportRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

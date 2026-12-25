@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -29,7 +28,8 @@ type CisDTO struct {
 	// **Только для модели LaaS**  Идентификатор запроса проверки кода маркировки в [ЦРПТ](https://crpt.ru/), на основании которой принято решение о продаже товара.
 	CrptRequestId *string `json:"crptRequestId,omitempty"`
 	// **Только для модели LaaS**  Время проверки кода маркировки в [ЦРПТ](https://crpt.ru/), на основании которой принято решение о продаже товара.
-	CrptRequestDateTime *time.Time `json:"crptRequestDateTime,omitempty"`
+	CrptRequestDateTime  *time.Time `json:"crptRequestDateTime,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CisDTO CisDTO
@@ -218,6 +218,11 @@ func (o CisDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CrptRequestDateTime) {
 		toSerialize["crptRequestDateTime"] = o.CrptRequestDateTime
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -246,15 +251,24 @@ func (o *CisDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCisDTO := _CisDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCisDTO)
+	err = json.Unmarshal(data, &varCisDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CisDTO(varCisDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "substatus")
+		delete(additionalProperties, "crptRequestId")
+		delete(additionalProperties, "crptRequestDateTime")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

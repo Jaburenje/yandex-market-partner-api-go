@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,7 +24,8 @@ type CreateDocumentErrorDTO struct {
 	Number string                `json:"number" validate:"regexp=^\\S(?:.*\\S)?$"`
 	Code   DocumentErrorCodeType `json:"code"`
 	// Описание ошибки для человека. Для обработки ошибки используйте поле `code`.
-	Message *string `json:"message,omitempty"`
+	Message              *string `json:"message,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateDocumentErrorDTO CreateDocumentErrorDTO
@@ -144,6 +144,11 @@ func (o CreateDocumentErrorDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Message) {
 		toSerialize["message"] = o.Message
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -172,15 +177,22 @@ func (o *CreateDocumentErrorDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateDocumentErrorDTO := _CreateDocumentErrorDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateDocumentErrorDTO)
+	err = json.Unmarshal(data, &varCreateDocumentErrorDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateDocumentErrorDTO(varCreateDocumentErrorDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "number")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "message")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

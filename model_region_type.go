@@ -20,17 +20,18 @@ type RegionType string
 
 // List of RegionType
 const (
-	REGIONTYPE_OTHER            RegionType = "OTHER"
-	REGIONTYPE_CONTINENT        RegionType = "CONTINENT"
-	REGIONTYPE_REGION           RegionType = "REGION"
-	REGIONTYPE_COUNTRY          RegionType = "COUNTRY"
-	REGIONTYPE_COUNTRY_DISTRICT RegionType = "COUNTRY_DISTRICT"
-	REGIONTYPE_REPUBLIC         RegionType = "REPUBLIC"
-	REGIONTYPE_CITY             RegionType = "CITY"
-	REGIONTYPE_VILLAGE          RegionType = "VILLAGE"
-	REGIONTYPE_CITY_DISTRICT    RegionType = "CITY_DISTRICT"
-	REGIONTYPE_SUBWAY_STATION   RegionType = "SUBWAY_STATION"
-	REGIONTYPE_REPUBLIC_AREA    RegionType = "REPUBLIC_AREA"
+	REGIONTYPE_OTHER                    RegionType = "OTHER"
+	REGIONTYPE_CONTINENT                RegionType = "CONTINENT"
+	REGIONTYPE_REGION                   RegionType = "REGION"
+	REGIONTYPE_COUNTRY                  RegionType = "COUNTRY"
+	REGIONTYPE_COUNTRY_DISTRICT         RegionType = "COUNTRY_DISTRICT"
+	REGIONTYPE_REPUBLIC                 RegionType = "REPUBLIC"
+	REGIONTYPE_CITY                     RegionType = "CITY"
+	REGIONTYPE_VILLAGE                  RegionType = "VILLAGE"
+	REGIONTYPE_CITY_DISTRICT            RegionType = "CITY_DISTRICT"
+	REGIONTYPE_SUBWAY_STATION           RegionType = "SUBWAY_STATION"
+	REGIONTYPE_REPUBLIC_AREA            RegionType = "REPUBLIC_AREA"
+	REGIONTYPE_UNKNOWN_DEFAULT_OPEN_API RegionType = "unknown_default_open_api"
 )
 
 // All allowed values of RegionType enum
@@ -46,6 +47,7 @@ var AllowedRegionTypeEnumValues = []RegionType{
 	"CITY_DISTRICT",
 	"SUBWAY_STATION",
 	"REPUBLIC_AREA",
+	"unknown_default_open_api",
 }
 
 func (v *RegionType) UnmarshalJSON(src []byte) error {
@@ -62,7 +64,8 @@ func (v *RegionType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid RegionType", value)
+	*v = REGIONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewRegionTypeFromValue returns a pointer to a valid RegionType

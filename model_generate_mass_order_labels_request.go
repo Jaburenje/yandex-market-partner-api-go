@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,8 +23,9 @@ type GenerateMassOrderLabelsRequest struct {
 	// Идентификатор кабинета. {% if audience == \"partner\" %}Чтобы его узнать, воспользуйтесь запросом [GET v2/campaigns](../../reference/campaigns/getCampaigns.md).  ℹ️ [Что такое кабинет и магазин на Маркете](https://yandex.ru/support/marketplace/account/introduction.html) {% endif %}
 	BusinessId int64 `json:"businessId"`
 	// Список идентификаторов заказов.
-	OrderIds    []int64            `json:"orderIds"`
-	SortingType *LabelsSortingType `json:"sortingType,omitempty"`
+	OrderIds             []int64            `json:"orderIds"`
+	SortingType          *LabelsSortingType `json:"sortingType,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateMassOrderLabelsRequest GenerateMassOrderLabelsRequest
@@ -144,6 +144,11 @@ func (o GenerateMassOrderLabelsRequest) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.SortingType) {
 		toSerialize["sortingType"] = o.SortingType
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -172,15 +177,22 @@ func (o *GenerateMassOrderLabelsRequest) UnmarshalJSON(data []byte) (err error) 
 
 	varGenerateMassOrderLabelsRequest := _GenerateMassOrderLabelsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateMassOrderLabelsRequest)
+	err = json.Unmarshal(data, &varGenerateMassOrderLabelsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateMassOrderLabelsRequest(varGenerateMassOrderLabelsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "businessId")
+		delete(additionalProperties, "orderIds")
+		delete(additionalProperties, "sortingType")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

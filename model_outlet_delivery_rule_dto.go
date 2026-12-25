@@ -31,7 +31,10 @@ type OutletDeliveryRuleDTO struct {
 	PriceFreePickup *float32 `json:"priceFreePickup,omitempty"`
 	// Признак доставки товаров в точку продаж на заказ.  Признак выставлен, если:  * точный срок доставки в точку продаж заранее неизвестен (например, если магазин собирает несколько заказов для отправки в точку или населенный пункт); * все товары изготавливаются или поставляются на заказ.  Возможные значения: * `true` — товары доставляются в точку продаж на заказ.  Параметр указывается только со значением `true`.  Взаимоисключающий с параметрами `minDeliveryDays` и `maxDeliveryDays`.
 	UnspecifiedDeliveryInterval *bool `json:"unspecifiedDeliveryInterval,omitempty"`
+	AdditionalProperties        map[string]interface{}
 }
+
+type _OutletDeliveryRuleDTO OutletDeliveryRuleDTO
 
 // NewOutletDeliveryRuleDTO instantiates a new OutletDeliveryRuleDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -270,7 +273,38 @@ func (o OutletDeliveryRuleDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UnspecifiedDeliveryInterval) {
 		toSerialize["unspecifiedDeliveryInterval"] = o.UnspecifiedDeliveryInterval
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OutletDeliveryRuleDTO) UnmarshalJSON(data []byte) (err error) {
+	varOutletDeliveryRuleDTO := _OutletDeliveryRuleDTO{}
+
+	err = json.Unmarshal(data, &varOutletDeliveryRuleDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OutletDeliveryRuleDTO(varOutletDeliveryRuleDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "minDeliveryDays")
+		delete(additionalProperties, "maxDeliveryDays")
+		delete(additionalProperties, "deliveryServiceId")
+		delete(additionalProperties, "orderBefore")
+		delete(additionalProperties, "priceFreePickup")
+		delete(additionalProperties, "unspecifiedDeliveryInterval")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOutletDeliveryRuleDTO struct {

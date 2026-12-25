@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type MonthOfYearDTO struct {
 	// Год.
 	Year int32 `json:"year"`
 	// Номер месяца.
-	Month int32 `json:"month"`
+	Month                int32 `json:"month"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _MonthOfYearDTO MonthOfYearDTO
@@ -108,6 +108,11 @@ func (o MonthOfYearDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["year"] = o.Year
 	toSerialize["month"] = o.Month
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *MonthOfYearDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varMonthOfYearDTO := _MonthOfYearDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varMonthOfYearDTO)
+	err = json.Unmarshal(data, &varMonthOfYearDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = MonthOfYearDTO(varMonthOfYearDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "year")
+		delete(additionalProperties, "month")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

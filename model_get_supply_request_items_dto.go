@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &GetSupplyRequestItemsDTO{}
 // GetSupplyRequestItemsDTO Информация о товарах в заявке.
 type GetSupplyRequestItemsDTO struct {
 	// Список товаров.
-	Items  []SupplyRequestItemDTO             `json:"items"`
-	Paging *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	Items                []SupplyRequestItemDTO             `json:"items"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetSupplyRequestItemsDTO GetSupplyRequestItemsDTO
@@ -116,6 +116,11 @@ func (o GetSupplyRequestItemsDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Paging) {
 		toSerialize["paging"] = o.Paging
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *GetSupplyRequestItemsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetSupplyRequestItemsDTO := _GetSupplyRequestItemsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetSupplyRequestItemsDTO)
+	err = json.Unmarshal(data, &varGetSupplyRequestItemsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetSupplyRequestItemsDTO(varGetSupplyRequestItemsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "items")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

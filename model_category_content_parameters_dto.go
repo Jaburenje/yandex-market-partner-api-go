@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type CategoryContentParametersDTO struct {
 	// Идентификатор категории на Маркете.  При изменении категории убедитесь, что характеристики товара и их значения в параметре `parameterValues` вы передаете для новой категории.  Список категорий Маркета можно получить с помощью запроса  [POST v2/categories/tree](../../reference/categories/getCategoriesTree.md).
 	CategoryId int32 `json:"categoryId"`
 	// Список характеристик.
-	Parameters []CategoryParameterDTO `json:"parameters,omitempty"`
+	Parameters           []CategoryParameterDTO `json:"parameters,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CategoryContentParametersDTO CategoryContentParametersDTO
@@ -118,6 +118,11 @@ func (o CategoryContentParametersDTO) ToMap() (map[string]interface{}, error) {
 	if o.Parameters != nil {
 		toSerialize["parameters"] = o.Parameters
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -145,15 +150,21 @@ func (o *CategoryContentParametersDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCategoryContentParametersDTO := _CategoryContentParametersDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCategoryContentParametersDTO)
+	err = json.Unmarshal(data, &varCategoryContentParametersDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CategoryContentParametersDTO(varCategoryContentParametersDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "categoryId")
+		delete(additionalProperties, "parameters")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

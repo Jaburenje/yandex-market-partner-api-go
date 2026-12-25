@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type UpdateOfferMappingResultDTO struct {
 	// Ошибки.  Если хотя бы по одному товару есть ошибка, информация в каталоге не обновится по всем переданным товарам.
 	Errors []OfferMappingErrorDTO `json:"errors,omitempty"`
 	// Предупреждения.  Информация в каталоге обновится.
-	Warnings []OfferMappingErrorDTO `json:"warnings,omitempty"`
+	Warnings             []OfferMappingErrorDTO `json:"warnings,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateOfferMappingResultDTO UpdateOfferMappingResultDTO
@@ -156,6 +156,11 @@ func (o UpdateOfferMappingResultDTO) ToMap() (map[string]interface{}, error) {
 	if o.Warnings != nil {
 		toSerialize["warnings"] = o.Warnings
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -183,15 +188,22 @@ func (o *UpdateOfferMappingResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateOfferMappingResultDTO := _UpdateOfferMappingResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateOfferMappingResultDTO)
+	err = json.Unmarshal(data, &varUpdateOfferMappingResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateOfferMappingResultDTO(varUpdateOfferMappingResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "errors")
+		delete(additionalProperties, "warnings")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

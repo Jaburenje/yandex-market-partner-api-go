@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -30,7 +29,8 @@ type ChatMessageDTO struct {
 	// Текст сообщения.  Необязательный параметр, если возвращается параметр `payload`.
 	Message *string `json:"message,omitempty"`
 	// Информация о приложенных к сообщению файлах.  Необязательный параметр, если возвращается параметр `message`.
-	Payload []ChatMessagePayloadDTO `json:"payload,omitempty"`
+	Payload              []ChatMessagePayloadDTO `json:"payload,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ChatMessageDTO ChatMessageDTO
@@ -211,6 +211,11 @@ func (o ChatMessageDTO) ToMap() (map[string]interface{}, error) {
 	if o.Payload != nil {
 		toSerialize["payload"] = o.Payload
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -240,15 +245,24 @@ func (o *ChatMessageDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varChatMessageDTO := _ChatMessageDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varChatMessageDTO)
+	err = json.Unmarshal(data, &varChatMessageDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ChatMessageDTO(varChatMessageDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "messageId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "sender")
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "payload")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

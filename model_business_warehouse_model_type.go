@@ -20,14 +20,16 @@ type BusinessWarehouseModelType string
 
 // List of BusinessWarehouseModelType
 const (
-	BUSINESSWAREHOUSEMODELTYPE_CAMPAIGN  BusinessWarehouseModelType = "CAMPAIGN"
-	BUSINESSWAREHOUSEMODELTYPE_WAREHOUSE BusinessWarehouseModelType = "WAREHOUSE"
+	BUSINESSWAREHOUSEMODELTYPE_CAMPAIGN                 BusinessWarehouseModelType = "CAMPAIGN"
+	BUSINESSWAREHOUSEMODELTYPE_WAREHOUSE                BusinessWarehouseModelType = "WAREHOUSE"
+	BUSINESSWAREHOUSEMODELTYPE_UNKNOWN_DEFAULT_OPEN_API BusinessWarehouseModelType = "unknown_default_open_api"
 )
 
 // All allowed values of BusinessWarehouseModelType enum
 var AllowedBusinessWarehouseModelTypeEnumValues = []BusinessWarehouseModelType{
 	"CAMPAIGN",
 	"WAREHOUSE",
+	"unknown_default_open_api",
 }
 
 func (v *BusinessWarehouseModelType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *BusinessWarehouseModelType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid BusinessWarehouseModelType", value)
+	*v = BUSINESSWAREHOUSEMODELTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewBusinessWarehouseModelTypeFromValue returns a pointer to a valid BusinessWarehouseModelType

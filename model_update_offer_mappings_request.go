@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,6 +24,7 @@ type UpdateOfferMappingsRequest struct {
 	OfferMappings []UpdateOfferMappingDTO `json:"offerMappings"`
 	// Будут ли использоваться только переданные вами данные о товарах.  Значение по умолчанию: `false`. Чтобы удалить данные, которые добавил Маркет, передайте значение `true`.
 	OnlyPartnerMediaContent *bool `json:"onlyPartnerMediaContent,omitempty"`
+	AdditionalProperties    map[string]interface{}
 }
 
 type _UpdateOfferMappingsRequest UpdateOfferMappingsRequest
@@ -117,6 +117,11 @@ func (o UpdateOfferMappingsRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.OnlyPartnerMediaContent) {
 		toSerialize["onlyPartnerMediaContent"] = o.OnlyPartnerMediaContent
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -144,15 +149,21 @@ func (o *UpdateOfferMappingsRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateOfferMappingsRequest := _UpdateOfferMappingsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateOfferMappingsRequest)
+	err = json.Unmarshal(data, &varUpdateOfferMappingsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateOfferMappingsRequest(varUpdateOfferMappingsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerMappings")
+		delete(additionalProperties, "onlyPartnerMediaContent")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

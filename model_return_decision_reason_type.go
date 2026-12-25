@@ -20,14 +20,15 @@ type ReturnDecisionReasonType string
 
 // List of ReturnDecisionReasonType
 const (
-	RETURNDECISIONREASONTYPE_BAD_QUALITY     ReturnDecisionReasonType = "BAD_QUALITY"
-	RETURNDECISIONREASONTYPE_DOES_NOT_FIT    ReturnDecisionReasonType = "DOES_NOT_FIT"
-	RETURNDECISIONREASONTYPE_WRONG_ITEM      ReturnDecisionReasonType = "WRONG_ITEM"
-	RETURNDECISIONREASONTYPE_DAMAGE_DELIVERY ReturnDecisionReasonType = "DAMAGE_DELIVERY"
-	RETURNDECISIONREASONTYPE_LOYALTY_FAIL    ReturnDecisionReasonType = "LOYALTY_FAIL"
-	RETURNDECISIONREASONTYPE_CONTENT_FAIL    ReturnDecisionReasonType = "CONTENT_FAIL"
-	RETURNDECISIONREASONTYPE_DELIVERY_FAIL   ReturnDecisionReasonType = "DELIVERY_FAIL"
-	RETURNDECISIONREASONTYPE_UNKNOWN         ReturnDecisionReasonType = "UNKNOWN"
+	RETURNDECISIONREASONTYPE_BAD_QUALITY              ReturnDecisionReasonType = "BAD_QUALITY"
+	RETURNDECISIONREASONTYPE_DOES_NOT_FIT             ReturnDecisionReasonType = "DOES_NOT_FIT"
+	RETURNDECISIONREASONTYPE_WRONG_ITEM               ReturnDecisionReasonType = "WRONG_ITEM"
+	RETURNDECISIONREASONTYPE_DAMAGE_DELIVERY          ReturnDecisionReasonType = "DAMAGE_DELIVERY"
+	RETURNDECISIONREASONTYPE_LOYALTY_FAIL             ReturnDecisionReasonType = "LOYALTY_FAIL"
+	RETURNDECISIONREASONTYPE_CONTENT_FAIL             ReturnDecisionReasonType = "CONTENT_FAIL"
+	RETURNDECISIONREASONTYPE_DELIVERY_FAIL            ReturnDecisionReasonType = "DELIVERY_FAIL"
+	RETURNDECISIONREASONTYPE_UNKNOWN                  ReturnDecisionReasonType = "UNKNOWN"
+	RETURNDECISIONREASONTYPE_UNKNOWN_DEFAULT_OPEN_API ReturnDecisionReasonType = "unknown_default_open_api"
 )
 
 // All allowed values of ReturnDecisionReasonType enum
@@ -40,6 +41,7 @@ var AllowedReturnDecisionReasonTypeEnumValues = []ReturnDecisionReasonType{
 	"CONTENT_FAIL",
 	"DELIVERY_FAIL",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *ReturnDecisionReasonType) UnmarshalJSON(src []byte) error {
@@ -56,7 +58,8 @@ func (v *ReturnDecisionReasonType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ReturnDecisionReasonType", value)
+	*v = RETURNDECISIONREASONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewReturnDecisionReasonTypeFromValue returns a pointer to a valid ReturnDecisionReasonType

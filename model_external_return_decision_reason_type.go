@@ -20,9 +20,10 @@ type ExternalReturnDecisionReasonType string
 
 // List of ExternalReturnDecisionReasonType
 const (
-	EXTERNALRETURNDECISIONREASONTYPE_BAD_QUALITY  ExternalReturnDecisionReasonType = "BAD_QUALITY"
-	EXTERNALRETURNDECISIONREASONTYPE_DOES_NOT_FIT ExternalReturnDecisionReasonType = "DOES_NOT_FIT"
-	EXTERNALRETURNDECISIONREASONTYPE_WRONG_ITEM   ExternalReturnDecisionReasonType = "WRONG_ITEM"
+	EXTERNALRETURNDECISIONREASONTYPE_BAD_QUALITY              ExternalReturnDecisionReasonType = "BAD_QUALITY"
+	EXTERNALRETURNDECISIONREASONTYPE_DOES_NOT_FIT             ExternalReturnDecisionReasonType = "DOES_NOT_FIT"
+	EXTERNALRETURNDECISIONREASONTYPE_WRONG_ITEM               ExternalReturnDecisionReasonType = "WRONG_ITEM"
+	EXTERNALRETURNDECISIONREASONTYPE_UNKNOWN_DEFAULT_OPEN_API ExternalReturnDecisionReasonType = "unknown_default_open_api"
 )
 
 // All allowed values of ExternalReturnDecisionReasonType enum
@@ -30,6 +31,7 @@ var AllowedExternalReturnDecisionReasonTypeEnumValues = []ExternalReturnDecision
 	"BAD_QUALITY",
 	"DOES_NOT_FIT",
 	"WRONG_ITEM",
+	"unknown_default_open_api",
 }
 
 func (v *ExternalReturnDecisionReasonType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *ExternalReturnDecisionReasonType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ExternalReturnDecisionReasonType", value)
+	*v = EXTERNALRETURNDECISIONREASONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewExternalReturnDecisionReasonTypeFromValue returns a pointer to a valid ExternalReturnDecisionReasonType

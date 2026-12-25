@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &SetOrderBoxLayoutResponse{}
 
 // SetOrderBoxLayoutResponse struct for SetOrderBoxLayoutResponse
 type SetOrderBoxLayoutResponse struct {
-	Status ApiResponseStatusType `json:"status"`
-	Result *OrderBoxesLayoutDTO  `json:"result,omitempty"`
+	Status               ApiResponseStatusType `json:"status"`
+	Result               *OrderBoxesLayoutDTO  `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SetOrderBoxLayoutResponse SetOrderBoxLayoutResponse
@@ -115,6 +115,11 @@ func (o SetOrderBoxLayoutResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *SetOrderBoxLayoutResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varSetOrderBoxLayoutResponse := _SetOrderBoxLayoutResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSetOrderBoxLayoutResponse)
+	err = json.Unmarshal(data, &varSetOrderBoxLayoutResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SetOrderBoxLayoutResponse(varSetOrderBoxLayoutResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

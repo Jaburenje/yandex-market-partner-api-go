@@ -22,8 +22,11 @@ type OfferConditionDTO struct {
 	Type    *OfferConditionType        `json:"type,omitempty"`
 	Quality *OfferConditionQualityType `json:"quality,omitempty"`
 	// Описание товара. Подробно опишите дефекты, насколько они заметны и где их искать.
-	Reason *string `json:"reason,omitempty"`
+	Reason               *string `json:"reason,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OfferConditionDTO OfferConditionDTO
 
 // NewOfferConditionDTO instantiates a new OfferConditionDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -157,7 +160,35 @@ func (o OfferConditionDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Reason) {
 		toSerialize["reason"] = o.Reason
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OfferConditionDTO) UnmarshalJSON(data []byte) (err error) {
+	varOfferConditionDTO := _OfferConditionDTO{}
+
+	err = json.Unmarshal(data, &varOfferConditionDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OfferConditionDTO(varOfferConditionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "quality")
+		delete(additionalProperties, "reason")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOfferConditionDTO struct {

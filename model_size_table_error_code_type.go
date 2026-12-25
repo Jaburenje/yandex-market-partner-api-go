@@ -35,6 +35,7 @@ const (
 	SIZETABLEERRORCODETYPE_FORBIDDEN                   SizeTableErrorCodeType = "FORBIDDEN"
 	SIZETABLEERRORCODETYPE_CONCURRENT_MODIFICATION     SizeTableErrorCodeType = "CONCURRENT_MODIFICATION"
 	SIZETABLEERRORCODETYPE_INTERNAL_ERROR              SizeTableErrorCodeType = "INTERNAL_ERROR"
+	SIZETABLEERRORCODETYPE_UNKNOWN_DEFAULT_OPEN_API    SizeTableErrorCodeType = "unknown_default_open_api"
 )
 
 // All allowed values of SizeTableErrorCodeType enum
@@ -54,6 +55,7 @@ var AllowedSizeTableErrorCodeTypeEnumValues = []SizeTableErrorCodeType{
 	"FORBIDDEN",
 	"CONCURRENT_MODIFICATION",
 	"INTERNAL_ERROR",
+	"unknown_default_open_api",
 }
 
 func (v *SizeTableErrorCodeType) UnmarshalJSON(src []byte) error {
@@ -70,7 +72,8 @@ func (v *SizeTableErrorCodeType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid SizeTableErrorCodeType", value)
+	*v = SIZETABLEERRORCODETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewSizeTableErrorCodeTypeFromValue returns a pointer to a valid SizeTableErrorCodeType

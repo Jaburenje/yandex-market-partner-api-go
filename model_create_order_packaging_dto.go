@@ -19,8 +19,11 @@ var _ MappedNullable = &CreateOrderPackagingDTO{}
 
 // CreateOrderPackagingDTO Правила упаковки товаров в заказе.
 type CreateOrderPackagingDTO struct {
-	PackageType *CreateOrderPackageType `json:"packageType,omitempty"`
+	PackageType          *CreateOrderPackageType `json:"packageType,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CreateOrderPackagingDTO CreateOrderPackagingDTO
 
 // NewCreateOrderPackagingDTO instantiates a new CreateOrderPackagingDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o CreateOrderPackagingDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PackageType) {
 		toSerialize["packageType"] = o.PackageType
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CreateOrderPackagingDTO) UnmarshalJSON(data []byte) (err error) {
+	varCreateOrderPackagingDTO := _CreateOrderPackagingDTO{}
+
+	err = json.Unmarshal(data, &varCreateOrderPackagingDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CreateOrderPackagingDTO(varCreateOrderPackagingDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "packageType")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCreateOrderPackagingDTO struct {

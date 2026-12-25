@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -48,7 +47,8 @@ type ShipmentInfoDTO struct {
 	// Описание статуса отгрузки.
 	StatusDescription *string `json:"statusDescription,omitempty"`
 	// Время последнего изменения статуса отгрузки  Формат даты: ISO 8601 со смещением относительно UTC.
-	StatusUpdateTime *time.Time `json:"statusUpdateTime,omitempty"`
+	StatusUpdateTime     *time.Time `json:"statusUpdateTime,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ShipmentInfoDTO ShipmentInfoDTO
@@ -603,6 +603,11 @@ func (o ShipmentInfoDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.StatusUpdateTime) {
 		toSerialize["statusUpdateTime"] = o.StatusUpdateTime
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -637,15 +642,36 @@ func (o *ShipmentInfoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varShipmentInfoDTO := _ShipmentInfoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varShipmentInfoDTO)
+	err = json.Unmarshal(data, &varShipmentInfoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ShipmentInfoDTO(varShipmentInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "planIntervalFrom")
+		delete(additionalProperties, "planIntervalTo")
+		delete(additionalProperties, "shipmentType")
+		delete(additionalProperties, "warehouse")
+		delete(additionalProperties, "warehouseTo")
+		delete(additionalProperties, "externalId")
+		delete(additionalProperties, "deliveryService")
+		delete(additionalProperties, "palletsCount")
+		delete(additionalProperties, "orderIds")
+		delete(additionalProperties, "draftCount")
+		delete(additionalProperties, "plannedCount")
+		delete(additionalProperties, "factCount")
+		delete(additionalProperties, "signature")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "statusDescription")
+		delete(additionalProperties, "statusUpdateTime")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -20,11 +20,12 @@ type OutletStatusType string
 
 // List of OutletStatusType
 const (
-	OUTLETSTATUSTYPE_AT_MODERATION OutletStatusType = "AT_MODERATION"
-	OUTLETSTATUSTYPE_FAILED        OutletStatusType = "FAILED"
-	OUTLETSTATUSTYPE_MODERATED     OutletStatusType = "MODERATED"
-	OUTLETSTATUSTYPE_NONMODERATED  OutletStatusType = "NONMODERATED"
-	OUTLETSTATUSTYPE_UNKNOWN       OutletStatusType = "UNKNOWN"
+	OUTLETSTATUSTYPE_AT_MODERATION            OutletStatusType = "AT_MODERATION"
+	OUTLETSTATUSTYPE_FAILED                   OutletStatusType = "FAILED"
+	OUTLETSTATUSTYPE_MODERATED                OutletStatusType = "MODERATED"
+	OUTLETSTATUSTYPE_NONMODERATED             OutletStatusType = "NONMODERATED"
+	OUTLETSTATUSTYPE_UNKNOWN                  OutletStatusType = "UNKNOWN"
+	OUTLETSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API OutletStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of OutletStatusType enum
@@ -34,6 +35,7 @@ var AllowedOutletStatusTypeEnumValues = []OutletStatusType{
 	"MODERATED",
 	"NONMODERATED",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *OutletStatusType) UnmarshalJSON(src []byte) error {
@@ -50,7 +52,8 @@ func (v *OutletStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OutletStatusType", value)
+	*v = OUTLETSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOutletStatusTypeFromValue returns a pointer to a valid OutletStatusType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &UpdateWarehouseStatusRequest{}
 // UpdateWarehouseStatusRequest Запрос на изменение статуса склада.  Позволяет выключить склад или включить ранее отключенный вами склад.  Если склад был отключен Маркетом, то включить его вручную с помощью этого метода не получится.
 type UpdateWarehouseStatusRequest struct {
 	// Статус склада:  * `true` — включен. * `false` — отключен.
-	Enabled bool `json:"enabled"`
+	Enabled              bool `json:"enabled"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateWarehouseStatusRequest UpdateWarehouseStatusRequest
@@ -80,6 +80,11 @@ func (o UpdateWarehouseStatusRequest) MarshalJSON() ([]byte, error) {
 func (o UpdateWarehouseStatusRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["enabled"] = o.Enabled
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *UpdateWarehouseStatusRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateWarehouseStatusRequest := _UpdateWarehouseStatusRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateWarehouseStatusRequest)
+	err = json.Unmarshal(data, &varUpdateWarehouseStatusRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateWarehouseStatusRequest(varUpdateWarehouseStatusRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "enabled")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

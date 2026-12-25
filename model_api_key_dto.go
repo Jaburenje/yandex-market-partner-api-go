@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type ApiKeyDTO struct {
 	// Название токена.
 	Name string `json:"name"`
 	// Доступы к методам по Api-Key-токену.
-	AuthScopes []ApiKeyScopeType `json:"authScopes"`
+	AuthScopes           []ApiKeyScopeType `json:"authScopes"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiKeyDTO ApiKeyDTO
@@ -108,6 +108,11 @@ func (o ApiKeyDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
 	toSerialize["authScopes"] = o.AuthScopes
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *ApiKeyDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varApiKeyDTO := _ApiKeyDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiKeyDTO)
+	err = json.Unmarshal(data, &varApiKeyDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiKeyDTO(varApiKeyDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "authScopes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

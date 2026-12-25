@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -30,7 +29,8 @@ type SearchShipmentsRequest struct {
 	// Список идентификаторов заказов из отгрузок.
 	OrderIds []int64 `json:"orderIds,omitempty"`
 	// Возвращать ли отмененные заказы.  Значение по умолчанию: `true`. Если возвращать отмененные заказы не нужно, передайте значение `false`.
-	CancelledOrders *bool `json:"cancelledOrders,omitempty"`
+	CancelledOrders      *bool `json:"cancelledOrders,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SearchShipmentsRequest SearchShipmentsRequest
@@ -225,6 +225,11 @@ func (o SearchShipmentsRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CancelledOrders) {
 		toSerialize["cancelledOrders"] = o.CancelledOrders
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -253,15 +258,24 @@ func (o *SearchShipmentsRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varSearchShipmentsRequest := _SearchShipmentsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSearchShipmentsRequest)
+	err = json.Unmarshal(data, &varSearchShipmentsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SearchShipmentsRequest(varSearchShipmentsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		delete(additionalProperties, "statuses")
+		delete(additionalProperties, "orderIds")
+		delete(additionalProperties, "cancelledOrders")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

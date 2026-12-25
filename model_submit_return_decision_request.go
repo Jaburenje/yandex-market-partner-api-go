@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &SubmitReturnDecisionRequest{}
 // SubmitReturnDecisionRequest Запрос на подтверждение решения по возврату.
 type SubmitReturnDecisionRequest struct {
 	// Решения по товарам в возврате.
-	ReturnItemDecisions []ReturnItemDecisionDTO `json:"returnItemDecisions"`
+	ReturnItemDecisions  []ReturnItemDecisionDTO `json:"returnItemDecisions"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SubmitReturnDecisionRequest SubmitReturnDecisionRequest
@@ -80,6 +80,11 @@ func (o SubmitReturnDecisionRequest) MarshalJSON() ([]byte, error) {
 func (o SubmitReturnDecisionRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["returnItemDecisions"] = o.ReturnItemDecisions
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *SubmitReturnDecisionRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varSubmitReturnDecisionRequest := _SubmitReturnDecisionRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSubmitReturnDecisionRequest)
+	err = json.Unmarshal(data, &varSubmitReturnDecisionRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SubmitReturnDecisionRequest(varSubmitReturnDecisionRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "returnItemDecisions")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

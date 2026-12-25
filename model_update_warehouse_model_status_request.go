@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,7 +24,8 @@ type UpdateWarehouseModelStatusRequest struct {
 	PartnerWarehouseId int64                `json:"partnerWarehouseId"`
 	Model              WarehouseProgramType `json:"model"`
 	// Статус модели работы склада:  * `true` — включена. * `false` — отключена.
-	Enabled bool `json:"enabled"`
+	Enabled              bool `json:"enabled"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateWarehouseModelStatusRequest UpdateWarehouseModelStatusRequest
@@ -135,6 +135,11 @@ func (o UpdateWarehouseModelStatusRequest) ToMap() (map[string]interface{}, erro
 	toSerialize["partnerWarehouseId"] = o.PartnerWarehouseId
 	toSerialize["model"] = o.Model
 	toSerialize["enabled"] = o.Enabled
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -164,15 +169,22 @@ func (o *UpdateWarehouseModelStatusRequest) UnmarshalJSON(data []byte) (err erro
 
 	varUpdateWarehouseModelStatusRequest := _UpdateWarehouseModelStatusRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateWarehouseModelStatusRequest)
+	err = json.Unmarshal(data, &varUpdateWarehouseModelStatusRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateWarehouseModelStatusRequest(varUpdateWarehouseModelStatusRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "partnerWarehouseId")
+		delete(additionalProperties, "model")
+		delete(additionalProperties, "enabled")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

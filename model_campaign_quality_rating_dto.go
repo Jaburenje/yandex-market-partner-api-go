@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type CampaignQualityRatingDTO struct {
 	// Идентификатор кампании (магазина) — технический идентификатор, который представляет ваш магазин в системе Яндекс Маркета при работе через API. Он однозначно связывается с вашим магазином, но предназначен только для автоматизированного взаимодействия.  Его можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете. Нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:  * блок **Идентификатор кампании**; * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не путайте его с: - идентификатором магазина, который отображается в личном кабинете продавца; - рекламными кампаниями.
 	CampaignId int64 `json:"campaignId"`
 	// Список значений индекса качества.
-	Ratings []QualityRatingDTO `json:"ratings"`
+	Ratings              []QualityRatingDTO `json:"ratings"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CampaignQualityRatingDTO CampaignQualityRatingDTO
@@ -108,6 +108,11 @@ func (o CampaignQualityRatingDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["campaignId"] = o.CampaignId
 	toSerialize["ratings"] = o.Ratings
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *CampaignQualityRatingDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCampaignQualityRatingDTO := _CampaignQualityRatingDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCampaignQualityRatingDTO)
+	err = json.Unmarshal(data, &varCampaignQualityRatingDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CampaignQualityRatingDTO(varCampaignQualityRatingDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "ratings")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

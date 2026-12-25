@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &OrderCourierDeliveryDTO{}
 type OrderCourierDeliveryDTO struct {
 	Address CourierDeliveryAddressDTO `json:"address"`
 	// Комментарий к заказу.
-	Notes *string `json:"notes,omitempty"`
+	Notes                *string `json:"notes,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderCourierDeliveryDTO OrderCourierDeliveryDTO
@@ -116,6 +116,11 @@ func (o OrderCourierDeliveryDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Notes) {
 		toSerialize["notes"] = o.Notes
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *OrderCourierDeliveryDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderCourierDeliveryDTO := _OrderCourierDeliveryDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderCourierDeliveryDTO)
+	err = json.Unmarshal(data, &varOrderCourierDeliveryDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderCourierDeliveryDTO(varOrderCourierDeliveryDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "notes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

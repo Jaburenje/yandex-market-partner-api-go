@@ -25,6 +25,7 @@ const (
 	DOCUMENTERRORCODETYPE_DOCUMENT_NOT_FOUND               DocumentErrorCodeType = "DOCUMENT_NOT_FOUND"
 	DOCUMENTERRORCODETYPE_DOCUMENT_UPDATE_NOT_ALLOWED      DocumentErrorCodeType = "DOCUMENT_UPDATE_NOT_ALLOWED"
 	DOCUMENTERRORCODETYPE_DOCUMENT_CONCURRENT_MODIFICATION DocumentErrorCodeType = "DOCUMENT_CONCURRENT_MODIFICATION"
+	DOCUMENTERRORCODETYPE_UNKNOWN_DEFAULT_OPEN_API         DocumentErrorCodeType = "unknown_default_open_api"
 )
 
 // All allowed values of DocumentErrorCodeType enum
@@ -34,6 +35,7 @@ var AllowedDocumentErrorCodeTypeEnumValues = []DocumentErrorCodeType{
 	"DOCUMENT_NOT_FOUND",
 	"DOCUMENT_UPDATE_NOT_ALLOWED",
 	"DOCUMENT_CONCURRENT_MODIFICATION",
+	"unknown_default_open_api",
 }
 
 func (v *DocumentErrorCodeType) UnmarshalJSON(src []byte) error {
@@ -50,7 +52,8 @@ func (v *DocumentErrorCodeType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid DocumentErrorCodeType", value)
+	*v = DOCUMENTERRORCODETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewDocumentErrorCodeTypeFromValue returns a pointer to a valid DocumentErrorCodeType

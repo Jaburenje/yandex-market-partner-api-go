@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,7 +20,8 @@ var _ MappedNullable = &CreateReturnRequest{}
 
 // CreateReturnRequest struct for CreateReturnRequest
 type CreateReturnRequest struct {
-	NewReturn CreateReturnDTO `json:"newReturn"`
+	NewReturn            CreateReturnDTO `json:"newReturn"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateReturnRequest CreateReturnRequest
@@ -79,6 +79,11 @@ func (o CreateReturnRequest) MarshalJSON() ([]byte, error) {
 func (o CreateReturnRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["newReturn"] = o.NewReturn
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *CreateReturnRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateReturnRequest := _CreateReturnRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateReturnRequest)
+	err = json.Unmarshal(data, &varCreateReturnRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateReturnRequest(varCreateReturnRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "newReturn")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type CreateSizeTableDTO struct {
 	// Название таблицы размеров. Пробелы в начале и в конце удаляются. Название из одних пробелов — ошибка `INVALID_REQUEST`.
 	SizeTableName string `json:"sizeTableName"`
 	// Строки таблицы: каждая описывает один размер. При сохранении порядок строк может измениться.
-	Rows []SizeTableRowDTO `json:"rows"`
+	Rows                 []SizeTableRowDTO `json:"rows"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateSizeTableDTO CreateSizeTableDTO
@@ -136,6 +136,11 @@ func (o CreateSizeTableDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["sizeParameterId"] = o.SizeParameterId
 	toSerialize["sizeTableName"] = o.SizeTableName
 	toSerialize["rows"] = o.Rows
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *CreateSizeTableDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateSizeTableDTO := _CreateSizeTableDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateSizeTableDTO)
+	err = json.Unmarshal(data, &varCreateSizeTableDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateSizeTableDTO(varCreateSizeTableDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sizeParameterId")
+		delete(additionalProperties, "sizeTableName")
+		delete(additionalProperties, "rows")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

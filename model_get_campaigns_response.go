@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,9 +21,10 @@ var _ MappedNullable = &GetCampaignsResponse{}
 // GetCampaignsResponse Результаты поиска магазинов.
 type GetCampaignsResponse struct {
 	// Список с информацией по каждому магазину.
-	Campaigns []CampaignDTO                      `json:"campaigns"`
-	Pager     *FlippingPagerDTO                  `json:"pager,omitempty"`
-	Paging    *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	Campaigns            []CampaignDTO                      `json:"campaigns"`
+	Pager                *FlippingPagerDTO                  `json:"pager,omitempty"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetCampaignsResponse GetCampaignsResponse
@@ -152,6 +152,11 @@ func (o GetCampaignsResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Paging) {
 		toSerialize["paging"] = o.Paging
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -179,15 +184,22 @@ func (o *GetCampaignsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetCampaignsResponse := _GetCampaignsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetCampaignsResponse)
+	err = json.Unmarshal(data, &varGetCampaignsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetCampaignsResponse(varGetCampaignsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaigns")
+		delete(additionalProperties, "pager")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

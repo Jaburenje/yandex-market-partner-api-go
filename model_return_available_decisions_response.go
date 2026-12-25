@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &ReturnAvailableDecisionsResponse{}
 // ReturnAvailableDecisionsResponse Возможные решения по возврату.
 type ReturnAvailableDecisionsResponse struct {
 	// Список доступных решений.
-	AvailableDecisions []ReturnAvailableDecisionDTO `json:"availableDecisions"`
+	AvailableDecisions   []ReturnAvailableDecisionDTO `json:"availableDecisions"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ReturnAvailableDecisionsResponse ReturnAvailableDecisionsResponse
@@ -80,6 +80,11 @@ func (o ReturnAvailableDecisionsResponse) MarshalJSON() ([]byte, error) {
 func (o ReturnAvailableDecisionsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["availableDecisions"] = o.AvailableDecisions
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ReturnAvailableDecisionsResponse) UnmarshalJSON(data []byte) (err error
 
 	varReturnAvailableDecisionsResponse := _ReturnAvailableDecisionsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varReturnAvailableDecisionsResponse)
+	err = json.Unmarshal(data, &varReturnAvailableDecisionsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ReturnAvailableDecisionsResponse(varReturnAvailableDecisionsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "availableDecisions")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

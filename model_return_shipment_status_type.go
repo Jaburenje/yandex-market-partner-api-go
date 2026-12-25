@@ -35,6 +35,7 @@ const (
 	RETURNSHIPMENTSTATUSTYPE_READY_FOR_EXPROPRIATION    ReturnShipmentStatusType = "READY_FOR_EXPROPRIATION"
 	RETURNSHIPMENTSTATUSTYPE_RECEIVED_FOR_EXPROPRIATION ReturnShipmentStatusType = "RECEIVED_FOR_EXPROPRIATION"
 	RETURNSHIPMENTSTATUSTYPE_UNKNOWN                    ReturnShipmentStatusType = "UNKNOWN"
+	RETURNSHIPMENTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API   ReturnShipmentStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of ReturnShipmentStatusType enum
@@ -54,6 +55,7 @@ var AllowedReturnShipmentStatusTypeEnumValues = []ReturnShipmentStatusType{
 	"READY_FOR_EXPROPRIATION",
 	"RECEIVED_FOR_EXPROPRIATION",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *ReturnShipmentStatusType) UnmarshalJSON(src []byte) error {
@@ -70,7 +72,8 @@ func (v *ReturnShipmentStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ReturnShipmentStatusType", value)
+	*v = RETURNSHIPMENTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewReturnShipmentStatusTypeFromValue returns a pointer to a valid ReturnShipmentStatusType

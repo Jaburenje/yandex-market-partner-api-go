@@ -20,12 +20,13 @@ type LogisticPointType string
 
 // List of LogisticPointType
 const (
-	LOGISTICPOINTTYPE_WAREHOUSE          LogisticPointType = "WAREHOUSE"
-	LOGISTICPOINTTYPE_PICKUP_POINT       LogisticPointType = "PICKUP_POINT"
-	LOGISTICPOINTTYPE_PICKUP_TERMINAL    LogisticPointType = "PICKUP_TERMINAL"
-	LOGISTICPOINTTYPE_PICKUP_POST_OFFICE LogisticPointType = "PICKUP_POST_OFFICE"
-	LOGISTICPOINTTYPE_PICKUP_MIXED       LogisticPointType = "PICKUP_MIXED"
-	LOGISTICPOINTTYPE_PICKUP_RETAIL      LogisticPointType = "PICKUP_RETAIL"
+	LOGISTICPOINTTYPE_WAREHOUSE                LogisticPointType = "WAREHOUSE"
+	LOGISTICPOINTTYPE_PICKUP_POINT             LogisticPointType = "PICKUP_POINT"
+	LOGISTICPOINTTYPE_PICKUP_TERMINAL          LogisticPointType = "PICKUP_TERMINAL"
+	LOGISTICPOINTTYPE_PICKUP_POST_OFFICE       LogisticPointType = "PICKUP_POST_OFFICE"
+	LOGISTICPOINTTYPE_PICKUP_MIXED             LogisticPointType = "PICKUP_MIXED"
+	LOGISTICPOINTTYPE_PICKUP_RETAIL            LogisticPointType = "PICKUP_RETAIL"
+	LOGISTICPOINTTYPE_UNKNOWN_DEFAULT_OPEN_API LogisticPointType = "unknown_default_open_api"
 )
 
 // All allowed values of LogisticPointType enum
@@ -36,6 +37,7 @@ var AllowedLogisticPointTypeEnumValues = []LogisticPointType{
 	"PICKUP_POST_OFFICE",
 	"PICKUP_MIXED",
 	"PICKUP_RETAIL",
+	"unknown_default_open_api",
 }
 
 func (v *LogisticPointType) UnmarshalJSON(src []byte) error {
@@ -52,7 +54,8 @@ func (v *LogisticPointType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid LogisticPointType", value)
+	*v = LOGISTICPOINTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewLogisticPointTypeFromValue returns a pointer to a valid LogisticPointType

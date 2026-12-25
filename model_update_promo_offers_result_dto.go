@@ -22,8 +22,11 @@ type UpdatePromoOffersResultDTO struct {
 	// Изменения, которые были отклонены.  Возвращается, только если есть отклоненные изменения.
 	RejectedOffers []RejectedPromoOfferUpdateDTO `json:"rejectedOffers,omitempty"`
 	// Изменения, по которым есть предупреждения. Они информируют о возможных проблемах. Информация о товарах обновится.  Возвращается, только если есть предупреждения.
-	WarningOffers []WarningPromoOfferUpdateDTO `json:"warningOffers,omitempty"`
+	WarningOffers        []WarningPromoOfferUpdateDTO `json:"warningOffers,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdatePromoOffersResultDTO UpdatePromoOffersResultDTO
 
 // NewUpdatePromoOffersResultDTO instantiates a new UpdatePromoOffersResultDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -124,7 +127,34 @@ func (o UpdatePromoOffersResultDTO) ToMap() (map[string]interface{}, error) {
 	if o.WarningOffers != nil {
 		toSerialize["warningOffers"] = o.WarningOffers
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdatePromoOffersResultDTO) UnmarshalJSON(data []byte) (err error) {
+	varUpdatePromoOffersResultDTO := _UpdatePromoOffersResultDTO{}
+
+	err = json.Unmarshal(data, &varUpdatePromoOffersResultDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdatePromoOffersResultDTO(varUpdatePromoOffersResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "rejectedOffers")
+		delete(additionalProperties, "warningOffers")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdatePromoOffersResultDTO struct {

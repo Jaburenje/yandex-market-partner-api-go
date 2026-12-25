@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &QualityRatingComponentDTO{}
 // QualityRatingComponentDTO Составляющая индекса качества.
 type QualityRatingComponentDTO struct {
 	// Значение составляющей в процентах.
-	Value         float64                    `json:"value"`
-	ComponentType QualityRatingComponentType `json:"componentType"`
+	Value                float64                    `json:"value"`
+	ComponentType        QualityRatingComponentType `json:"componentType"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _QualityRatingComponentDTO QualityRatingComponentDTO
@@ -107,6 +107,11 @@ func (o QualityRatingComponentDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["value"] = o.Value
 	toSerialize["componentType"] = o.ComponentType
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *QualityRatingComponentDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varQualityRatingComponentDTO := _QualityRatingComponentDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varQualityRatingComponentDTO)
+	err = json.Unmarshal(data, &varQualityRatingComponentDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = QualityRatingComponentDTO(varQualityRatingComponentDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "componentType")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

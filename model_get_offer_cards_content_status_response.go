@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetOfferCardsContentStatusResponse{}
 
 // GetOfferCardsContentStatusResponse Ответ со списком состояний товаров и пагинацией.
 type GetOfferCardsContentStatusResponse struct {
-	Status ApiResponseStatusType       `json:"status"`
-	Result *OfferCardsContentStatusDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType       `json:"status"`
+	Result               *OfferCardsContentStatusDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOfferCardsContentStatusResponse GetOfferCardsContentStatusResponse
@@ -115,6 +115,11 @@ func (o GetOfferCardsContentStatusResponse) ToMap() (map[string]interface{}, err
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *GetOfferCardsContentStatusResponse) UnmarshalJSON(data []byte) (err err
 
 	varGetOfferCardsContentStatusResponse := _GetOfferCardsContentStatusResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOfferCardsContentStatusResponse)
+	err = json.Unmarshal(data, &varGetOfferCardsContentStatusResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOfferCardsContentStatusResponse(varGetOfferCardsContentStatusResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

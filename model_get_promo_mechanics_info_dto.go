@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetPromoMechanicsInfoDTO{}
 
 // GetPromoMechanicsInfoDTO Информация о типе акции.
 type GetPromoMechanicsInfoDTO struct {
-	Type          MechanicsType             `json:"type"`
-	PromocodeInfo *GetPromoPromocodeInfoDTO `json:"promocodeInfo,omitempty"`
+	Type                 MechanicsType             `json:"type"`
+	PromocodeInfo        *GetPromoPromocodeInfoDTO `json:"promocodeInfo,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetPromoMechanicsInfoDTO GetPromoMechanicsInfoDTO
@@ -115,6 +115,11 @@ func (o GetPromoMechanicsInfoDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PromocodeInfo) {
 		toSerialize["promocodeInfo"] = o.PromocodeInfo
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *GetPromoMechanicsInfoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetPromoMechanicsInfoDTO := _GetPromoMechanicsInfoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPromoMechanicsInfoDTO)
+	err = json.Unmarshal(data, &varGetPromoMechanicsInfoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPromoMechanicsInfoDTO(varGetPromoMechanicsInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "promocodeInfo")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

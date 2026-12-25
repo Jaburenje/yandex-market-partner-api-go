@@ -20,10 +20,11 @@ type OfferConditionQualityType string
 
 // List of OfferConditionQualityType
 const (
-	OFFERCONDITIONQUALITYTYPE_PERFECT       OfferConditionQualityType = "PERFECT"
-	OFFERCONDITIONQUALITYTYPE_EXCELLENT     OfferConditionQualityType = "EXCELLENT"
-	OFFERCONDITIONQUALITYTYPE_GOOD          OfferConditionQualityType = "GOOD"
-	OFFERCONDITIONQUALITYTYPE_NOT_SPECIFIED OfferConditionQualityType = "NOT_SPECIFIED"
+	OFFERCONDITIONQUALITYTYPE_PERFECT                  OfferConditionQualityType = "PERFECT"
+	OFFERCONDITIONQUALITYTYPE_EXCELLENT                OfferConditionQualityType = "EXCELLENT"
+	OFFERCONDITIONQUALITYTYPE_GOOD                     OfferConditionQualityType = "GOOD"
+	OFFERCONDITIONQUALITYTYPE_NOT_SPECIFIED            OfferConditionQualityType = "NOT_SPECIFIED"
+	OFFERCONDITIONQUALITYTYPE_UNKNOWN_DEFAULT_OPEN_API OfferConditionQualityType = "unknown_default_open_api"
 )
 
 // All allowed values of OfferConditionQualityType enum
@@ -32,6 +33,7 @@ var AllowedOfferConditionQualityTypeEnumValues = []OfferConditionQualityType{
 	"EXCELLENT",
 	"GOOD",
 	"NOT_SPECIFIED",
+	"unknown_default_open_api",
 }
 
 func (v *OfferConditionQualityType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *OfferConditionQualityType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OfferConditionQualityType", value)
+	*v = OFFERCONDITIONQUALITYTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOfferConditionQualityTypeFromValue returns a pointer to a valid OfferConditionQualityType

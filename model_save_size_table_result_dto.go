@@ -24,8 +24,11 @@ type SaveSizeTableResultDTO struct {
 	// Название сохраненной таблицы размеров.
 	SizeTableName *string `json:"sizeTableName,omitempty"`
 	// Ошибки, из-за которых таблица не сохранена.  Сначала проверяются структура таблицы, ее колонки и значения ячеек — ошибки `INVALID_REQUEST`, `UNKNOWN_SIZE_CHART` и `INVALID_SIZE_VALUE`. Если они есть, остальные проверки не выполняются, поэтому после исправления могут вернуться другие ошибки.
-	Errors []SizeTableErrorDTO `json:"errors,omitempty"`
+	Errors               []SizeTableErrorDTO `json:"errors,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SaveSizeTableResultDTO SaveSizeTableResultDTO
 
 // NewSaveSizeTableResultDTO instantiates a new SaveSizeTableResultDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -160,7 +163,35 @@ func (o SaveSizeTableResultDTO) ToMap() (map[string]interface{}, error) {
 	if o.Errors != nil {
 		toSerialize["errors"] = o.Errors
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SaveSizeTableResultDTO) UnmarshalJSON(data []byte) (err error) {
+	varSaveSizeTableResultDTO := _SaveSizeTableResultDTO{}
+
+	err = json.Unmarshal(data, &varSaveSizeTableResultDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SaveSizeTableResultDTO(varSaveSizeTableResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sizeTableId")
+		delete(additionalProperties, "sizeTableName")
+		delete(additionalProperties, "errors")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSaveSizeTableResultDTO struct {

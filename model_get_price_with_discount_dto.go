@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -28,7 +27,8 @@ type GetPriceWithDiscountDTO struct {
 	// Зачеркнутая цена.  Число должно быть целым. Вы можете указать цену со скидкой от 5 до 99%.  Передавайте этот параметр при каждом обновлении цены, если предоставляете скидку на товар.
 	DiscountBase *float32 `json:"discountBase,omitempty"`
 	// Время последнего обновления.
-	UpdatedAt time.Time `json:"updatedAt"`
+	UpdatedAt            time.Time `json:"updatedAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetPriceWithDiscountDTO GetPriceWithDiscountDTO
@@ -173,6 +173,11 @@ func (o GetPriceWithDiscountDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["discountBase"] = o.DiscountBase
 	}
 	toSerialize["updatedAt"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -202,15 +207,23 @@ func (o *GetPriceWithDiscountDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetPriceWithDiscountDTO := _GetPriceWithDiscountDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPriceWithDiscountDTO)
+	err = json.Unmarshal(data, &varGetPriceWithDiscountDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPriceWithDiscountDTO(varGetPriceWithDiscountDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "currencyId")
+		delete(additionalProperties, "discountBase")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

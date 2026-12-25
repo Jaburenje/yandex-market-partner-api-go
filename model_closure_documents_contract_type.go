@@ -20,9 +20,10 @@ type ClosureDocumentsContractType string
 
 // List of ClosureDocumentsContractType
 const (
-	CLOSUREDOCUMENTSCONTRACTTYPE_INCOME    ClosureDocumentsContractType = "INCOME"
-	CLOSUREDOCUMENTSCONTRACTTYPE_OUTCOME   ClosureDocumentsContractType = "OUTCOME"
-	CLOSUREDOCUMENTSCONTRACTTYPE_MARKETING ClosureDocumentsContractType = "MARKETING"
+	CLOSUREDOCUMENTSCONTRACTTYPE_INCOME                   ClosureDocumentsContractType = "INCOME"
+	CLOSUREDOCUMENTSCONTRACTTYPE_OUTCOME                  ClosureDocumentsContractType = "OUTCOME"
+	CLOSUREDOCUMENTSCONTRACTTYPE_MARKETING                ClosureDocumentsContractType = "MARKETING"
+	CLOSUREDOCUMENTSCONTRACTTYPE_UNKNOWN_DEFAULT_OPEN_API ClosureDocumentsContractType = "unknown_default_open_api"
 )
 
 // All allowed values of ClosureDocumentsContractType enum
@@ -30,6 +31,7 @@ var AllowedClosureDocumentsContractTypeEnumValues = []ClosureDocumentsContractTy
 	"INCOME",
 	"OUTCOME",
 	"MARKETING",
+	"unknown_default_open_api",
 }
 
 func (v *ClosureDocumentsContractType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *ClosureDocumentsContractType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ClosureDocumentsContractType", value)
+	*v = CLOSUREDOCUMENTSCONTRACTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewClosureDocumentsContractTypeFromValue returns a pointer to a valid ClosureDocumentsContractType

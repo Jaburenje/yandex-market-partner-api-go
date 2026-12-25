@@ -30,6 +30,7 @@ const (
 	EXTERNALRETURNDECISIONSUBREASONTYPE_WRONG_ITEM                ExternalReturnDecisionSubreasonType = "WRONG_ITEM"
 	EXTERNALRETURNDECISIONSUBREASONTYPE_WRONG_COLOR               ExternalReturnDecisionSubreasonType = "WRONG_COLOR"
 	EXTERNALRETURNDECISIONSUBREASONTYPE_DID_NOT_MATCH_DESCRIPTION ExternalReturnDecisionSubreasonType = "DID_NOT_MATCH_DESCRIPTION"
+	EXTERNALRETURNDECISIONSUBREASONTYPE_UNKNOWN_DEFAULT_OPEN_API  ExternalReturnDecisionSubreasonType = "unknown_default_open_api"
 )
 
 // All allowed values of ExternalReturnDecisionSubreasonType enum
@@ -44,6 +45,7 @@ var AllowedExternalReturnDecisionSubreasonTypeEnumValues = []ExternalReturnDecis
 	"WRONG_ITEM",
 	"WRONG_COLOR",
 	"DID_NOT_MATCH_DESCRIPTION",
+	"unknown_default_open_api",
 }
 
 func (v *ExternalReturnDecisionSubreasonType) UnmarshalJSON(src []byte) error {
@@ -60,7 +62,8 @@ func (v *ExternalReturnDecisionSubreasonType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ExternalReturnDecisionSubreasonType", value)
+	*v = EXTERNALRETURNDECISIONSUBREASONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewExternalReturnDecisionSubreasonTypeFromValue returns a pointer to a valid ExternalReturnDecisionSubreasonType

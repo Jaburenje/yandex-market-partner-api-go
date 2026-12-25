@@ -20,9 +20,10 @@ type PriceQuarantineVerdictType string
 
 // List of PriceQuarantineVerdictType
 const (
-	PRICEQUARANTINEVERDICTTYPE_PRICE_CHANGE    PriceQuarantineVerdictType = "PRICE_CHANGE"
-	PRICEQUARANTINEVERDICTTYPE_LOW_PRICE       PriceQuarantineVerdictType = "LOW_PRICE"
-	PRICEQUARANTINEVERDICTTYPE_LOW_PRICE_PROMO PriceQuarantineVerdictType = "LOW_PRICE_PROMO"
+	PRICEQUARANTINEVERDICTTYPE_PRICE_CHANGE             PriceQuarantineVerdictType = "PRICE_CHANGE"
+	PRICEQUARANTINEVERDICTTYPE_LOW_PRICE                PriceQuarantineVerdictType = "LOW_PRICE"
+	PRICEQUARANTINEVERDICTTYPE_LOW_PRICE_PROMO          PriceQuarantineVerdictType = "LOW_PRICE_PROMO"
+	PRICEQUARANTINEVERDICTTYPE_UNKNOWN_DEFAULT_OPEN_API PriceQuarantineVerdictType = "unknown_default_open_api"
 )
 
 // All allowed values of PriceQuarantineVerdictType enum
@@ -30,6 +31,7 @@ var AllowedPriceQuarantineVerdictTypeEnumValues = []PriceQuarantineVerdictType{
 	"PRICE_CHANGE",
 	"LOW_PRICE",
 	"LOW_PRICE_PROMO",
+	"unknown_default_open_api",
 }
 
 func (v *PriceQuarantineVerdictType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *PriceQuarantineVerdictType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid PriceQuarantineVerdictType", value)
+	*v = PRICEQUARANTINEVERDICTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewPriceQuarantineVerdictTypeFromValue returns a pointer to a valid PriceQuarantineVerdictType

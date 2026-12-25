@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &UpdateStocksOnWarehousesRequest{}
 // UpdateStocksOnWarehousesRequest Запрос на изменение информации по остаткам товаров.
 type UpdateStocksOnWarehousesRequest struct {
 	// Данные об остатках товаров.  В рамках одного запроса все пары `sku` и `partnerWarehouseId` должны быть уникальными. Не допускается передача двух объектов с одинаковыми `sku` и `partnerWarehouseId`.
-	SkuItems []UpdateStockOnWarehouseItemDTO `json:"skuItems"`
+	SkuItems             []UpdateStockOnWarehouseItemDTO `json:"skuItems"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateStocksOnWarehousesRequest UpdateStocksOnWarehousesRequest
@@ -80,6 +80,11 @@ func (o UpdateStocksOnWarehousesRequest) MarshalJSON() ([]byte, error) {
 func (o UpdateStocksOnWarehousesRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["skuItems"] = o.SkuItems
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *UpdateStocksOnWarehousesRequest) UnmarshalJSON(data []byte) (err error)
 
 	varUpdateStocksOnWarehousesRequest := _UpdateStocksOnWarehousesRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateStocksOnWarehousesRequest)
+	err = json.Unmarshal(data, &varUpdateStocksOnWarehousesRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateStocksOnWarehousesRequest(varUpdateStocksOnWarehousesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "skuItems")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

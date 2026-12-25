@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &GetOperationsRequest{}
 type GetOperationsRequest struct {
 	OperationType OperationType `json:"operationType"`
 	// Список идентификаторов операций.
-	OperationIds []string `json:"operationIds"`
+	OperationIds         []string `json:"operationIds"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOperationsRequest GetOperationsRequest
@@ -107,6 +107,11 @@ func (o GetOperationsRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["operationType"] = o.OperationType
 	toSerialize["operationIds"] = o.OperationIds
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *GetOperationsRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGetOperationsRequest := _GetOperationsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOperationsRequest)
+	err = json.Unmarshal(data, &varGetOperationsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOperationsRequest(varGetOperationsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "operationType")
+		delete(additionalProperties, "operationIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

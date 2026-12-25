@@ -30,8 +30,11 @@ type GetOfferMappingsRequest struct {
 	// Фильтр по тегам.
 	Tags []string `json:"tags,omitempty"`
 	// Фильтр по нахождению в архиве.  Передайте `true`, чтобы получить товары, находящиеся в архиве. Если фильтр не заполнен или передано `false`, в ответе возвращаются товары, не находящиеся в архиве.
-	Archived *bool `json:"archived,omitempty"`
+	Archived             *bool `json:"archived,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetOfferMappingsRequest GetOfferMappingsRequest
 
 // NewGetOfferMappingsRequest instantiates a new GetOfferMappingsRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -275,7 +278,38 @@ func (o GetOfferMappingsRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Archived) {
 		toSerialize["archived"] = o.Archived
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetOfferMappingsRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetOfferMappingsRequest := _GetOfferMappingsRequest{}
+
+	err = json.Unmarshal(data, &varGetOfferMappingsRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetOfferMappingsRequest(varGetOfferMappingsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerIds")
+		delete(additionalProperties, "cardStatuses")
+		delete(additionalProperties, "categoryIds")
+		delete(additionalProperties, "vendorNames")
+		delete(additionalProperties, "tags")
+		delete(additionalProperties, "archived")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetOfferMappingsRequest struct {

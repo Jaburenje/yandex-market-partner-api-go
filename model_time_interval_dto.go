@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type TimeIntervalDTO struct {
 	// Начало интервала.  Формат: `ЧЧ:ММ`.
 	FromTime string `json:"fromTime" validate:"regexp=^([0-1][0-9]|2[0-3]):[0-5][0-9]$"`
 	// Конец интервала.  Формат: `ЧЧ:ММ`.
-	ToTime string `json:"toTime" validate:"regexp=^([0-1][0-9]|2[0-3]):[0-5][0-9]$"`
+	ToTime               string `json:"toTime" validate:"regexp=^([0-1][0-9]|2[0-3]):[0-5][0-9]$"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _TimeIntervalDTO TimeIntervalDTO
@@ -108,6 +108,11 @@ func (o TimeIntervalDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["fromTime"] = o.FromTime
 	toSerialize["toTime"] = o.ToTime
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *TimeIntervalDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varTimeIntervalDTO := _TimeIntervalDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varTimeIntervalDTO)
+	err = json.Unmarshal(data, &varTimeIntervalDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = TimeIntervalDTO(varTimeIntervalDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "fromTime")
+		delete(additionalProperties, "toTime")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

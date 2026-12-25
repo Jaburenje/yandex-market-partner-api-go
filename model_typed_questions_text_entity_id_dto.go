@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &TypedQuestionsTextEntityIdDTO{}
 // TypedQuestionsTextEntityIdDTO Идентификатор вопроса, ответа или комментария.
 type TypedQuestionsTextEntityIdDTO struct {
 	// Идентификатор вопроса, ответа или комментария.
-	Id   int64                   `json:"id"`
-	Type QuestionsTextEntityType `json:"type"`
+	Id                   int64                   `json:"id"`
+	Type                 QuestionsTextEntityType `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _TypedQuestionsTextEntityIdDTO TypedQuestionsTextEntityIdDTO
@@ -107,6 +107,11 @@ func (o TypedQuestionsTextEntityIdDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *TypedQuestionsTextEntityIdDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varTypedQuestionsTextEntityIdDTO := _TypedQuestionsTextEntityIdDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varTypedQuestionsTextEntityIdDTO)
+	err = json.Unmarshal(data, &varTypedQuestionsTextEntityIdDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = TypedQuestionsTextEntityIdDTO(varTypedQuestionsTextEntityIdDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

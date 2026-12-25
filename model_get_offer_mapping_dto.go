@@ -22,8 +22,11 @@ type GetOfferMappingDTO struct {
 	Offer   *GetOfferDTO   `json:"offer,omitempty"`
 	Mapping *GetMappingDTO `json:"mapping,omitempty"`
 	// Ссылки на один и тот же товар на разных витринах Маркета.
-	ShowcaseUrls []ShowcaseUrlDTO `json:"showcaseUrls,omitempty"`
+	ShowcaseUrls         []ShowcaseUrlDTO `json:"showcaseUrls,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetOfferMappingDTO GetOfferMappingDTO
 
 // NewGetOfferMappingDTO instantiates a new GetOfferMappingDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -158,7 +161,35 @@ func (o GetOfferMappingDTO) ToMap() (map[string]interface{}, error) {
 	if o.ShowcaseUrls != nil {
 		toSerialize["showcaseUrls"] = o.ShowcaseUrls
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetOfferMappingDTO) UnmarshalJSON(data []byte) (err error) {
+	varGetOfferMappingDTO := _GetOfferMappingDTO{}
+
+	err = json.Unmarshal(data, &varGetOfferMappingDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetOfferMappingDTO(varGetOfferMappingDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offer")
+		delete(additionalProperties, "mapping")
+		delete(additionalProperties, "showcaseUrls")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetOfferMappingDTO struct {

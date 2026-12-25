@@ -28,8 +28,11 @@ type SupplyRequestItemCountersDTO struct {
 	// Количество товаров с недостатками.
 	ShortageCount *int32 `json:"shortageCount,omitempty"`
 	// Количество товаров с браком.
-	DefectCount *int32 `json:"defectCount,omitempty"`
+	DefectCount          *int32 `json:"defectCount,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SupplyRequestItemCountersDTO SupplyRequestItemCountersDTO
 
 // NewSupplyRequestItemCountersDTO instantiates a new SupplyRequestItemCountersDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -233,7 +236,37 @@ func (o SupplyRequestItemCountersDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DefectCount) {
 		toSerialize["defectCount"] = o.DefectCount
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SupplyRequestItemCountersDTO) UnmarshalJSON(data []byte) (err error) {
+	varSupplyRequestItemCountersDTO := _SupplyRequestItemCountersDTO{}
+
+	err = json.Unmarshal(data, &varSupplyRequestItemCountersDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SupplyRequestItemCountersDTO(varSupplyRequestItemCountersDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "planCount")
+		delete(additionalProperties, "factCount")
+		delete(additionalProperties, "surplusCount")
+		delete(additionalProperties, "shortageCount")
+		delete(additionalProperties, "defectCount")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSupplyRequestItemCountersDTO struct {

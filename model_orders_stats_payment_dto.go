@@ -26,9 +26,12 @@ type OrdersStatsPaymentDTO struct {
 	Type   *OrdersStatsPaymentType       `json:"type,omitempty"`
 	Source *OrdersStatsPaymentSourceType `json:"source,omitempty"`
 	// Сумма денежного перевода.  Точность — два знака после запятой.
-	Total        *float32                    `json:"total,omitempty"`
-	PaymentOrder *OrdersStatsPaymentOrderDTO `json:"paymentOrder,omitempty"`
+	Total                *float32                    `json:"total,omitempty"`
+	PaymentOrder         *OrdersStatsPaymentOrderDTO `json:"paymentOrder,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrdersStatsPaymentDTO OrdersStatsPaymentDTO
 
 // NewOrdersStatsPaymentDTO instantiates a new OrdersStatsPaymentDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -267,7 +270,38 @@ func (o OrdersStatsPaymentDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PaymentOrder) {
 		toSerialize["paymentOrder"] = o.PaymentOrder
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrdersStatsPaymentDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrdersStatsPaymentDTO := _OrdersStatsPaymentDTO{}
+
+	err = json.Unmarshal(data, &varOrdersStatsPaymentDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrdersStatsPaymentDTO(varOrdersStatsPaymentDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "date")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "source")
+		delete(additionalProperties, "total")
+		delete(additionalProperties, "paymentOrder")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrdersStatsPaymentDTO struct {

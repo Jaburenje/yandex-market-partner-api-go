@@ -22,8 +22,11 @@ type GetPagedWarehousesRequest struct {
 	// Свойства складов, которые необходимо вернуть. Если какое-то значение параметра не задано, этой информации в ответе не будет.  Передавайте параметр, только если нужна информация, которую он возвращает.  Можно передать сразу несколько значений.
 	Components []WarehouseComponentType `json:"components,omitempty"`
 	// Список идентификаторов кампании тех магазинов, склады которых необходимо вернуть.  Их можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете — нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:    * блок **Идентификатор кампании**;   * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не используйте вместо них идентификаторы магазинов, которые указаны в кабинете продавца на Маркете рядом с названием магазина и в некоторых отчетах.
-	CampaignIds []int64 `json:"campaignIds,omitempty"`
+	CampaignIds          []int64 `json:"campaignIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetPagedWarehousesRequest GetPagedWarehousesRequest
 
 // NewGetPagedWarehousesRequest instantiates a new GetPagedWarehousesRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -124,7 +127,34 @@ func (o GetPagedWarehousesRequest) ToMap() (map[string]interface{}, error) {
 	if o.CampaignIds != nil {
 		toSerialize["campaignIds"] = o.CampaignIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetPagedWarehousesRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetPagedWarehousesRequest := _GetPagedWarehousesRequest{}
+
+	err = json.Unmarshal(data, &varGetPagedWarehousesRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetPagedWarehousesRequest(varGetPagedWarehousesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "components")
+		delete(additionalProperties, "campaignIds")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetPagedWarehousesRequest struct {

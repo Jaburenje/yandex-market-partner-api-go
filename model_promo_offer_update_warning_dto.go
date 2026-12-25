@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &PromoOfferUpdateWarningDTO{}
 type PromoOfferUpdateWarningDTO struct {
 	Code PromoOfferUpdateWarningCodeType `json:"code"`
 	// Идентификаторы кампаний тех магазинов, для которых получены предупреждения.  Не возвращается, если предупреждения действуют для всех магазинов в кабинете.
-	CampaignIds []int64 `json:"campaignIds,omitempty"`
+	CampaignIds          []int64 `json:"campaignIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PromoOfferUpdateWarningDTO PromoOfferUpdateWarningDTO
@@ -117,6 +117,11 @@ func (o PromoOfferUpdateWarningDTO) ToMap() (map[string]interface{}, error) {
 	if o.CampaignIds != nil {
 		toSerialize["campaignIds"] = o.CampaignIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -144,15 +149,21 @@ func (o *PromoOfferUpdateWarningDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varPromoOfferUpdateWarningDTO := _PromoOfferUpdateWarningDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPromoOfferUpdateWarningDTO)
+	err = json.Unmarshal(data, &varPromoOfferUpdateWarningDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PromoOfferUpdateWarningDTO(varPromoOfferUpdateWarningDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "campaignIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

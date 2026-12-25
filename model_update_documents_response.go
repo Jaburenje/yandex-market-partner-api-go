@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &UpdateDocumentsResponse{}
 
 // UpdateDocumentsResponse Ответ на обновление документов. Если ошибок нет, поле `result` не возвращается.
 type UpdateDocumentsResponse struct {
-	Status ApiResponseStatusType     `json:"status"`
-	Result *UpdateDocumentsResultDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType     `json:"status"`
+	Result               *UpdateDocumentsResultDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateDocumentsResponse UpdateDocumentsResponse
@@ -115,6 +115,11 @@ func (o UpdateDocumentsResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *UpdateDocumentsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateDocumentsResponse := _UpdateDocumentsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateDocumentsResponse)
+	err = json.Unmarshal(data, &varUpdateDocumentsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateDocumentsResponse(varUpdateDocumentsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

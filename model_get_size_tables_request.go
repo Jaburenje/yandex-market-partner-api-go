@@ -20,8 +20,11 @@ var _ MappedNullable = &GetSizeTablesRequest{}
 // GetSizeTablesRequest Идентификаторы таблиц размеров.
 type GetSizeTablesRequest struct {
 	// Идентификаторы таблиц размеров.  Если параметр не передан, возвращаются все таблицы, созданные бизнесом.
-	SizeTableIds []int64 `json:"sizeTableIds,omitempty"`
+	SizeTableIds         []int64 `json:"sizeTableIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetSizeTablesRequest GetSizeTablesRequest
 
 // NewGetSizeTablesRequest instantiates a new GetSizeTablesRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -86,7 +89,33 @@ func (o GetSizeTablesRequest) ToMap() (map[string]interface{}, error) {
 	if o.SizeTableIds != nil {
 		toSerialize["sizeTableIds"] = o.SizeTableIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetSizeTablesRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetSizeTablesRequest := _GetSizeTablesRequest{}
+
+	err = json.Unmarshal(data, &varGetSizeTablesRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetSizeTablesRequest(varGetSizeTablesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sizeTableIds")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetSizeTablesRequest struct {

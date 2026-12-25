@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -25,7 +24,8 @@ type PromoPeriodDTO struct {
 	// Дата и время начала акции.
 	DateTimeFrom time.Time `json:"dateTimeFrom"`
 	// Дата и время окончания акции.
-	DateTimeTo time.Time `json:"dateTimeTo"`
+	DateTimeTo           time.Time `json:"dateTimeTo"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PromoPeriodDTO PromoPeriodDTO
@@ -109,6 +109,11 @@ func (o PromoPeriodDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["dateTimeFrom"] = o.DateTimeFrom
 	toSerialize["dateTimeTo"] = o.DateTimeTo
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -137,15 +142,21 @@ func (o *PromoPeriodDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varPromoPeriodDTO := _PromoPeriodDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPromoPeriodDTO)
+	err = json.Unmarshal(data, &varPromoPeriodDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PromoPeriodDTO(varPromoPeriodDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "dateTimeFrom")
+		delete(additionalProperties, "dateTimeTo")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

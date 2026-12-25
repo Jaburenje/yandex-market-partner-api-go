@@ -19,9 +19,12 @@ var _ MappedNullable = &CreateOrderDeliveryOptionDTO{}
 
 // CreateOrderDeliveryOptionDTO Информация о доставке.  Не передавайте одновременно `courierDelivery` и `pickupDelivery`.
 type CreateOrderDeliveryOptionDTO struct {
-	PickupDelivery  *OrderPickupDeliveryDTO  `json:"pickupDelivery,omitempty"`
-	CourierDelivery *OrderCourierDeliveryDTO `json:"courierDelivery,omitempty"`
+	PickupDelivery       *OrderPickupDeliveryDTO  `json:"pickupDelivery,omitempty"`
+	CourierDelivery      *OrderCourierDeliveryDTO `json:"courierDelivery,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CreateOrderDeliveryOptionDTO CreateOrderDeliveryOptionDTO
 
 // NewCreateOrderDeliveryOptionDTO instantiates a new CreateOrderDeliveryOptionDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o CreateOrderDeliveryOptionDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CourierDelivery) {
 		toSerialize["courierDelivery"] = o.CourierDelivery
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CreateOrderDeliveryOptionDTO) UnmarshalJSON(data []byte) (err error) {
+	varCreateOrderDeliveryOptionDTO := _CreateOrderDeliveryOptionDTO{}
+
+	err = json.Unmarshal(data, &varCreateOrderDeliveryOptionDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CreateOrderDeliveryOptionDTO(varCreateOrderDeliveryOptionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "pickupDelivery")
+		delete(additionalProperties, "courierDelivery")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCreateOrderDeliveryOptionDTO struct {

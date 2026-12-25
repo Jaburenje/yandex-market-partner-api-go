@@ -20,9 +20,10 @@ type OrderDeliveryEacType string
 
 // List of OrderDeliveryEacType
 const (
-	ORDERDELIVERYEACTYPE_MERCHANT_TO_COURIER  OrderDeliveryEacType = "MERCHANT_TO_COURIER"
-	ORDERDELIVERYEACTYPE_COURIER_TO_MERCHANT  OrderDeliveryEacType = "COURIER_TO_MERCHANT"
-	ORDERDELIVERYEACTYPE_CHECKING_BY_MERCHANT OrderDeliveryEacType = "CHECKING_BY_MERCHANT"
+	ORDERDELIVERYEACTYPE_MERCHANT_TO_COURIER      OrderDeliveryEacType = "MERCHANT_TO_COURIER"
+	ORDERDELIVERYEACTYPE_COURIER_TO_MERCHANT      OrderDeliveryEacType = "COURIER_TO_MERCHANT"
+	ORDERDELIVERYEACTYPE_CHECKING_BY_MERCHANT     OrderDeliveryEacType = "CHECKING_BY_MERCHANT"
+	ORDERDELIVERYEACTYPE_UNKNOWN_DEFAULT_OPEN_API OrderDeliveryEacType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderDeliveryEacType enum
@@ -30,6 +31,7 @@ var AllowedOrderDeliveryEacTypeEnumValues = []OrderDeliveryEacType{
 	"MERCHANT_TO_COURIER",
 	"COURIER_TO_MERCHANT",
 	"CHECKING_BY_MERCHANT",
+	"unknown_default_open_api",
 }
 
 func (v *OrderDeliveryEacType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *OrderDeliveryEacType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderDeliveryEacType", value)
+	*v = ORDERDELIVERYEACTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderDeliveryEacTypeFromValue returns a pointer to a valid OrderDeliveryEacType

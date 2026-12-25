@@ -20,9 +20,10 @@ type QuestionsTextEntityOperationType string
 
 // List of QuestionsTextEntityOperationType
 const (
-	QUESTIONSTEXTENTITYOPERATIONTYPE_UPDATE QuestionsTextEntityOperationType = "UPDATE"
-	QUESTIONSTEXTENTITYOPERATIONTYPE_CREATE QuestionsTextEntityOperationType = "CREATE"
-	QUESTIONSTEXTENTITYOPERATIONTYPE_DELETE QuestionsTextEntityOperationType = "DELETE"
+	QUESTIONSTEXTENTITYOPERATIONTYPE_UPDATE                   QuestionsTextEntityOperationType = "UPDATE"
+	QUESTIONSTEXTENTITYOPERATIONTYPE_CREATE                   QuestionsTextEntityOperationType = "CREATE"
+	QUESTIONSTEXTENTITYOPERATIONTYPE_DELETE                   QuestionsTextEntityOperationType = "DELETE"
+	QUESTIONSTEXTENTITYOPERATIONTYPE_UNKNOWN_DEFAULT_OPEN_API QuestionsTextEntityOperationType = "unknown_default_open_api"
 )
 
 // All allowed values of QuestionsTextEntityOperationType enum
@@ -30,6 +31,7 @@ var AllowedQuestionsTextEntityOperationTypeEnumValues = []QuestionsTextEntityOpe
 	"UPDATE",
 	"CREATE",
 	"DELETE",
+	"unknown_default_open_api",
 }
 
 func (v *QuestionsTextEntityOperationType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *QuestionsTextEntityOperationType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid QuestionsTextEntityOperationType", value)
+	*v = QUESTIONSTEXTENTITYOPERATIONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewQuestionsTextEntityOperationTypeFromValue returns a pointer to a valid QuestionsTextEntityOperationType

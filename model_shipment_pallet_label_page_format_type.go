@@ -20,14 +20,16 @@ type ShipmentPalletLabelPageFormatType string
 
 // List of ShipmentPalletLabelPageFormatType
 const (
-	SHIPMENTPALLETLABELPAGEFORMATTYPE_A4 ShipmentPalletLabelPageFormatType = "A4"
-	SHIPMENTPALLETLABELPAGEFORMATTYPE_A8 ShipmentPalletLabelPageFormatType = "A8"
+	SHIPMENTPALLETLABELPAGEFORMATTYPE_A4                       ShipmentPalletLabelPageFormatType = "A4"
+	SHIPMENTPALLETLABELPAGEFORMATTYPE_A8                       ShipmentPalletLabelPageFormatType = "A8"
+	SHIPMENTPALLETLABELPAGEFORMATTYPE_UNKNOWN_DEFAULT_OPEN_API ShipmentPalletLabelPageFormatType = "unknown_default_open_api"
 )
 
 // All allowed values of ShipmentPalletLabelPageFormatType enum
 var AllowedShipmentPalletLabelPageFormatTypeEnumValues = []ShipmentPalletLabelPageFormatType{
 	"A4",
 	"A8",
+	"unknown_default_open_api",
 }
 
 func (v *ShipmentPalletLabelPageFormatType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *ShipmentPalletLabelPageFormatType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ShipmentPalletLabelPageFormatType", value)
+	*v = SHIPMENTPALLETLABELPAGEFORMATTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewShipmentPalletLabelPageFormatTypeFromValue returns a pointer to a valid ShipmentPalletLabelPageFormatType

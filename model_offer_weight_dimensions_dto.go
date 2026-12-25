@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,7 +27,8 @@ type OfferWeightDimensionsDTO struct {
 	// Высота упаковки в см.
 	Height float32 `json:"height"`
 	// Вес товара в кг с учетом упаковки (брутто).
-	Weight float32 `json:"weight"`
+	Weight               float32 `json:"weight"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OfferWeightDimensionsDTO OfferWeightDimensionsDTO
@@ -164,6 +164,11 @@ func (o OfferWeightDimensionsDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["width"] = o.Width
 	toSerialize["height"] = o.Height
 	toSerialize["weight"] = o.Weight
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -194,15 +199,23 @@ func (o *OfferWeightDimensionsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOfferWeightDimensionsDTO := _OfferWeightDimensionsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOfferWeightDimensionsDTO)
+	err = json.Unmarshal(data, &varOfferWeightDimensionsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OfferWeightDimensionsDTO(varOfferWeightDimensionsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "length")
+		delete(additionalProperties, "width")
+		delete(additionalProperties, "height")
+		delete(additionalProperties, "weight")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

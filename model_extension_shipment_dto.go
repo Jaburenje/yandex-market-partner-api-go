@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &ExtensionShipmentDTO{}
 type ExtensionShipmentDTO struct {
 	CurrentStatus *ShipmentStatusChangeDTO `json:"currentStatus,omitempty"`
 	// Доступные действия над отгрузкой.
-	AvailableActions []ShipmentActionType `json:"availableActions"`
+	AvailableActions     []ShipmentActionType `json:"availableActions"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ExtensionShipmentDTO ExtensionShipmentDTO
@@ -116,6 +116,11 @@ func (o ExtensionShipmentDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["currentStatus"] = o.CurrentStatus
 	}
 	toSerialize["availableActions"] = o.AvailableActions
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *ExtensionShipmentDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varExtensionShipmentDTO := _ExtensionShipmentDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varExtensionShipmentDTO)
+	err = json.Unmarshal(data, &varExtensionShipmentDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ExtensionShipmentDTO(varExtensionShipmentDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "currentStatus")
+		delete(additionalProperties, "availableActions")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

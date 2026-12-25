@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &CalculateTariffsOfferInfoDTO{}
 type CalculateTariffsOfferInfoDTO struct {
 	Offer CalculateTariffsOfferDTO `json:"offer"`
 	// Список услуг и их стоимость.  По некоторым услугам могут возвращаться несколько разных стоимостей. Например, в модели FBS стоимость услуги `SORTING` (обработка заказа) зависит от способа отгрузки и количества заказов в отгрузке. Подробнее о тарифах на услуги читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/introduction/rates/models/).
-	Tariffs []CalculatedTariffDTO `json:"tariffs"`
+	Tariffs              []CalculatedTariffDTO `json:"tariffs"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CalculateTariffsOfferInfoDTO CalculateTariffsOfferInfoDTO
@@ -107,6 +107,11 @@ func (o CalculateTariffsOfferInfoDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["offer"] = o.Offer
 	toSerialize["tariffs"] = o.Tariffs
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *CalculateTariffsOfferInfoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCalculateTariffsOfferInfoDTO := _CalculateTariffsOfferInfoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCalculateTariffsOfferInfoDTO)
+	err = json.Unmarshal(data, &varCalculateTariffsOfferInfoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CalculateTariffsOfferInfoDTO(varCalculateTariffsOfferInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offer")
+		delete(additionalProperties, "tariffs")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

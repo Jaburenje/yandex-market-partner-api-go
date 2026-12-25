@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type OrderTrackDTO struct {
 	// Трек‑номер посылки.
 	TrackCode *string `json:"trackCode,omitempty"`
 	// Идентификатор службы доставки. Информацию о службе доставки можно получить с помощью запроса [GET delivery/services](../../reference/delivery-services/getDeliveryServices.md).
-	DeliveryServiceId int64 `json:"deliveryServiceId"`
+	DeliveryServiceId    int64 `json:"deliveryServiceId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OrderTrackDTO OrderTrackDTO
@@ -117,6 +117,11 @@ func (o OrderTrackDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["trackCode"] = o.TrackCode
 	}
 	toSerialize["deliveryServiceId"] = o.DeliveryServiceId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -144,15 +149,21 @@ func (o *OrderTrackDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOrderTrackDTO := _OrderTrackDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOrderTrackDTO)
+	err = json.Unmarshal(data, &varOrderTrackDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OrderTrackDTO(varOrderTrackDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "trackCode")
+		delete(additionalProperties, "deliveryServiceId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,7 +24,8 @@ type QuestionListDTO struct {
 	Questions []QuestionDTO                      `json:"questions"`
 	Paging    *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
 	// Общее количество вопросов, которые попадают под фильтр.
-	TotalCount int64 `json:"totalCount"`
+	TotalCount           int64 `json:"totalCount"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _QuestionListDTO QuestionListDTO
@@ -144,6 +144,11 @@ func (o QuestionListDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["paging"] = o.Paging
 	}
 	toSerialize["totalCount"] = o.TotalCount
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -172,15 +177,22 @@ func (o *QuestionListDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varQuestionListDTO := _QuestionListDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varQuestionListDTO)
+	err = json.Unmarshal(data, &varQuestionListDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = QuestionListDTO(varQuestionListDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "questions")
+		delete(additionalProperties, "paging")
+		delete(additionalProperties, "totalCount")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

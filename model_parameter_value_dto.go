@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,7 +27,8 @@ type ParameterValueDTO struct {
 	// Идентификатор значения.  - Обязательно указывайте идентификатор, если передаете значение из перечня допустимых значений, полученного от Маркета. - Не указывайте для собственных значений. - Только для характеристик типа `ENUM`.
 	ValueId *int64 `json:"valueId,omitempty"`
 	// Значение.  Для характеристик типа `ENUM` передавайте: - вместе с `valueId`, если значение берете из справочника; - без `valueId`, если значение собственное.
-	Value *string `json:"value,omitempty"`
+	Value                *string `json:"value,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ParameterValueDTO ParameterValueDTO
@@ -191,6 +191,11 @@ func (o ParameterValueDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Value) {
 		toSerialize["value"] = o.Value
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -218,15 +223,23 @@ func (o *ParameterValueDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varParameterValueDTO := _ParameterValueDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varParameterValueDTO)
+	err = json.Unmarshal(data, &varParameterValueDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ParameterValueDTO(varParameterValueDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "parameterId")
+		delete(additionalProperties, "unitId")
+		delete(additionalProperties, "valueId")
+		delete(additionalProperties, "value")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

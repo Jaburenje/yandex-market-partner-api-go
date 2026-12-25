@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &UpdateBusinessOfferPriceDTO{}
 // UpdateBusinessOfferPriceDTO Товар с новой ценой.
 type UpdateBusinessOfferPriceDTO struct {
 	// Ваш SKU — идентификатор товара в вашей системе.  Правила использования SKU:  * У каждого товара SKU должен быть свой.  * Уже заданный SKU нельзя освободить и использовать заново для другого товара. Каждый товар должен получать новый идентификатор, до того никогда не использовавшийся в вашем каталоге.  SKU товара можно изменить в кабинете продавца на Маркете. О том, как это сделать, читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/assortment/operations/edit-sku).  {% note warning %}  Пробельные символы в начале и конце значения автоматически удаляются. Например, `\"  SKU123  \"` и `\"SKU123\"` будут обработаны как одинаковые значения.  {% endnote %}  [Что такое SKU и как его назначать](https://yandex.ru/support/marketplace/assortment/add/index.html#fields)
-	OfferId string                  `json:"offerId" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
-	Price   UpdateBusinessPricesDTO `json:"price"`
+	OfferId              string                  `json:"offerId" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
+	Price                UpdateBusinessPricesDTO `json:"price"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateBusinessOfferPriceDTO UpdateBusinessOfferPriceDTO
@@ -107,6 +107,11 @@ func (o UpdateBusinessOfferPriceDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["offerId"] = o.OfferId
 	toSerialize["price"] = o.Price
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *UpdateBusinessOfferPriceDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateBusinessOfferPriceDTO := _UpdateBusinessOfferPriceDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateBusinessOfferPriceDTO)
+	err = json.Unmarshal(data, &varUpdateBusinessOfferPriceDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateBusinessOfferPriceDTO(varUpdateBusinessOfferPriceDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "price")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

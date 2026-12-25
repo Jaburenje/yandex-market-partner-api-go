@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &ApiTypedNotFoundErrorResponse{}
 type ApiTypedNotFoundErrorResponse struct {
 	Status ApiResponseStatusType `json:"status"`
 	// Список ошибок.
-	Errors []ApiTypedErrorDTO `json:"errors,omitempty"`
+	Errors               []ApiTypedErrorDTO `json:"errors,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTypedNotFoundErrorResponse ApiTypedNotFoundErrorResponse
@@ -117,6 +117,11 @@ func (o ApiTypedNotFoundErrorResponse) ToMap() (map[string]interface{}, error) {
 	if o.Errors != nil {
 		toSerialize["errors"] = o.Errors
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -144,15 +149,21 @@ func (o *ApiTypedNotFoundErrorResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varApiTypedNotFoundErrorResponse := _ApiTypedNotFoundErrorResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTypedNotFoundErrorResponse)
+	err = json.Unmarshal(data, &varApiTypedNotFoundErrorResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTypedNotFoundErrorResponse(varApiTypedNotFoundErrorResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "errors")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

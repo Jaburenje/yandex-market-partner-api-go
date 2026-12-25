@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -32,8 +31,9 @@ type GetPromoDTO struct {
 	MechanicsInfo  GetPromoMechanicsInfoDTO  `json:"mechanicsInfo"`
 	BestsellerInfo GetPromoBestsellerInfoDTO `json:"bestsellerInfo"`
 	// Список каналов продвижения товаров.
-	Channels    []ChannelType           `json:"channels,omitempty"`
-	Constraints *GetPromoConstraintsDTO `json:"constraints,omitempty"`
+	Channels             []ChannelType           `json:"channels,omitempty"`
+	Constraints          *GetPromoConstraintsDTO `json:"constraints,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetPromoDTO GetPromoDTO
@@ -318,6 +318,11 @@ func (o GetPromoDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Constraints) {
 		toSerialize["constraints"] = o.Constraints
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -351,15 +356,28 @@ func (o *GetPromoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetPromoDTO := _GetPromoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPromoDTO)
+	err = json.Unmarshal(data, &varGetPromoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPromoDTO(varGetPromoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "period")
+		delete(additionalProperties, "participating")
+		delete(additionalProperties, "assortmentInfo")
+		delete(additionalProperties, "mechanicsInfo")
+		delete(additionalProperties, "bestsellerInfo")
+		delete(additionalProperties, "channels")
+		delete(additionalProperties, "constraints")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

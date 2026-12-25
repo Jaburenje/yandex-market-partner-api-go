@@ -19,8 +19,11 @@ var _ MappedNullable = &UpdatePromoOfferParamsDTO{}
 
 // UpdatePromoOfferParamsDTO Параметры товара, который участвует в акции.
 type UpdatePromoOfferParamsDTO struct {
-	DiscountParams *UpdatePromoOfferDiscountParamsDTO `json:"discountParams,omitempty"`
+	DiscountParams       *UpdatePromoOfferDiscountParamsDTO `json:"discountParams,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdatePromoOfferParamsDTO UpdatePromoOfferParamsDTO
 
 // NewUpdatePromoOfferParamsDTO instantiates a new UpdatePromoOfferParamsDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o UpdatePromoOfferParamsDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DiscountParams) {
 		toSerialize["discountParams"] = o.DiscountParams
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdatePromoOfferParamsDTO) UnmarshalJSON(data []byte) (err error) {
+	varUpdatePromoOfferParamsDTO := _UpdatePromoOfferParamsDTO{}
+
+	err = json.Unmarshal(data, &varUpdatePromoOfferParamsDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdatePromoOfferParamsDTO(varUpdatePromoOfferParamsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "discountParams")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdatePromoOfferParamsDTO struct {

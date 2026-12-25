@@ -20,12 +20,14 @@ type DeliveryPaymentType string
 
 // List of DeliveryPaymentType
 const (
-	DELIVERYPAYMENTTYPE_PREPAID DeliveryPaymentType = "PREPAID"
+	DELIVERYPAYMENTTYPE_PREPAID                  DeliveryPaymentType = "PREPAID"
+	DELIVERYPAYMENTTYPE_UNKNOWN_DEFAULT_OPEN_API DeliveryPaymentType = "unknown_default_open_api"
 )
 
 // All allowed values of DeliveryPaymentType enum
 var AllowedDeliveryPaymentTypeEnumValues = []DeliveryPaymentType{
 	"PREPAID",
+	"unknown_default_open_api",
 }
 
 func (v *DeliveryPaymentType) UnmarshalJSON(src []byte) error {
@@ -42,7 +44,8 @@ func (v *DeliveryPaymentType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid DeliveryPaymentType", value)
+	*v = DELIVERYPAYMENTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewDeliveryPaymentTypeFromValue returns a pointer to a valid DeliveryPaymentType

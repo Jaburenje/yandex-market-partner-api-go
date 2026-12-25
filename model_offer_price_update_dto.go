@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type OfferPriceUpdateDTO struct {
 	// Идентификатор кампании (магазина) — технический идентификатор, который представляет ваш магазин в системе Яндекс Маркета при работе через API. Он однозначно связывается с вашим магазином, но предназначен только для автоматизированного взаимодействия.  Его можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете. Нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:  * блок **Идентификатор кампании**; * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не путайте его с: - идентификатором магазина, который отображается в личном кабинете продавца; - рекламными кампаниями.
 	CampaignId *int64 `json:"campaignId,omitempty"`
 	// Новая цена. Для заполненной цены укажите `value` и `currencyId`.  Если `discountBase` не передан, ранее установленная зачеркнутая цена удаляется. Для общей цены отсутствие `minimumForBestseller` удаляет прежнюю минимальную цену. Для магазина отсутствие `vat` сбрасывает индивидуальный НДС: используется настройка магазина.  Для магазина отсутствие `price` или значение `null` удаляет собственную текущую и зачеркнутую цену и сбрасывает индивидуальный НДС. Если общая цена есть, магазин переходит на нее.  Для общей цены отсутствие `price` или значение `null` является ошибкой элемента: удалить общую цену этим методом нельзя.  Пустой объект и нулевое `value` являются ошибкой элемента, а не командой удаления цены.
-	Price *OfferPriceUpdatePriceDTO `json:"price,omitempty"`
+	Price                *OfferPriceUpdatePriceDTO `json:"price,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OfferPriceUpdateDTO OfferPriceUpdateDTO
@@ -154,6 +154,11 @@ func (o OfferPriceUpdateDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Price) {
 		toSerialize["price"] = o.Price
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -181,15 +186,22 @@ func (o *OfferPriceUpdateDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOfferPriceUpdateDTO := _OfferPriceUpdateDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOfferPriceUpdateDTO)
+	err = json.Unmarshal(data, &varOfferPriceUpdateDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OfferPriceUpdateDTO(varOfferPriceUpdateDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "price")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

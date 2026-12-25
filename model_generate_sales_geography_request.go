@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -30,7 +29,8 @@ type GenerateSalesGeographyRequest struct {
 	// Идентификаторы категорий.
 	CategoryIds []int32 `json:"categoryIds,omitempty"`
 	// Идентификаторы товаров.
-	OfferIds []string `json:"offerIds,omitempty"`
+	OfferIds             []string `json:"offerIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateSalesGeographyRequest GenerateSalesGeographyRequest
@@ -212,6 +212,11 @@ func (o GenerateSalesGeographyRequest) ToMap() (map[string]interface{}, error) {
 	if o.OfferIds != nil {
 		toSerialize["offerIds"] = o.OfferIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -241,15 +246,24 @@ func (o *GenerateSalesGeographyRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGenerateSalesGeographyRequest := _GenerateSalesGeographyRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateSalesGeographyRequest)
+	err = json.Unmarshal(data, &varGenerateSalesGeographyRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateSalesGeographyRequest(varGenerateSalesGeographyRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "businessId")
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		delete(additionalProperties, "categoryIds")
+		delete(additionalProperties, "offerIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -26,8 +26,11 @@ type GetOfferCardsContentStatusRequest struct {
 	// Фильтр по категориям на Маркете.
 	CategoryIds []int32 `json:"categoryIds,omitempty"`
 	// Возвращать ли список рекомендаций к заполнению карточки и средний рейтинг карточки у товаров той категории, которая указана в `marketCategoryId`.  Значение по умолчанию: `false`. Если информация нужна, передайте значение `true`.
-	WithRecommendations *bool `json:"withRecommendations,omitempty"`
+	WithRecommendations  *bool `json:"withRecommendations,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetOfferCardsContentStatusRequest GetOfferCardsContentStatusRequest
 
 // NewGetOfferCardsContentStatusRequest instantiates a new GetOfferCardsContentStatusRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -203,7 +206,36 @@ func (o GetOfferCardsContentStatusRequest) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.WithRecommendations) {
 		toSerialize["withRecommendations"] = o.WithRecommendations
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetOfferCardsContentStatusRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetOfferCardsContentStatusRequest := _GetOfferCardsContentStatusRequest{}
+
+	err = json.Unmarshal(data, &varGetOfferCardsContentStatusRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetOfferCardsContentStatusRequest(varGetOfferCardsContentStatusRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerIds")
+		delete(additionalProperties, "cardStatuses")
+		delete(additionalProperties, "categoryIds")
+		delete(additionalProperties, "withRecommendations")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetOfferCardsContentStatusRequest struct {

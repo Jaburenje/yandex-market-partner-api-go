@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -30,10 +29,11 @@ type GoodsFeedbackUrbanadsDTO struct {
 	NeedReaction bool                            `json:"needReaction"`
 	Context      GoodsFeedbackContextUrbanadsDTO `json:"context"`
 	// Имя автора отзыва.
-	Author      *string                      `json:"author,omitempty"`
-	Description *GoodsFeedbackDescriptionDTO `json:"description,omitempty"`
-	Media       *GoodsFeedbackMediaDTO       `json:"media,omitempty"`
-	Statistics  GoodsFeedbackStatisticsDTO   `json:"statistics"`
+	Author               *string                      `json:"author,omitempty"`
+	Description          *GoodsFeedbackDescriptionDTO `json:"description,omitempty"`
+	Media                *GoodsFeedbackMediaDTO       `json:"media,omitempty"`
+	Statistics           GoodsFeedbackStatisticsDTO   `json:"statistics"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GoodsFeedbackUrbanadsDTO GoodsFeedbackUrbanadsDTO
@@ -300,6 +300,11 @@ func (o GoodsFeedbackUrbanadsDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["media"] = o.Media
 	}
 	toSerialize["statistics"] = o.Statistics
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -331,15 +336,27 @@ func (o *GoodsFeedbackUrbanadsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGoodsFeedbackUrbanadsDTO := _GoodsFeedbackUrbanadsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGoodsFeedbackUrbanadsDTO)
+	err = json.Unmarshal(data, &varGoodsFeedbackUrbanadsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GoodsFeedbackUrbanadsDTO(varGoodsFeedbackUrbanadsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "feedbackId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "needReaction")
+		delete(additionalProperties, "context")
+		delete(additionalProperties, "author")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "media")
+		delete(additionalProperties, "statistics")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

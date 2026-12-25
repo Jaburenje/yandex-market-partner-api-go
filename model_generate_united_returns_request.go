@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -31,7 +30,8 @@ type GenerateUnitedReturnsRequest struct {
 	CampaignIds []int64     `json:"campaignIds,omitempty"`
 	ReturnType  *ReturnType `json:"returnType,omitempty"`
 	// Статусы передачи возвратов, которые нужны в отчете.  Если их не указать, вернется информация по всем возвратам.
-	ReturnStatusTypes []ReturnShipmentStatusType `json:"returnStatusTypes,omitempty"`
+	ReturnStatusTypes    []ReturnShipmentStatusType `json:"returnStatusTypes,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateUnitedReturnsRequest GenerateUnitedReturnsRequest
@@ -248,6 +248,11 @@ func (o GenerateUnitedReturnsRequest) ToMap() (map[string]interface{}, error) {
 	if o.ReturnStatusTypes != nil {
 		toSerialize["returnStatusTypes"] = o.ReturnStatusTypes
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -277,15 +282,25 @@ func (o *GenerateUnitedReturnsRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGenerateUnitedReturnsRequest := _GenerateUnitedReturnsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateUnitedReturnsRequest)
+	err = json.Unmarshal(data, &varGenerateUnitedReturnsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateUnitedReturnsRequest(varGenerateUnitedReturnsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "businessId")
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		delete(additionalProperties, "campaignIds")
+		delete(additionalProperties, "returnType")
+		delete(additionalProperties, "returnStatusTypes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,7 +20,8 @@ var _ MappedNullable = &CancelReturnDTO{}
 
 // CancelReturnDTO Информация об операции по отмене возврата.
 type CancelReturnDTO struct {
-	Operation OperationDTO `json:"operation"`
+	Operation            OperationDTO `json:"operation"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CancelReturnDTO CancelReturnDTO
@@ -79,6 +79,11 @@ func (o CancelReturnDTO) MarshalJSON() ([]byte, error) {
 func (o CancelReturnDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["operation"] = o.Operation
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *CancelReturnDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varCancelReturnDTO := _CancelReturnDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCancelReturnDTO)
+	err = json.Unmarshal(data, &varCancelReturnDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CancelReturnDTO(varCancelReturnDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "operation")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

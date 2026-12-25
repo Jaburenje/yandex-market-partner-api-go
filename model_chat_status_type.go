@@ -20,12 +20,13 @@ type ChatStatusType string
 
 // List of ChatStatusType
 const (
-	CHATSTATUSTYPE_NEW                  ChatStatusType = "NEW"
-	CHATSTATUSTYPE_WAITING_FOR_CUSTOMER ChatStatusType = "WAITING_FOR_CUSTOMER"
-	CHATSTATUSTYPE_WAITING_FOR_PARTNER  ChatStatusType = "WAITING_FOR_PARTNER"
-	CHATSTATUSTYPE_WAITING_FOR_ARBITER  ChatStatusType = "WAITING_FOR_ARBITER"
-	CHATSTATUSTYPE_WAITING_FOR_MARKET   ChatStatusType = "WAITING_FOR_MARKET"
-	CHATSTATUSTYPE_FINISHED             ChatStatusType = "FINISHED"
+	CHATSTATUSTYPE_NEW                      ChatStatusType = "NEW"
+	CHATSTATUSTYPE_WAITING_FOR_CUSTOMER     ChatStatusType = "WAITING_FOR_CUSTOMER"
+	CHATSTATUSTYPE_WAITING_FOR_PARTNER      ChatStatusType = "WAITING_FOR_PARTNER"
+	CHATSTATUSTYPE_WAITING_FOR_ARBITER      ChatStatusType = "WAITING_FOR_ARBITER"
+	CHATSTATUSTYPE_WAITING_FOR_MARKET       ChatStatusType = "WAITING_FOR_MARKET"
+	CHATSTATUSTYPE_FINISHED                 ChatStatusType = "FINISHED"
+	CHATSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API ChatStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of ChatStatusType enum
@@ -36,6 +37,7 @@ var AllowedChatStatusTypeEnumValues = []ChatStatusType{
 	"WAITING_FOR_ARBITER",
 	"WAITING_FOR_MARKET",
 	"FINISHED",
+	"unknown_default_open_api",
 }
 
 func (v *ChatStatusType) UnmarshalJSON(src []byte) error {
@@ -52,7 +54,8 @@ func (v *ChatStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ChatStatusType", value)
+	*v = CHATSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewChatStatusTypeFromValue returns a pointer to a valid ChatStatusType

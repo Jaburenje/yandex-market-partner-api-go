@@ -39,6 +39,7 @@ const (
 	RETURNDECISIONSUBREASONTYPE_PARCEL_MISSING            ReturnDecisionSubreasonType = "PARCEL_MISSING"
 	RETURNDECISIONSUBREASONTYPE_INCOMPLETE                ReturnDecisionSubreasonType = "INCOMPLETE"
 	RETURNDECISIONSUBREASONTYPE_UNKNOWN                   ReturnDecisionSubreasonType = "UNKNOWN"
+	RETURNDECISIONSUBREASONTYPE_UNKNOWN_DEFAULT_OPEN_API  ReturnDecisionSubreasonType = "unknown_default_open_api"
 )
 
 // All allowed values of ReturnDecisionSubreasonType enum
@@ -62,6 +63,7 @@ var AllowedReturnDecisionSubreasonTypeEnumValues = []ReturnDecisionSubreasonType
 	"PARCEL_MISSING",
 	"INCOMPLETE",
 	"UNKNOWN",
+	"unknown_default_open_api",
 }
 
 func (v *ReturnDecisionSubreasonType) UnmarshalJSON(src []byte) error {
@@ -78,7 +80,8 @@ func (v *ReturnDecisionSubreasonType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ReturnDecisionSubreasonType", value)
+	*v = RETURNDECISIONSUBREASONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewReturnDecisionSubreasonTypeFromValue returns a pointer to a valid ReturnDecisionSubreasonType

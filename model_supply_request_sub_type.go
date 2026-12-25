@@ -41,6 +41,7 @@ const (
 	SUPPLYREQUESTSUBTYPE_WITHDRAW_AUTO_UTILIZATION                        SupplyRequestSubType = "WITHDRAW_AUTO_UTILIZATION"
 	SUPPLYREQUESTSUBTYPE_EXTERNAL_WITHDRAW_INT_OZON                       SupplyRequestSubType = "EXTERNAL_WITHDRAW_INT_OZON"
 	SUPPLYREQUESTSUBTYPE_EXTERNAL_WITHDRAW_INT_WB                         SupplyRequestSubType = "EXTERNAL_WITHDRAW_INT_WB"
+	SUPPLYREQUESTSUBTYPE_UNKNOWN_DEFAULT_OPEN_API                         SupplyRequestSubType = "unknown_default_open_api"
 )
 
 // All allowed values of SupplyRequestSubType enum
@@ -66,6 +67,7 @@ var AllowedSupplyRequestSubTypeEnumValues = []SupplyRequestSubType{
 	"WITHDRAW_AUTO_UTILIZATION",
 	"EXTERNAL_WITHDRAW_INT_OZON",
 	"EXTERNAL_WITHDRAW_INT_WB",
+	"unknown_default_open_api",
 }
 
 func (v *SupplyRequestSubType) UnmarshalJSON(src []byte) error {
@@ -82,7 +84,8 @@ func (v *SupplyRequestSubType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid SupplyRequestSubType", value)
+	*v = SUPPLYREQUESTSUBTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewSupplyRequestSubTypeFromValue returns a pointer to a valid SupplyRequestSubType

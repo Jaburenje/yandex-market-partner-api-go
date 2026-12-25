@@ -19,9 +19,12 @@ var _ MappedNullable = &UpdateOrderStatusResponse{}
 
 // UpdateOrderStatusResponse Информация об изменении статуса заказа.
 type UpdateOrderStatusResponse struct {
-	Order     *OrderDTO     `json:"order,omitempty"`
-	Operation *OperationDTO `json:"operation,omitempty"`
+	Order                *OrderDTO     `json:"order,omitempty"`
+	Operation            *OperationDTO `json:"operation,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdateOrderStatusResponse UpdateOrderStatusResponse
 
 // NewUpdateOrderStatusResponse instantiates a new UpdateOrderStatusResponse object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o UpdateOrderStatusResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Operation) {
 		toSerialize["operation"] = o.Operation
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdateOrderStatusResponse) UnmarshalJSON(data []byte) (err error) {
+	varUpdateOrderStatusResponse := _UpdateOrderStatusResponse{}
+
+	err = json.Unmarshal(data, &varUpdateOrderStatusResponse)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateOrderStatusResponse(varUpdateOrderStatusResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "order")
+		delete(additionalProperties, "operation")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdateOrderStatusResponse struct {

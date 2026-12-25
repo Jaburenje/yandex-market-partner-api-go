@@ -20,8 +20,11 @@ var _ MappedNullable = &PromoOfferAutoParticipatingDetailsDTO{}
 // PromoOfferAutoParticipatingDetailsDTO Информация об автоматическом добавлении товара в акцию.  Причины, по которым товар не был добавлен автоматически в других магазинах, можно узнать в кабинете продавца на Маркете на странице акции.  Об автоматическом и ручном добавлении товаров в акцию читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/marketing/promos/market/index).
 type PromoOfferAutoParticipatingDetailsDTO struct {
 	// Идентификаторы кампаний тех магазинов, в которых товар добавлен в акцию автоматически.  Возвращается, если статус товара в акции — `PARTIALLY_AUTO`.
-	CampaignIds []int64 `json:"campaignIds,omitempty"`
+	CampaignIds          []int64 `json:"campaignIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _PromoOfferAutoParticipatingDetailsDTO PromoOfferAutoParticipatingDetailsDTO
 
 // NewPromoOfferAutoParticipatingDetailsDTO instantiates a new PromoOfferAutoParticipatingDetailsDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -86,7 +89,33 @@ func (o PromoOfferAutoParticipatingDetailsDTO) ToMap() (map[string]interface{}, 
 	if o.CampaignIds != nil {
 		toSerialize["campaignIds"] = o.CampaignIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *PromoOfferAutoParticipatingDetailsDTO) UnmarshalJSON(data []byte) (err error) {
+	varPromoOfferAutoParticipatingDetailsDTO := _PromoOfferAutoParticipatingDetailsDTO{}
+
+	err = json.Unmarshal(data, &varPromoOfferAutoParticipatingDetailsDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PromoOfferAutoParticipatingDetailsDTO(varPromoOfferAutoParticipatingDetailsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignIds")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullablePromoOfferAutoParticipatingDetailsDTO struct {

@@ -26,7 +26,10 @@ type CampaignSettingsLocalRegionDTO struct {
 	Type                  *RegionType                         `json:"type,omitempty"`
 	DeliveryOptionsSource *CampaignSettingsScheduleSourceType `json:"deliveryOptionsSource,omitempty"`
 	Delivery              *CampaignSettingsDeliveryDTO        `json:"delivery,omitempty"`
+	AdditionalProperties  map[string]interface{}
 }
+
+type _CampaignSettingsLocalRegionDTO CampaignSettingsLocalRegionDTO
 
 // NewCampaignSettingsLocalRegionDTO instantiates a new CampaignSettingsLocalRegionDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -230,7 +233,37 @@ func (o CampaignSettingsLocalRegionDTO) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.Delivery) {
 		toSerialize["delivery"] = o.Delivery
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CampaignSettingsLocalRegionDTO) UnmarshalJSON(data []byte) (err error) {
+	varCampaignSettingsLocalRegionDTO := _CampaignSettingsLocalRegionDTO{}
+
+	err = json.Unmarshal(data, &varCampaignSettingsLocalRegionDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CampaignSettingsLocalRegionDTO(varCampaignSettingsLocalRegionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "deliveryOptionsSource")
+		delete(additionalProperties, "delivery")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCampaignSettingsLocalRegionDTO struct {

@@ -24,9 +24,12 @@ type PromoOfferDiscountParamsDTO struct {
 	// Цена по акции — та, по которой вы хотите продавать товар.  Указывается в рублях.  Возвращается, только если товар участвует в акции.
 	PromoPrice *int64 `json:"promoPrice,omitempty"`
 	// Максимально возможная цена для участия в акции. Если значение не заполнено, ограничение отсутствует.  Указывается в рублях.  Для акции «Бестселлеры Маркета» пороги по уровням возвращаются в параметре `bestPriceLevels`.
-	MaxPromoPrice   *int64                        `json:"maxPromoPrice,omitempty"`
-	BestPriceLevels *PromoOfferBestPriceLevelsDTO `json:"bestPriceLevels,omitempty"`
+	MaxPromoPrice        *int64                        `json:"maxPromoPrice,omitempty"`
+	BestPriceLevels      *PromoOfferBestPriceLevelsDTO `json:"bestPriceLevels,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _PromoOfferDiscountParamsDTO PromoOfferDiscountParamsDTO
 
 // NewPromoOfferDiscountParamsDTO instantiates a new PromoOfferDiscountParamsDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -195,7 +198,36 @@ func (o PromoOfferDiscountParamsDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BestPriceLevels) {
 		toSerialize["bestPriceLevels"] = o.BestPriceLevels
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *PromoOfferDiscountParamsDTO) UnmarshalJSON(data []byte) (err error) {
+	varPromoOfferDiscountParamsDTO := _PromoOfferDiscountParamsDTO{}
+
+	err = json.Unmarshal(data, &varPromoOfferDiscountParamsDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PromoOfferDiscountParamsDTO(varPromoOfferDiscountParamsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "promoPrice")
+		delete(additionalProperties, "maxPromoPrice")
+		delete(additionalProperties, "bestPriceLevels")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullablePromoOfferDiscountParamsDTO struct {

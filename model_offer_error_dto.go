@@ -22,8 +22,11 @@ type OfferErrorDTO struct {
 	// Тип ошибки.
 	Message *string `json:"message,omitempty"`
 	// Пояснение.
-	Comment *string `json:"comment,omitempty"`
+	Comment              *string `json:"comment,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OfferErrorDTO OfferErrorDTO
 
 // NewOfferErrorDTO instantiates a new OfferErrorDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o OfferErrorDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Comment) {
 		toSerialize["comment"] = o.Comment
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OfferErrorDTO) UnmarshalJSON(data []byte) (err error) {
+	varOfferErrorDTO := _OfferErrorDTO{}
+
+	err = json.Unmarshal(data, &varOfferErrorDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OfferErrorDTO(varOfferErrorDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "comment")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOfferErrorDTO struct {

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,7 +20,8 @@ var _ MappedNullable = &ApiResponse{}
 
 // ApiResponse Стандартная обертка для ответов сервера.
 type ApiResponse struct {
-	Status ApiResponseStatusType `json:"status"`
+	Status               ApiResponseStatusType `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiResponse ApiResponse
@@ -79,6 +79,11 @@ func (o ApiResponse) MarshalJSON() ([]byte, error) {
 func (o ApiResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varApiResponse := _ApiResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiResponse)
+	err = json.Unmarshal(data, &varApiResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiResponse(varApiResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,7 +20,8 @@ var _ MappedNullable = &TokenDTO{}
 
 // TokenDTO Информация о токене авторизации.
 type TokenDTO struct {
-	ApiKey ApiKeyDTO `json:"apiKey"`
+	ApiKey               ApiKeyDTO `json:"apiKey"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _TokenDTO TokenDTO
@@ -79,6 +79,11 @@ func (o TokenDTO) MarshalJSON() ([]byte, error) {
 func (o TokenDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["apiKey"] = o.ApiKey
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *TokenDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varTokenDTO := _TokenDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varTokenDTO)
+	err = json.Unmarshal(data, &varTokenDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = TokenDTO(varTokenDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "apiKey")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

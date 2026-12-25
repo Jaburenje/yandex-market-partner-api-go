@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -35,7 +34,8 @@ type FullOutletLicenseDTO struct {
 	DateOfExpiry time.Time               `json:"dateOfExpiry"`
 	CheckStatus  *LicenseCheckStatusType `json:"checkStatus,omitempty"`
 	// Причина, по которой лицензия не прошла проверку.  Параметр возвращается, только если параметр `checkStatus` имеет значение `FAIL`.
-	CheckComment *string `json:"checkComment,omitempty"`
+	CheckComment         *string `json:"checkComment,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _FullOutletLicenseDTO FullOutletLicenseDTO
@@ -302,6 +302,11 @@ func (o FullOutletLicenseDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CheckComment) {
 		toSerialize["checkComment"] = o.CheckComment
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -333,15 +338,27 @@ func (o *FullOutletLicenseDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varFullOutletLicenseDTO := _FullOutletLicenseDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varFullOutletLicenseDTO)
+	err = json.Unmarshal(data, &varFullOutletLicenseDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = FullOutletLicenseDTO(varFullOutletLicenseDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "outletId")
+		delete(additionalProperties, "licenseType")
+		delete(additionalProperties, "number")
+		delete(additionalProperties, "dateOfIssue")
+		delete(additionalProperties, "dateOfExpiry")
+		delete(additionalProperties, "checkStatus")
+		delete(additionalProperties, "checkComment")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

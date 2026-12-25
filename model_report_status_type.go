@@ -20,10 +20,11 @@ type ReportStatusType string
 
 // List of ReportStatusType
 const (
-	REPORTSTATUSTYPE_PENDING    ReportStatusType = "PENDING"
-	REPORTSTATUSTYPE_PROCESSING ReportStatusType = "PROCESSING"
-	REPORTSTATUSTYPE_FAILED     ReportStatusType = "FAILED"
-	REPORTSTATUSTYPE_DONE       ReportStatusType = "DONE"
+	REPORTSTATUSTYPE_PENDING                  ReportStatusType = "PENDING"
+	REPORTSTATUSTYPE_PROCESSING               ReportStatusType = "PROCESSING"
+	REPORTSTATUSTYPE_FAILED                   ReportStatusType = "FAILED"
+	REPORTSTATUSTYPE_DONE                     ReportStatusType = "DONE"
+	REPORTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API ReportStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of ReportStatusType enum
@@ -32,6 +33,7 @@ var AllowedReportStatusTypeEnumValues = []ReportStatusType{
 	"PROCESSING",
 	"FAILED",
 	"DONE",
+	"unknown_default_open_api",
 }
 
 func (v *ReportStatusType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *ReportStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ReportStatusType", value)
+	*v = REPORTSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewReportStatusTypeFromValue returns a pointer to a valid ReportStatusType

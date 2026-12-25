@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetOutletLicensesResponse{}
 
 // GetOutletLicensesResponse struct for GetOutletLicensesResponse
 type GetOutletLicensesResponse struct {
-	Status ApiResponseStatusType      `json:"status"`
-	Result *OutletLicensesResponseDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType      `json:"status"`
+	Result               *OutletLicensesResponseDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOutletLicensesResponse GetOutletLicensesResponse
@@ -115,6 +115,11 @@ func (o GetOutletLicensesResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *GetOutletLicensesResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetOutletLicensesResponse := _GetOutletLicensesResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOutletLicensesResponse)
+	err = json.Unmarshal(data, &varGetOutletLicensesResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOutletLicensesResponse(varGetOutletLicensesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

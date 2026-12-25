@@ -20,10 +20,11 @@ type UinStatusType string
 
 // List of UinStatusType
 const (
-	UINSTATUSTYPE_OK                UinStatusType = "OK"
-	UINSTATUSTYPE_IN_PROGRESS       UinStatusType = "IN_PROGRESS"
-	UINSTATUSTYPE_FAILED            UinStatusType = "FAILED"
-	UINSTATUSTYPE_NOT_ON_VALIDATION UinStatusType = "NOT_ON_VALIDATION"
+	UINSTATUSTYPE_OK                       UinStatusType = "OK"
+	UINSTATUSTYPE_IN_PROGRESS              UinStatusType = "IN_PROGRESS"
+	UINSTATUSTYPE_FAILED                   UinStatusType = "FAILED"
+	UINSTATUSTYPE_NOT_ON_VALIDATION        UinStatusType = "NOT_ON_VALIDATION"
+	UINSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API UinStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of UinStatusType enum
@@ -32,6 +33,7 @@ var AllowedUinStatusTypeEnumValues = []UinStatusType{
 	"IN_PROGRESS",
 	"FAILED",
 	"NOT_ON_VALIDATION",
+	"unknown_default_open_api",
 }
 
 func (v *UinStatusType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *UinStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid UinStatusType", value)
+	*v = UINSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewUinStatusTypeFromValue returns a pointer to a valid UinStatusType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &ProvideOrderItemIdentifiersRequest{}
 // ProvideOrderItemIdentifiersRequest struct for ProvideOrderItemIdentifiersRequest
 type ProvideOrderItemIdentifiersRequest struct {
 	// Список позиций, требующих маркировки.
-	Items []OrderItemInstanceModificationDTO `json:"items"`
+	Items                []OrderItemInstanceModificationDTO `json:"items"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ProvideOrderItemIdentifiersRequest ProvideOrderItemIdentifiersRequest
@@ -80,6 +80,11 @@ func (o ProvideOrderItemIdentifiersRequest) MarshalJSON() ([]byte, error) {
 func (o ProvideOrderItemIdentifiersRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["items"] = o.Items
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ProvideOrderItemIdentifiersRequest) UnmarshalJSON(data []byte) (err err
 
 	varProvideOrderItemIdentifiersRequest := _ProvideOrderItemIdentifiersRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varProvideOrderItemIdentifiersRequest)
+	err = json.Unmarshal(data, &varProvideOrderItemIdentifiersRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ProvideOrderItemIdentifiersRequest(varProvideOrderItemIdentifiersRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "items")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

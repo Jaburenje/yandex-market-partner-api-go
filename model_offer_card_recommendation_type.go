@@ -20,23 +20,24 @@ type OfferCardRecommendationType string
 
 // List of OfferCardRecommendationType
 const (
-	OFFERCARDRECOMMENDATIONTYPE_HAS_VIDEO            OfferCardRecommendationType = "HAS_VIDEO"
-	OFFERCARDRECOMMENDATIONTYPE_RECOGNIZED_VENDOR    OfferCardRecommendationType = "RECOGNIZED_VENDOR"
-	OFFERCARDRECOMMENDATIONTYPE_MAIN                 OfferCardRecommendationType = "MAIN"
-	OFFERCARDRECOMMENDATIONTYPE_ADDITIONAL           OfferCardRecommendationType = "ADDITIONAL"
-	OFFERCARDRECOMMENDATIONTYPE_DISTINCTIVE          OfferCardRecommendationType = "DISTINCTIVE"
-	OFFERCARDRECOMMENDATIONTYPE_FILTERABLE           OfferCardRecommendationType = "FILTERABLE"
-	OFFERCARDRECOMMENDATIONTYPE_PICTURE_COUNT        OfferCardRecommendationType = "PICTURE_COUNT"
-	OFFERCARDRECOMMENDATIONTYPE_HAS_DESCRIPTION      OfferCardRecommendationType = "HAS_DESCRIPTION"
-	OFFERCARDRECOMMENDATIONTYPE_HAS_BARCODE          OfferCardRecommendationType = "HAS_BARCODE"
-	OFFERCARDRECOMMENDATIONTYPE_FIRST_PICTURE_SIZE   OfferCardRecommendationType = "FIRST_PICTURE_SIZE"
-	OFFERCARDRECOMMENDATIONTYPE_TITLE_LENGTH         OfferCardRecommendationType = "TITLE_LENGTH"
-	OFFERCARDRECOMMENDATIONTYPE_DESCRIPTION_LENGTH   OfferCardRecommendationType = "DESCRIPTION_LENGTH"
-	OFFERCARDRECOMMENDATIONTYPE_AVERAGE_PICTURE_SIZE OfferCardRecommendationType = "AVERAGE_PICTURE_SIZE"
-	OFFERCARDRECOMMENDATIONTYPE_FIRST_VIDEO_SIZE     OfferCardRecommendationType = "FIRST_VIDEO_SIZE"
-	OFFERCARDRECOMMENDATIONTYPE_FIRST_VIDEO_LENGTH   OfferCardRecommendationType = "FIRST_VIDEO_LENGTH"
-	OFFERCARDRECOMMENDATIONTYPE_AVERAGE_VIDEO_SIZE   OfferCardRecommendationType = "AVERAGE_VIDEO_SIZE"
-	OFFERCARDRECOMMENDATIONTYPE_VIDEO_COUNT          OfferCardRecommendationType = "VIDEO_COUNT"
+	OFFERCARDRECOMMENDATIONTYPE_HAS_VIDEO                OfferCardRecommendationType = "HAS_VIDEO"
+	OFFERCARDRECOMMENDATIONTYPE_RECOGNIZED_VENDOR        OfferCardRecommendationType = "RECOGNIZED_VENDOR"
+	OFFERCARDRECOMMENDATIONTYPE_MAIN                     OfferCardRecommendationType = "MAIN"
+	OFFERCARDRECOMMENDATIONTYPE_ADDITIONAL               OfferCardRecommendationType = "ADDITIONAL"
+	OFFERCARDRECOMMENDATIONTYPE_DISTINCTIVE              OfferCardRecommendationType = "DISTINCTIVE"
+	OFFERCARDRECOMMENDATIONTYPE_FILTERABLE               OfferCardRecommendationType = "FILTERABLE"
+	OFFERCARDRECOMMENDATIONTYPE_PICTURE_COUNT            OfferCardRecommendationType = "PICTURE_COUNT"
+	OFFERCARDRECOMMENDATIONTYPE_HAS_DESCRIPTION          OfferCardRecommendationType = "HAS_DESCRIPTION"
+	OFFERCARDRECOMMENDATIONTYPE_HAS_BARCODE              OfferCardRecommendationType = "HAS_BARCODE"
+	OFFERCARDRECOMMENDATIONTYPE_FIRST_PICTURE_SIZE       OfferCardRecommendationType = "FIRST_PICTURE_SIZE"
+	OFFERCARDRECOMMENDATIONTYPE_TITLE_LENGTH             OfferCardRecommendationType = "TITLE_LENGTH"
+	OFFERCARDRECOMMENDATIONTYPE_DESCRIPTION_LENGTH       OfferCardRecommendationType = "DESCRIPTION_LENGTH"
+	OFFERCARDRECOMMENDATIONTYPE_AVERAGE_PICTURE_SIZE     OfferCardRecommendationType = "AVERAGE_PICTURE_SIZE"
+	OFFERCARDRECOMMENDATIONTYPE_FIRST_VIDEO_SIZE         OfferCardRecommendationType = "FIRST_VIDEO_SIZE"
+	OFFERCARDRECOMMENDATIONTYPE_FIRST_VIDEO_LENGTH       OfferCardRecommendationType = "FIRST_VIDEO_LENGTH"
+	OFFERCARDRECOMMENDATIONTYPE_AVERAGE_VIDEO_SIZE       OfferCardRecommendationType = "AVERAGE_VIDEO_SIZE"
+	OFFERCARDRECOMMENDATIONTYPE_VIDEO_COUNT              OfferCardRecommendationType = "VIDEO_COUNT"
+	OFFERCARDRECOMMENDATIONTYPE_UNKNOWN_DEFAULT_OPEN_API OfferCardRecommendationType = "unknown_default_open_api"
 )
 
 // All allowed values of OfferCardRecommendationType enum
@@ -58,6 +59,7 @@ var AllowedOfferCardRecommendationTypeEnumValues = []OfferCardRecommendationType
 	"FIRST_VIDEO_LENGTH",
 	"AVERAGE_VIDEO_SIZE",
 	"VIDEO_COUNT",
+	"unknown_default_open_api",
 }
 
 func (v *OfferCardRecommendationType) UnmarshalJSON(src []byte) error {
@@ -74,7 +76,8 @@ func (v *OfferCardRecommendationType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OfferCardRecommendationType", value)
+	*v = OFFERCARDRECOMMENDATIONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOfferCardRecommendationTypeFromValue returns a pointer to a valid OfferCardRecommendationType

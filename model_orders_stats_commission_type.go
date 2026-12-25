@@ -41,6 +41,7 @@ const (
 	ORDERSSTATSCOMMISSIONTYPE_FULFILLMENT_WITHDRAW          OrdersStatsCommissionType = "FULFILLMENT_WITHDRAW"
 	ORDERSSTATSCOMMISSIONTYPE_ITEM_BOOKING                  OrdersStatsCommissionType = "ITEM_BOOKING"
 	ORDERSSTATSCOMMISSIONTYPE_SHOP_SERVICE_PLACEMENT        OrdersStatsCommissionType = "SHOP_SERVICE_PLACEMENT"
+	ORDERSSTATSCOMMISSIONTYPE_UNKNOWN_DEFAULT_OPEN_API      OrdersStatsCommissionType = "unknown_default_open_api"
 )
 
 // All allowed values of OrdersStatsCommissionType enum
@@ -66,6 +67,7 @@ var AllowedOrdersStatsCommissionTypeEnumValues = []OrdersStatsCommissionType{
 	"FULFILLMENT_WITHDRAW",
 	"ITEM_BOOKING",
 	"SHOP_SERVICE_PLACEMENT",
+	"unknown_default_open_api",
 }
 
 func (v *OrdersStatsCommissionType) UnmarshalJSON(src []byte) error {
@@ -82,7 +84,8 @@ func (v *OrdersStatsCommissionType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrdersStatsCommissionType", value)
+	*v = ORDERSSTATSCOMMISSIONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrdersStatsCommissionTypeFromValue returns a pointer to a valid OrdersStatsCommissionType

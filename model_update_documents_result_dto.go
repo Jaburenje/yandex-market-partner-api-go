@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &UpdateDocumentsResultDTO{}
 // UpdateDocumentsResultDTO Ошибки документов, которые не удалось обновить.
 type UpdateDocumentsResultDTO struct {
 	// Ошибки обработки документов.
-	Errors []UpdateDocumentErrorDTO `json:"errors"`
+	Errors               []UpdateDocumentErrorDTO `json:"errors"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateDocumentsResultDTO UpdateDocumentsResultDTO
@@ -80,6 +80,11 @@ func (o UpdateDocumentsResultDTO) MarshalJSON() ([]byte, error) {
 func (o UpdateDocumentsResultDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["errors"] = o.Errors
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *UpdateDocumentsResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateDocumentsResultDTO := _UpdateDocumentsResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateDocumentsResultDTO)
+	err = json.Unmarshal(data, &varUpdateDocumentsResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateDocumentsResultDTO(varUpdateDocumentsResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "errors")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

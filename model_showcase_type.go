@@ -20,14 +20,16 @@ type ShowcaseType string
 
 // List of ShowcaseType
 const (
-	SHOWCASETYPE_B2_B ShowcaseType = "B2B"
-	SHOWCASETYPE_B2_C ShowcaseType = "B2C"
+	SHOWCASETYPE_B2_B                     ShowcaseType = "B2B"
+	SHOWCASETYPE_B2_C                     ShowcaseType = "B2C"
+	SHOWCASETYPE_UNKNOWN_DEFAULT_OPEN_API ShowcaseType = "unknown_default_open_api"
 )
 
 // All allowed values of ShowcaseType enum
 var AllowedShowcaseTypeEnumValues = []ShowcaseType{
 	"B2B",
 	"B2C",
+	"unknown_default_open_api",
 }
 
 func (v *ShowcaseType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *ShowcaseType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ShowcaseType", value)
+	*v = SHOWCASETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewShowcaseTypeFromValue returns a pointer to a valid ShowcaseType

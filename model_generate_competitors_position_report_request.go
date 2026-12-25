@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,7 +27,8 @@ type GenerateCompetitorsPositionReportRequest struct {
 	// Начало периода, включительно.  Формат даты: `ГГГГ-ММ-ДД`.
 	DateFrom string `json:"dateFrom"`
 	// Конец периода, включительно.  Формат даты: `ГГГГ-ММ-ДД`.
-	DateTo string `json:"dateTo"`
+	DateTo               string `json:"dateTo"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateCompetitorsPositionReportRequest GenerateCompetitorsPositionReportRequest
@@ -164,6 +164,11 @@ func (o GenerateCompetitorsPositionReportRequest) ToMap() (map[string]interface{
 	toSerialize["categoryId"] = o.CategoryId
 	toSerialize["dateFrom"] = o.DateFrom
 	toSerialize["dateTo"] = o.DateTo
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -194,15 +199,23 @@ func (o *GenerateCompetitorsPositionReportRequest) UnmarshalJSON(data []byte) (e
 
 	varGenerateCompetitorsPositionReportRequest := _GenerateCompetitorsPositionReportRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateCompetitorsPositionReportRequest)
+	err = json.Unmarshal(data, &varGenerateCompetitorsPositionReportRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateCompetitorsPositionReportRequest(varGenerateCompetitorsPositionReportRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "businessId")
+		delete(additionalProperties, "categoryId")
+		delete(additionalProperties, "dateFrom")
+		delete(additionalProperties, "dateTo")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

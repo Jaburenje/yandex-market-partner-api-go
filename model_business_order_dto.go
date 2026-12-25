@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -48,8 +47,9 @@ type BusinessOrderDTO struct {
 	// Комментарий к заказу.
 	Notes *string `json:"notes,omitempty"`
 	// **Только для модели DBS**  Запрошена ли отмена.
-	CancelRequested *bool                    `json:"cancelRequested,omitempty"`
-	SourcePlatform  *OrderSourcePlatformType `json:"sourcePlatform,omitempty"`
+	CancelRequested      *bool                    `json:"cancelRequested,omitempty"`
+	SourcePlatform       *OrderSourcePlatformType `json:"sourcePlatform,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BusinessOrderDTO BusinessOrderDTO
@@ -665,6 +665,11 @@ func (o BusinessOrderDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SourcePlatform) {
 		toSerialize["sourcePlatform"] = o.SourcePlatform
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -700,15 +705,38 @@ func (o *BusinessOrderDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varBusinessOrderDTO := _BusinessOrderDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBusinessOrderDTO)
+	err = json.Unmarshal(data, &varBusinessOrderDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BusinessOrderDTO(varBusinessOrderDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "orderId")
+		delete(additionalProperties, "campaignId")
+		delete(additionalProperties, "programType")
+		delete(additionalProperties, "externalOrderId")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "substatus")
+		delete(additionalProperties, "creationDate")
+		delete(additionalProperties, "updateDate")
+		delete(additionalProperties, "paymentType")
+		delete(additionalProperties, "paymentMethod")
+		delete(additionalProperties, "fake")
+		delete(additionalProperties, "items")
+		delete(additionalProperties, "prices")
+		delete(additionalProperties, "delivery")
+		delete(additionalProperties, "services")
+		delete(additionalProperties, "buyerType")
+		delete(additionalProperties, "notes")
+		delete(additionalProperties, "cancelRequested")
+		delete(additionalProperties, "sourcePlatform")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

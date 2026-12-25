@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &PagedReturnsDTO{}
 type PagedReturnsDTO struct {
 	Paging *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
 	// Список невыкупов или возвратов.
-	Returns []ReturnDTO `json:"returns"`
+	Returns              []ReturnDTO `json:"returns"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PagedReturnsDTO PagedReturnsDTO
@@ -116,6 +116,11 @@ func (o PagedReturnsDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["paging"] = o.Paging
 	}
 	toSerialize["returns"] = o.Returns
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *PagedReturnsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varPagedReturnsDTO := _PagedReturnsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPagedReturnsDTO)
+	err = json.Unmarshal(data, &varPagedReturnsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PagedReturnsDTO(varPagedReturnsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "paging")
+		delete(additionalProperties, "returns")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,8 +23,9 @@ type GetStocksOnPartnerWarehousesDTO struct {
 	// Идентификатор склада.
 	PartnerWarehouseId int64 `json:"partnerWarehouseId"`
 	// Страница списка товаров.
-	Offers []PartnerWarehouseOfferDTO         `json:"offers"`
-	Paging *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	Offers               []PartnerWarehouseOfferDTO         `json:"offers"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetStocksOnPartnerWarehousesDTO GetStocksOnPartnerWarehousesDTO
@@ -144,6 +144,11 @@ func (o GetStocksOnPartnerWarehousesDTO) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.Paging) {
 		toSerialize["paging"] = o.Paging
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -172,15 +177,22 @@ func (o *GetStocksOnPartnerWarehousesDTO) UnmarshalJSON(data []byte) (err error)
 
 	varGetStocksOnPartnerWarehousesDTO := _GetStocksOnPartnerWarehousesDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetStocksOnPartnerWarehousesDTO)
+	err = json.Unmarshal(data, &varGetStocksOnPartnerWarehousesDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetStocksOnPartnerWarehousesDTO(varGetStocksOnPartnerWarehousesDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "partnerWarehouseId")
+		delete(additionalProperties, "offers")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

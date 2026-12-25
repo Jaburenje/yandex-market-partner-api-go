@@ -30,8 +30,11 @@ type OrderItemInstanceDTO struct {
 	// Грузовая таможенная декларация.  Представляет собой строку из трех чисел, разделенных косой чертой: ХХХХХХХХ/ХХХХХХ/ХХХХХХХ.  Первая часть — код таможни, которая зарегистрировала декларацию на ввезенные товары. Далее — дата и номер декларации.
 	Gtd *string `json:"gtd,omitempty"`
 	// Страна производства в формате ISO 3166-1 alpha-2. [Как получить](../../reference/regions/getRegionsCodes.md)
-	CountryCode *string `json:"countryCode,omitempty" validate:"regexp=^[A-Z]{2}$"`
+	CountryCode          *string `json:"countryCode,omitempty" validate:"regexp=^[A-Z]{2}$"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrderItemInstanceDTO OrderItemInstanceDTO
 
 // NewOrderItemInstanceDTO instantiates a new OrderItemInstanceDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -270,7 +273,38 @@ func (o OrderItemInstanceDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CountryCode) {
 		toSerialize["countryCode"] = o.CountryCode
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrderItemInstanceDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrderItemInstanceDTO := _OrderItemInstanceDTO{}
+
+	err = json.Unmarshal(data, &varOrderItemInstanceDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrderItemInstanceDTO(varOrderItemInstanceDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cis")
+		delete(additionalProperties, "cisFull")
+		delete(additionalProperties, "uin")
+		delete(additionalProperties, "rnpt")
+		delete(additionalProperties, "gtd")
+		delete(additionalProperties, "countryCode")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrderItemInstanceDTO struct {

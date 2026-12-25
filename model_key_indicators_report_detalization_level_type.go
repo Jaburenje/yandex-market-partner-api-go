@@ -20,14 +20,16 @@ type KeyIndicatorsReportDetalizationLevelType string
 
 // List of KeyIndicatorsReportDetalizationLevelType
 const (
-	KEYINDICATORSREPORTDETALIZATIONLEVELTYPE_WEEK  KeyIndicatorsReportDetalizationLevelType = "WEEK"
-	KEYINDICATORSREPORTDETALIZATIONLEVELTYPE_MONTH KeyIndicatorsReportDetalizationLevelType = "MONTH"
+	KEYINDICATORSREPORTDETALIZATIONLEVELTYPE_WEEK                     KeyIndicatorsReportDetalizationLevelType = "WEEK"
+	KEYINDICATORSREPORTDETALIZATIONLEVELTYPE_MONTH                    KeyIndicatorsReportDetalizationLevelType = "MONTH"
+	KEYINDICATORSREPORTDETALIZATIONLEVELTYPE_UNKNOWN_DEFAULT_OPEN_API KeyIndicatorsReportDetalizationLevelType = "unknown_default_open_api"
 )
 
 // All allowed values of KeyIndicatorsReportDetalizationLevelType enum
 var AllowedKeyIndicatorsReportDetalizationLevelTypeEnumValues = []KeyIndicatorsReportDetalizationLevelType{
 	"WEEK",
 	"MONTH",
+	"unknown_default_open_api",
 }
 
 func (v *KeyIndicatorsReportDetalizationLevelType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *KeyIndicatorsReportDetalizationLevelType) UnmarshalJSON(src []byte) err
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid KeyIndicatorsReportDetalizationLevelType", value)
+	*v = KEYINDICATORSREPORTDETALIZATIONLEVELTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewKeyIndicatorsReportDetalizationLevelTypeFromValue returns a pointer to a valid KeyIndicatorsReportDetalizationLevelType

@@ -20,8 +20,11 @@ var _ MappedNullable = &GetChatHistoryRequest{}
 // GetChatHistoryRequest Историю какого чата нужно получить — и начиная с какого сообщения.
 type GetChatHistoryRequest struct {
 	// Идентификатор сообщения, начиная с которого нужно получить все последующие сообщения.
-	MessageIdFrom *int64 `json:"messageIdFrom,omitempty"`
+	MessageIdFrom        *int64 `json:"messageIdFrom,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetChatHistoryRequest GetChatHistoryRequest
 
 // NewGetChatHistoryRequest instantiates a new GetChatHistoryRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -85,7 +88,33 @@ func (o GetChatHistoryRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.MessageIdFrom) {
 		toSerialize["messageIdFrom"] = o.MessageIdFrom
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetChatHistoryRequest) UnmarshalJSON(data []byte) (err error) {
+	varGetChatHistoryRequest := _GetChatHistoryRequest{}
+
+	err = json.Unmarshal(data, &varGetChatHistoryRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetChatHistoryRequest(varGetChatHistoryRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "messageIdFrom")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetChatHistoryRequest struct {

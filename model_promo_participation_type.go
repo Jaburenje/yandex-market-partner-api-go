@@ -20,14 +20,16 @@ type PromoParticipationType string
 
 // List of PromoParticipationType
 const (
-	PROMOPARTICIPATIONTYPE_PARTICIPATING_NOW PromoParticipationType = "PARTICIPATING_NOW"
-	PROMOPARTICIPATIONTYPE_PARTICIPATED      PromoParticipationType = "PARTICIPATED"
+	PROMOPARTICIPATIONTYPE_PARTICIPATING_NOW        PromoParticipationType = "PARTICIPATING_NOW"
+	PROMOPARTICIPATIONTYPE_PARTICIPATED             PromoParticipationType = "PARTICIPATED"
+	PROMOPARTICIPATIONTYPE_UNKNOWN_DEFAULT_OPEN_API PromoParticipationType = "unknown_default_open_api"
 )
 
 // All allowed values of PromoParticipationType enum
 var AllowedPromoParticipationTypeEnumValues = []PromoParticipationType{
 	"PARTICIPATING_NOW",
 	"PARTICIPATED",
+	"unknown_default_open_api",
 }
 
 func (v *PromoParticipationType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *PromoParticipationType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid PromoParticipationType", value)
+	*v = PROMOPARTICIPATIONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewPromoParticipationTypeFromValue returns a pointer to a valid PromoParticipationType

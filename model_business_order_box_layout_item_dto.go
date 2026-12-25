@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -27,7 +26,8 @@ type BusinessOrderBoxLayoutItemDTO struct {
 	FullCount    *int32                                 `json:"fullCount,omitempty"`
 	PartialCount *BusinessOrderBoxLayoutPartialCountDTO `json:"partialCount,omitempty"`
 	// Переданные коды маркировки.
-	Instances []BriefOrderItemInstanceDTO `json:"instances,omitempty"`
+	Instances            []BriefOrderItemInstanceDTO `json:"instances,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BusinessOrderBoxLayoutItemDTO BusinessOrderBoxLayoutItemDTO
@@ -191,6 +191,11 @@ func (o BusinessOrderBoxLayoutItemDTO) ToMap() (map[string]interface{}, error) {
 	if o.Instances != nil {
 		toSerialize["instances"] = o.Instances
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -218,15 +223,23 @@ func (o *BusinessOrderBoxLayoutItemDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varBusinessOrderBoxLayoutItemDTO := _BusinessOrderBoxLayoutItemDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBusinessOrderBoxLayoutItemDTO)
+	err = json.Unmarshal(data, &varBusinessOrderBoxLayoutItemDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BusinessOrderBoxLayoutItemDTO(varBusinessOrderBoxLayoutItemDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "fullCount")
+		delete(additionalProperties, "partialCount")
+		delete(additionalProperties, "instances")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

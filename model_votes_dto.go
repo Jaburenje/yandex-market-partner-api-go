@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type VotesDTO struct {
 	// Количество лайков.
 	Likes int64 `json:"likes"`
 	// Количество дизлайков.
-	Dislikes int64 `json:"dislikes"`
+	Dislikes             int64 `json:"dislikes"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VotesDTO VotesDTO
@@ -108,6 +108,11 @@ func (o VotesDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["likes"] = o.Likes
 	toSerialize["dislikes"] = o.Dislikes
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *VotesDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varVotesDTO := _VotesDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVotesDTO)
+	err = json.Unmarshal(data, &varVotesDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VotesDTO(varVotesDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "likes")
+		delete(additionalProperties, "dislikes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

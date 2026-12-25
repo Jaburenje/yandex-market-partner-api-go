@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,8 +25,9 @@ type ReturnItemDecisionDTO struct {
 	DecisionType       ReturnRequestDecisionType        `json:"decisionType"`
 	DecisionReasonType *ReturnRequestDecisionReasonType `json:"decisionReasonType,omitempty"`
 	// Комментарий к решению. Укажите:  * для `REFUND_MONEY_INCLUDING_SHIPMENT`— стоимость обратной пересылки.  * для `REPAIR` — когда вы устраните недостатки товара.  * для `DECLINE_REFUND` — причину отказа.  * для `OTHER_DECISION` — какое решение вы предлагаете.
-	Comment      *string       `json:"comment,omitempty"`
-	Compensation *BasePriceDTO `json:"compensation,omitempty"`
+	Comment              *string       `json:"comment,omitempty"`
+	Compensation         *BasePriceDTO `json:"compensation,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ReturnItemDecisionDTO ReturnItemDecisionDTO
@@ -216,6 +216,11 @@ func (o ReturnItemDecisionDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Compensation) {
 		toSerialize["compensation"] = o.Compensation
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -244,15 +249,24 @@ func (o *ReturnItemDecisionDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varReturnItemDecisionDTO := _ReturnItemDecisionDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varReturnItemDecisionDTO)
+	err = json.Unmarshal(data, &varReturnItemDecisionDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ReturnItemDecisionDTO(varReturnItemDecisionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "returnItemId")
+		delete(additionalProperties, "decisionType")
+		delete(additionalProperties, "decisionReasonType")
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "compensation")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

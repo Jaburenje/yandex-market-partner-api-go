@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -31,7 +30,8 @@ type SizeTableErrorDTO struct {
 	// Названия колонок из `sizeChartName` запроса, которым не нашлось ровно одной размерной сетки или обмера.
 	SizeChartNames []string `json:"sizeChartNames,omitempty"`
 	// Номера совпадающих строк в `rows` запроса, начиная с 0.
-	RowIndices []int32 `json:"rowIndices,omitempty"`
+	RowIndices           []int32 `json:"rowIndices,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SizeTableErrorDTO SizeTableErrorDTO
@@ -267,6 +267,11 @@ func (o SizeTableErrorDTO) ToMap() (map[string]interface{}, error) {
 	if o.RowIndices != nil {
 		toSerialize["rowIndices"] = o.RowIndices
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -294,15 +299,25 @@ func (o *SizeTableErrorDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSizeTableErrorDTO := _SizeTableErrorDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSizeTableErrorDTO)
+	err = json.Unmarshal(data, &varSizeTableErrorDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SizeTableErrorDTO(varSizeTableErrorDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "rowIndex")
+		delete(additionalProperties, "sizeChartId")
+		delete(additionalProperties, "sizeChartIds")
+		delete(additionalProperties, "sizeChartNames")
+		delete(additionalProperties, "rowIndices")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

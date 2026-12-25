@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &UpdateOrderItemRequest{}
 // UpdateOrderItemRequest Запрос на обновление состава заказа.
 type UpdateOrderItemRequest struct {
 	// Список товаров в заказе.  Если магазин не передал информацию о товаре во входных данных, он будет удален из заказа.  Обязательный параметр.
-	Items  []OrderItemModificationDTO               `json:"items"`
-	Reason *OrderItemsModificationRequestReasonType `json:"reason,omitempty"`
+	Items                []OrderItemModificationDTO               `json:"items"`
+	Reason               *OrderItemsModificationRequestReasonType `json:"reason,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateOrderItemRequest UpdateOrderItemRequest
@@ -116,6 +116,11 @@ func (o UpdateOrderItemRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Reason) {
 		toSerialize["reason"] = o.Reason
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *UpdateOrderItemRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateOrderItemRequest := _UpdateOrderItemRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateOrderItemRequest)
+	err = json.Unmarshal(data, &varUpdateOrderItemRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateOrderItemRequest(varUpdateOrderItemRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "items")
+		delete(additionalProperties, "reason")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

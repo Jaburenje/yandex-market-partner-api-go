@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GetGoodsStatsRequest{}
 // GetGoodsStatsRequest Запрос отчета по товарам.
 type GetGoodsStatsRequest struct {
 	// Список ваших идентификаторов SKU.
-	ShopSkus []string `json:"shopSkus"`
+	ShopSkus             []string `json:"shopSkus"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetGoodsStatsRequest GetGoodsStatsRequest
@@ -80,6 +80,11 @@ func (o GetGoodsStatsRequest) MarshalJSON() ([]byte, error) {
 func (o GetGoodsStatsRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["shopSkus"] = o.ShopSkus
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GetGoodsStatsRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGetGoodsStatsRequest := _GetGoodsStatsRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetGoodsStatsRequest)
+	err = json.Unmarshal(data, &varGetGoodsStatsRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetGoodsStatsRequest(varGetGoodsStatsRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "shopSkus")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &UpdateOfferMappingsResponse{}
 type UpdateOfferMappingsResponse struct {
 	Status ApiResponseStatusType `json:"status"`
 	// Ошибки и предупреждения, которые появились при обработке списка характеристик. Каждый элемент списка соответствует одному товару.  Если ошибок и предупреждений нет, поле не передается.
-	Results []UpdateOfferMappingResultDTO `json:"results,omitempty"`
+	Results              []UpdateOfferMappingResultDTO `json:"results,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateOfferMappingsResponse UpdateOfferMappingsResponse
@@ -117,6 +117,11 @@ func (o UpdateOfferMappingsResponse) ToMap() (map[string]interface{}, error) {
 	if o.Results != nil {
 		toSerialize["results"] = o.Results
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -144,15 +149,21 @@ func (o *UpdateOfferMappingsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateOfferMappingsResponse := _UpdateOfferMappingsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateOfferMappingsResponse)
+	err = json.Unmarshal(data, &varUpdateOfferMappingsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateOfferMappingsResponse(varUpdateOfferMappingsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "results")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

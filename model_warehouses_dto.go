@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type WarehousesDTO struct {
 	// Список складов, не входящих в группы.
 	Warehouses []WarehouseDTO `json:"warehouses"`
 	// Список групп складов.
-	WarehouseGroups []WarehouseGroupDTO `json:"warehouseGroups"`
+	WarehouseGroups      []WarehouseGroupDTO `json:"warehouseGroups"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WarehousesDTO WarehousesDTO
@@ -108,6 +108,11 @@ func (o WarehousesDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["warehouses"] = o.Warehouses
 	toSerialize["warehouseGroups"] = o.WarehouseGroups
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *WarehousesDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varWarehousesDTO := _WarehousesDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWarehousesDTO)
+	err = json.Unmarshal(data, &varWarehousesDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WarehousesDTO(varWarehousesDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "warehouses")
+		delete(additionalProperties, "warehouseGroups")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

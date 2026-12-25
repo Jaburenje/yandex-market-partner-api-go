@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,9 +21,10 @@ var _ MappedNullable = &BusinessReportInfoResultDTO{}
 // BusinessReportInfoResultDTO Содержит информацию об отчете или ошибку. Присутствует ровно одно из полей `report` и `error`.
 type BusinessReportInfoResultDTO struct {
 	// Идентификатор отчета или документа, полученный после запуска генерации.
-	ReportId string            `json:"reportId" validate:"regexp=^[A-Za-z0-9_-]+$"`
-	Report   *ReportInfoDTO    `json:"report,omitempty"`
-	Error    *ApiTypedErrorDTO `json:"error,omitempty"`
+	ReportId             string            `json:"reportId" validate:"regexp=^[A-Za-z0-9_-]+$"`
+	Report               *ReportInfoDTO    `json:"report,omitempty"`
+	Error                *ApiTypedErrorDTO `json:"error,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BusinessReportInfoResultDTO BusinessReportInfoResultDTO
@@ -152,6 +152,11 @@ func (o BusinessReportInfoResultDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Error) {
 		toSerialize["error"] = o.Error
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -179,15 +184,22 @@ func (o *BusinessReportInfoResultDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varBusinessReportInfoResultDTO := _BusinessReportInfoResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBusinessReportInfoResultDTO)
+	err = json.Unmarshal(data, &varBusinessReportInfoResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BusinessReportInfoResultDTO(varBusinessReportInfoResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reportId")
+		delete(additionalProperties, "report")
+		delete(additionalProperties, "error")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

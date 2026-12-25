@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type BusinessOrderBoxLayoutPartialCountDTO struct {
 	// Номер части, начиная с 1.
 	Current int32 `json:"current"`
 	// На сколько всего частей разделен товар.
-	Total int32 `json:"total"`
+	Total                int32 `json:"total"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BusinessOrderBoxLayoutPartialCountDTO BusinessOrderBoxLayoutPartialCountDTO
@@ -108,6 +108,11 @@ func (o BusinessOrderBoxLayoutPartialCountDTO) ToMap() (map[string]interface{}, 
 	toSerialize := map[string]interface{}{}
 	toSerialize["current"] = o.Current
 	toSerialize["total"] = o.Total
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *BusinessOrderBoxLayoutPartialCountDTO) UnmarshalJSON(data []byte) (err 
 
 	varBusinessOrderBoxLayoutPartialCountDTO := _BusinessOrderBoxLayoutPartialCountDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBusinessOrderBoxLayoutPartialCountDTO)
+	err = json.Unmarshal(data, &varBusinessOrderBoxLayoutPartialCountDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BusinessOrderBoxLayoutPartialCountDTO(varBusinessOrderBoxLayoutPartialCountDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "current")
+		delete(additionalProperties, "total")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -20,10 +20,11 @@ type OrderSourcePlatformType string
 
 // List of OrderSourcePlatformType
 const (
-	ORDERSOURCEPLATFORMTYPE_MARKET      OrderSourcePlatformType = "MARKET"
-	ORDERSOURCEPLATFORMTYPE_OZON        OrderSourcePlatformType = "OZON"
-	ORDERSOURCEPLATFORMTYPE_WILDBERRIES OrderSourcePlatformType = "WILDBERRIES"
-	ORDERSOURCEPLATFORMTYPE_OTHER       OrderSourcePlatformType = "OTHER"
+	ORDERSOURCEPLATFORMTYPE_MARKET                   OrderSourcePlatformType = "MARKET"
+	ORDERSOURCEPLATFORMTYPE_OZON                     OrderSourcePlatformType = "OZON"
+	ORDERSOURCEPLATFORMTYPE_WILDBERRIES              OrderSourcePlatformType = "WILDBERRIES"
+	ORDERSOURCEPLATFORMTYPE_OTHER                    OrderSourcePlatformType = "OTHER"
+	ORDERSOURCEPLATFORMTYPE_UNKNOWN_DEFAULT_OPEN_API OrderSourcePlatformType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderSourcePlatformType enum
@@ -32,6 +33,7 @@ var AllowedOrderSourcePlatformTypeEnumValues = []OrderSourcePlatformType{
 	"OZON",
 	"WILDBERRIES",
 	"OTHER",
+	"unknown_default_open_api",
 }
 
 func (v *OrderSourcePlatformType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *OrderSourcePlatformType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderSourcePlatformType", value)
+	*v = ORDERSOURCEPLATFORMTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderSourcePlatformTypeFromValue returns a pointer to a valid OrderSourcePlatformType

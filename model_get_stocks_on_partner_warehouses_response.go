@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &GetStocksOnPartnerWarehousesResponse{}
 
 // GetStocksOnPartnerWarehousesResponse struct for GetStocksOnPartnerWarehousesResponse
 type GetStocksOnPartnerWarehousesResponse struct {
-	Status ApiResponseStatusType            `json:"status"`
-	Result *GetStocksOnPartnerWarehousesDTO `json:"result,omitempty"`
+	Status               ApiResponseStatusType            `json:"status"`
+	Result               *GetStocksOnPartnerWarehousesDTO `json:"result,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetStocksOnPartnerWarehousesResponse GetStocksOnPartnerWarehousesResponse
@@ -115,6 +115,11 @@ func (o GetStocksOnPartnerWarehousesResponse) ToMap() (map[string]interface{}, e
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *GetStocksOnPartnerWarehousesResponse) UnmarshalJSON(data []byte) (err e
 
 	varGetStocksOnPartnerWarehousesResponse := _GetStocksOnPartnerWarehousesResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetStocksOnPartnerWarehousesResponse)
+	err = json.Unmarshal(data, &varGetStocksOnPartnerWarehousesResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetStocksOnPartnerWarehousesResponse(varGetStocksOnPartnerWarehousesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "result")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

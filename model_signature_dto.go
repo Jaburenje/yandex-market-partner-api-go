@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &SignatureDTO{}
 // SignatureDTO Информация о подписи акта приема-передачи.
 type SignatureDTO struct {
 	// Подписан ли акт приема-передачи.
-	Signed bool `json:"signed"`
+	Signed               bool `json:"signed"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SignatureDTO SignatureDTO
@@ -80,6 +80,11 @@ func (o SignatureDTO) MarshalJSON() ([]byte, error) {
 func (o SignatureDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["signed"] = o.Signed
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *SignatureDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varSignatureDTO := _SignatureDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSignatureDTO)
+	err = json.Unmarshal(data, &varSignatureDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SignatureDTO(varSignatureDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "signed")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

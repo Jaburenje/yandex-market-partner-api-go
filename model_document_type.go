@@ -27,6 +27,7 @@ const (
 	DOCUMENTTYPE_BIOLOGICALLY_ACTIVE_ADDITIVE_CERTIFICATE DocumentType = "BIOLOGICALLY_ACTIVE_ADDITIVE_CERTIFICATE"
 	DOCUMENTTYPE_MEDICAL_DEVICE_CERTIFICATE               DocumentType = "MEDICAL_DEVICE_CERTIFICATE"
 	DOCUMENTTYPE_AGROCHEMICAL_PESTICIDE_CERTIFICATE       DocumentType = "AGROCHEMICAL_PESTICIDE_CERTIFICATE"
+	DOCUMENTTYPE_UNKNOWN_DEFAULT_OPEN_API                 DocumentType = "unknown_default_open_api"
 )
 
 // All allowed values of DocumentType enum
@@ -38,6 +39,7 @@ var AllowedDocumentTypeEnumValues = []DocumentType{
 	"BIOLOGICALLY_ACTIVE_ADDITIVE_CERTIFICATE",
 	"MEDICAL_DEVICE_CERTIFICATE",
 	"AGROCHEMICAL_PESTICIDE_CERTIFICATE",
+	"unknown_default_open_api",
 }
 
 func (v *DocumentType) UnmarshalJSON(src []byte) error {
@@ -54,7 +56,8 @@ func (v *DocumentType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid DocumentType", value)
+	*v = DOCUMENTTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewDocumentTypeFromValue returns a pointer to a valid DocumentType

@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &UpdateOfferContentRequest{}
 // UpdateOfferContentRequest Запрос на установку новых значений для параметров.
 type UpdateOfferContentRequest struct {
 	// Список товаров с указанными характеристиками.
-	OffersContent []OfferContentDTO `json:"offersContent"`
+	OffersContent        []OfferContentDTO `json:"offersContent"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateOfferContentRequest UpdateOfferContentRequest
@@ -80,6 +80,11 @@ func (o UpdateOfferContentRequest) MarshalJSON() ([]byte, error) {
 func (o UpdateOfferContentRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["offersContent"] = o.OffersContent
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *UpdateOfferContentRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateOfferContentRequest := _UpdateOfferContentRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateOfferContentRequest)
+	err = json.Unmarshal(data, &varUpdateOfferContentRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateOfferContentRequest(varUpdateOfferContentRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offersContent")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

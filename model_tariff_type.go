@@ -52,6 +52,7 @@ const (
 	TARIFFTYPE_ORDER_PROCESSING              TariffType = "ORDER_PROCESSING"
 	TARIFFTYPE_WITHDRAW_EXTERNAL             TariffType = "WITHDRAW_EXTERNAL"
 	TARIFFTYPE_ITEM_BOOKING                  TariffType = "ITEM_BOOKING"
+	TARIFFTYPE_UNKNOWN_DEFAULT_OPEN_API      TariffType = "unknown_default_open_api"
 )
 
 // All allowed values of TariffType enum
@@ -88,6 +89,7 @@ var AllowedTariffTypeEnumValues = []TariffType{
 	"ORDER_PROCESSING",
 	"WITHDRAW_EXTERNAL",
 	"ITEM_BOOKING",
+	"unknown_default_open_api",
 }
 
 func (v *TariffType) UnmarshalJSON(src []byte) error {
@@ -104,7 +106,8 @@ func (v *TariffType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid TariffType", value)
+	*v = TARIFFTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewTariffTypeFromValue returns a pointer to a valid TariffType

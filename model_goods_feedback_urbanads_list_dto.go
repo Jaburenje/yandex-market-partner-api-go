@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &GoodsFeedbackUrbanadsListDTO{}
 // GoodsFeedbackUrbanadsListDTO Список отзывов о товарах.
 type GoodsFeedbackUrbanadsListDTO struct {
 	// Список отзывов.
-	Feedbacks []GoodsFeedbackUrbanadsDTO         `json:"feedbacks"`
-	Paging    *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	Feedbacks            []GoodsFeedbackUrbanadsDTO         `json:"feedbacks"`
+	Paging               *PackagingForwardScrollingPagerDTO `json:"paging,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GoodsFeedbackUrbanadsListDTO GoodsFeedbackUrbanadsListDTO
@@ -116,6 +116,11 @@ func (o GoodsFeedbackUrbanadsListDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Paging) {
 		toSerialize["paging"] = o.Paging
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -143,15 +148,21 @@ func (o *GoodsFeedbackUrbanadsListDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGoodsFeedbackUrbanadsListDTO := _GoodsFeedbackUrbanadsListDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGoodsFeedbackUrbanadsListDTO)
+	err = json.Unmarshal(data, &varGoodsFeedbackUrbanadsListDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GoodsFeedbackUrbanadsListDTO(varGoodsFeedbackUrbanadsListDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "feedbacks")
+		delete(additionalProperties, "paging")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

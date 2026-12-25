@@ -37,8 +37,11 @@ type GoodsStatsGoodsDTO struct {
 	// Информация о тарифах, по которым нужно заплатить за услуги Маркета.  По некоторым услугам могут возвращаться несколько разных стоимостей. Например, в модели FBS стоимость услуги `SORTING` (обработка заказа) зависит от способа отгрузки и количества заказов в отгрузке. Подробнее о тарифах на услуги читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/introduction/rates/models/).
 	Tariffs []TariffDTO `json:"tariffs,omitempty"`
 	// Ссылки (URL) изображений товара в хорошем качестве.
-	Pictures []string `json:"pictures,omitempty"`
+	Pictures             []string `json:"pictures,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GoodsStatsGoodsDTO GoodsStatsGoodsDTO
 
 // NewGoodsStatsGoodsDTO instantiates a new GoodsStatsGoodsDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -420,7 +423,42 @@ func (o GoodsStatsGoodsDTO) ToMap() (map[string]interface{}, error) {
 	if o.Pictures != nil {
 		toSerialize["pictures"] = o.Pictures
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GoodsStatsGoodsDTO) UnmarshalJSON(data []byte) (err error) {
+	varGoodsStatsGoodsDTO := _GoodsStatsGoodsDTO{}
+
+	err = json.Unmarshal(data, &varGoodsStatsGoodsDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GoodsStatsGoodsDTO(varGoodsStatsGoodsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "shopSku")
+		delete(additionalProperties, "marketSku")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "categoryId")
+		delete(additionalProperties, "categoryName")
+		delete(additionalProperties, "weightDimensions")
+		delete(additionalProperties, "warehouses")
+		delete(additionalProperties, "tariffs")
+		delete(additionalProperties, "pictures")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGoodsStatsGoodsDTO struct {

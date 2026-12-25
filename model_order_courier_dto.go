@@ -28,8 +28,11 @@ type OrderCourierDTO struct {
 	// Номер транспортного средства.
 	VehicleNumber *string `json:"vehicleNumber,omitempty"`
 	// Описание транспортного средства. Например, модель и цвет.
-	VehicleDescription *string `json:"vehicleDescription,omitempty"`
+	VehicleDescription   *string `json:"vehicleDescription,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrderCourierDTO OrderCourierDTO
 
 // NewOrderCourierDTO instantiates a new OrderCourierDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -233,7 +236,37 @@ func (o OrderCourierDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.VehicleDescription) {
 		toSerialize["vehicleDescription"] = o.VehicleDescription
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrderCourierDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrderCourierDTO := _OrderCourierDTO{}
+
+	err = json.Unmarshal(data, &varOrderCourierDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrderCourierDTO(varOrderCourierDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "fullName")
+		delete(additionalProperties, "phone")
+		delete(additionalProperties, "phoneExtension")
+		delete(additionalProperties, "vehicleNumber")
+		delete(additionalProperties, "vehicleDescription")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrderCourierDTO struct {

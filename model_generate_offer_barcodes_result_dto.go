@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &GenerateOfferBarcodesResultDTO{}
 // GenerateOfferBarcodesResultDTO Товары, для которых не удалось сгенерировать штрихкоды.  Проверьте корректность переданных `offerId`. Если ошибка повторяется, обратитесь в службу поддержки — перейдите в [кабинет продавца на Маркете](https://partner.market.yandex.ru/business/any/support) и нажмите кнопку **Создать обращение**.
 type GenerateOfferBarcodesResultDTO struct {
 	// Список товаров, для которых не удалось сгенерировать штрихкоды.
-	UnprocessedOfferIds []string `json:"unprocessedOfferIds"`
+	UnprocessedOfferIds  []string `json:"unprocessedOfferIds"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GenerateOfferBarcodesResultDTO GenerateOfferBarcodesResultDTO
@@ -80,6 +80,11 @@ func (o GenerateOfferBarcodesResultDTO) MarshalJSON() ([]byte, error) {
 func (o GenerateOfferBarcodesResultDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["unprocessedOfferIds"] = o.UnprocessedOfferIds
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GenerateOfferBarcodesResultDTO) UnmarshalJSON(data []byte) (err error) 
 
 	varGenerateOfferBarcodesResultDTO := _GenerateOfferBarcodesResultDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGenerateOfferBarcodesResultDTO)
+	err = json.Unmarshal(data, &varGenerateOfferBarcodesResultDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GenerateOfferBarcodesResultDTO(varGenerateOfferBarcodesResultDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "unprocessedOfferIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

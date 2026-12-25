@@ -24,8 +24,11 @@ type OfferPriceByOfferIdsResponseDTO struct {
 	OfferId *string   `json:"offerId,omitempty" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
 	Price   *PriceDTO `json:"price,omitempty"`
 	// Дата и время последнего обновления цены.
-	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
+	UpdatedAt            *time.Time `json:"updatedAt,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OfferPriceByOfferIdsResponseDTO OfferPriceByOfferIdsResponseDTO
 
 // NewOfferPriceByOfferIdsResponseDTO instantiates a new OfferPriceByOfferIdsResponseDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o OfferPriceByOfferIdsResponseDTO) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.UpdatedAt) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OfferPriceByOfferIdsResponseDTO) UnmarshalJSON(data []byte) (err error) {
+	varOfferPriceByOfferIdsResponseDTO := _OfferPriceByOfferIdsResponseDTO{}
+
+	err = json.Unmarshal(data, &varOfferPriceByOfferIdsResponseDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OfferPriceByOfferIdsResponseDTO(varOfferPriceByOfferIdsResponseDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offerId")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOfferPriceByOfferIdsResponseDTO struct {

@@ -20,9 +20,10 @@ type OrdersStatsStockType string
 
 // List of OrdersStatsStockType
 const (
-	ORDERSSTATSSTOCKTYPE_FIT     OrdersStatsStockType = "FIT"
-	ORDERSSTATSSTOCKTYPE_DEFECT  OrdersStatsStockType = "DEFECT"
-	ORDERSSTATSSTOCKTYPE_EXPIRED OrdersStatsStockType = "EXPIRED"
+	ORDERSSTATSSTOCKTYPE_FIT                      OrdersStatsStockType = "FIT"
+	ORDERSSTATSSTOCKTYPE_DEFECT                   OrdersStatsStockType = "DEFECT"
+	ORDERSSTATSSTOCKTYPE_EXPIRED                  OrdersStatsStockType = "EXPIRED"
+	ORDERSSTATSSTOCKTYPE_UNKNOWN_DEFAULT_OPEN_API OrdersStatsStockType = "unknown_default_open_api"
 )
 
 // All allowed values of OrdersStatsStockType enum
@@ -30,6 +31,7 @@ var AllowedOrdersStatsStockTypeEnumValues = []OrdersStatsStockType{
 	"FIT",
 	"DEFECT",
 	"EXPIRED",
+	"unknown_default_open_api",
 }
 
 func (v *OrdersStatsStockType) UnmarshalJSON(src []byte) error {
@@ -46,7 +48,8 @@ func (v *OrdersStatsStockType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrdersStatsStockType", value)
+	*v = ORDERSSTATSSTOCKTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrdersStatsStockTypeFromValue returns a pointer to a valid OrdersStatsStockType

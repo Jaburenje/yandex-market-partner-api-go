@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -27,7 +26,8 @@ type GetPromoBestsellerInfoDTO struct {
 	// До какой даты можно добавить товар в акцию «Бестселлеры Маркета».  Параметр возвращается только для текущих и будущих акций «Бестселлеры Маркета».
 	EntryDeadline *time.Time `json:"entryDeadline,omitempty"`
 	// Включен ли автоматический перенос ассортимента между акциями «Бестселлеры Маркета». О том, как это работает, читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/ru/marketing/promos/market/bestsellers#next).  Параметр возвращается только для текущих и будущих акций «Бестселлеры Маркета».
-	RenewalEnabled *bool `json:"renewalEnabled,omitempty"`
+	RenewalEnabled       *bool `json:"renewalEnabled,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetPromoBestsellerInfoDTO GetPromoBestsellerInfoDTO
@@ -155,6 +155,11 @@ func (o GetPromoBestsellerInfoDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RenewalEnabled) {
 		toSerialize["renewalEnabled"] = o.RenewalEnabled
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -182,15 +187,22 @@ func (o *GetPromoBestsellerInfoDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varGetPromoBestsellerInfoDTO := _GetPromoBestsellerInfoDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPromoBestsellerInfoDTO)
+	err = json.Unmarshal(data, &varGetPromoBestsellerInfoDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPromoBestsellerInfoDTO(varGetPromoBestsellerInfoDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "bestseller")
+		delete(additionalProperties, "entryDeadline")
+		delete(additionalProperties, "renewalEnabled")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -25,9 +25,12 @@ type UpdateOrderStatusDTO struct {
 	Substatus    *OrderSubstatusType    `json:"substatus,omitempty"`
 	UpdateStatus *OrderUpdateStatusType `json:"updateStatus,omitempty"`
 	// Ошибка при изменении статуса заказа. Содержит описание ошибки и идентификатор заказа.  Возвращается, если параметр `updateStatus` принимает значение `ERROR`.
-	ErrorDetails *string       `json:"errorDetails,omitempty"`
-	Operation    *OperationDTO `json:"operation,omitempty"`
+	ErrorDetails         *string       `json:"errorDetails,omitempty"`
+	Operation            *OperationDTO `json:"operation,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdateOrderStatusDTO UpdateOrderStatusDTO
 
 // NewUpdateOrderStatusDTO instantiates a new UpdateOrderStatusDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -266,7 +269,38 @@ func (o UpdateOrderStatusDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Operation) {
 		toSerialize["operation"] = o.Operation
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdateOrderStatusDTO) UnmarshalJSON(data []byte) (err error) {
+	varUpdateOrderStatusDTO := _UpdateOrderStatusDTO{}
+
+	err = json.Unmarshal(data, &varUpdateOrderStatusDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateOrderStatusDTO(varUpdateOrderStatusDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "substatus")
+		delete(additionalProperties, "updateStatus")
+		delete(additionalProperties, "errorDetails")
+		delete(additionalProperties, "operation")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdateOrderStatusDTO struct {

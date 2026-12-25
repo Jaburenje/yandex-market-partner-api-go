@@ -19,9 +19,12 @@ var _ MappedNullable = &BusinessOrderCourierDeliveryDTO{}
 
 // BusinessOrderCourierDeliveryDTO Информация о курьерской доставке.
 type BusinessOrderCourierDeliveryDTO struct {
-	Address *BusinessOrderDeliveryAddressDTO `json:"address,omitempty"`
-	Region  *RegionDTO                       `json:"region,omitempty"`
+	Address              *BusinessOrderDeliveryAddressDTO `json:"address,omitempty"`
+	Region               *RegionDTO                       `json:"region,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _BusinessOrderCourierDeliveryDTO BusinessOrderCourierDeliveryDTO
 
 // NewBusinessOrderCourierDeliveryDTO instantiates a new BusinessOrderCourierDeliveryDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o BusinessOrderCourierDeliveryDTO) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.Region) {
 		toSerialize["region"] = o.Region
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *BusinessOrderCourierDeliveryDTO) UnmarshalJSON(data []byte) (err error) {
+	varBusinessOrderCourierDeliveryDTO := _BusinessOrderCourierDeliveryDTO{}
+
+	err = json.Unmarshal(data, &varBusinessOrderCourierDeliveryDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = BusinessOrderCourierDeliveryDTO(varBusinessOrderCourierDeliveryDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "region")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableBusinessOrderCourierDeliveryDTO struct {

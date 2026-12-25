@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -32,7 +31,8 @@ type OutletLicenseDTO struct {
 	// Дата выдачи лицензии.  Формат даты: ISO 8601 со смещением относительно UTC. Нужно передать дату, указанную на лицензии, время `00:00:00` и часовой пояс, соответствующий региону точки продаж. Например, если лицензия для точки продаж в Москве выдана 13 ноября 2017 года, то параметр должен иметь значение `2017-11-13T00:00:00+03:00`.  Не может быть позже даты окончания срока действия, указанной в параметре `dateOfExpiry`.
 	DateOfIssue time.Time `json:"dateOfIssue"`
 	// Дата окончания действия лицензии.  Формат даты: ISO 8601 со смещением относительно UTC. Нужно передать дату, указанную на лицензии, время `00:00:00` и часовой пояс, соответствующий региону точки продаж. Например, если действие лицензии для точки продаж в Москве заканчивается 20 ноября 2022 года, то параметр должен иметь значение `2022-11-20T00:00:00+03:00`.  Не может быть раньше даты выдачи, указанной в параметре `dateOfIssue`.
-	DateOfExpiry time.Time `json:"dateOfExpiry"`
+	DateOfExpiry         time.Time `json:"dateOfExpiry"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OutletLicenseDTO OutletLicenseDTO
@@ -229,6 +229,11 @@ func (o OutletLicenseDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize["number"] = o.Number
 	toSerialize["dateOfIssue"] = o.DateOfIssue
 	toSerialize["dateOfExpiry"] = o.DateOfExpiry
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -260,15 +265,25 @@ func (o *OutletLicenseDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varOutletLicenseDTO := _OutletLicenseDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOutletLicenseDTO)
+	err = json.Unmarshal(data, &varOutletLicenseDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OutletLicenseDTO(varOutletLicenseDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "outletId")
+		delete(additionalProperties, "licenseType")
+		delete(additionalProperties, "number")
+		delete(additionalProperties, "dateOfIssue")
+		delete(additionalProperties, "dateOfExpiry")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

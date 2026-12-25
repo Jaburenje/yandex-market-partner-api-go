@@ -22,8 +22,11 @@ type BusinessDTO struct {
 	// Идентификатор кабинета. {% if audience == \"partner\" %}Чтобы его узнать, воспользуйтесь запросом [GET v2/campaigns](../../reference/campaigns/getCampaigns.md).  ℹ️ [Что такое кабинет и магазин на Маркете](https://yandex.ru/support/marketplace/account/introduction.html) {% endif %}
 	Id *int64 `json:"id,omitempty"`
 	// Название бизнеса.
-	Name *string `json:"name,omitempty"`
+	Name                 *string `json:"name,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _BusinessDTO BusinessDTO
 
 // NewBusinessDTO instantiates a new BusinessDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o BusinessDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *BusinessDTO) UnmarshalJSON(data []byte) (err error) {
+	varBusinessDTO := _BusinessDTO{}
+
+	err = json.Unmarshal(data, &varBusinessDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = BusinessDTO(varBusinessDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableBusinessDTO struct {

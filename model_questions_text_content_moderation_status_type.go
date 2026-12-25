@@ -20,10 +20,11 @@ type QuestionsTextContentModerationStatusType string
 
 // List of QuestionsTextContentModerationStatusType
 const (
-	QUESTIONSTEXTCONTENTMODERATIONSTATUSTYPE_PUBLISHED   QuestionsTextContentModerationStatusType = "PUBLISHED"
-	QUESTIONSTEXTCONTENTMODERATIONSTATUSTYPE_UNMODERATED QuestionsTextContentModerationStatusType = "UNMODERATED"
-	QUESTIONSTEXTCONTENTMODERATIONSTATUSTYPE_BANNED      QuestionsTextContentModerationStatusType = "BANNED"
-	QUESTIONSTEXTCONTENTMODERATIONSTATUSTYPE_DELETED     QuestionsTextContentModerationStatusType = "DELETED"
+	QUESTIONSTEXTCONTENTMODERATIONSTATUSTYPE_PUBLISHED                QuestionsTextContentModerationStatusType = "PUBLISHED"
+	QUESTIONSTEXTCONTENTMODERATIONSTATUSTYPE_UNMODERATED              QuestionsTextContentModerationStatusType = "UNMODERATED"
+	QUESTIONSTEXTCONTENTMODERATIONSTATUSTYPE_BANNED                   QuestionsTextContentModerationStatusType = "BANNED"
+	QUESTIONSTEXTCONTENTMODERATIONSTATUSTYPE_DELETED                  QuestionsTextContentModerationStatusType = "DELETED"
+	QUESTIONSTEXTCONTENTMODERATIONSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API QuestionsTextContentModerationStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of QuestionsTextContentModerationStatusType enum
@@ -32,6 +33,7 @@ var AllowedQuestionsTextContentModerationStatusTypeEnumValues = []QuestionsTextC
 	"UNMODERATED",
 	"BANNED",
 	"DELETED",
+	"unknown_default_open_api",
 }
 
 func (v *QuestionsTextContentModerationStatusType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *QuestionsTextContentModerationStatusType) UnmarshalJSON(src []byte) err
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid QuestionsTextContentModerationStatusType", value)
+	*v = QUESTIONSTEXTCONTENTMODERATIONSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewQuestionsTextContentModerationStatusTypeFromValue returns a pointer to a valid QuestionsTextContentModerationStatusType

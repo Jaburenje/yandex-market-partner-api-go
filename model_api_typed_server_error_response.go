@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &ApiTypedServerErrorResponse{}
 type ApiTypedServerErrorResponse struct {
 	Status ApiResponseStatusType `json:"status"`
 	// Список ошибок.
-	Errors []ApiTypedErrorDTO `json:"errors,omitempty"`
+	Errors               []ApiTypedErrorDTO `json:"errors,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTypedServerErrorResponse ApiTypedServerErrorResponse
@@ -117,6 +117,11 @@ func (o ApiTypedServerErrorResponse) ToMap() (map[string]interface{}, error) {
 	if o.Errors != nil {
 		toSerialize["errors"] = o.Errors
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -144,15 +149,21 @@ func (o *ApiTypedServerErrorResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varApiTypedServerErrorResponse := _ApiTypedServerErrorResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTypedServerErrorResponse)
+	err = json.Unmarshal(data, &varApiTypedServerErrorResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTypedServerErrorResponse(varApiTypedServerErrorResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "errors")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

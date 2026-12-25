@@ -22,8 +22,11 @@ type OrdersStatsDeliveryRegionDTO struct {
 	// Идентификатор региона доставки.
 	Id *int64 `json:"id,omitempty"`
 	// Название региона доставки.
-	Name *string `json:"name,omitempty"`
+	Name                 *string `json:"name,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrdersStatsDeliveryRegionDTO OrdersStatsDeliveryRegionDTO
 
 // NewOrdersStatsDeliveryRegionDTO instantiates a new OrdersStatsDeliveryRegionDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o OrdersStatsDeliveryRegionDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrdersStatsDeliveryRegionDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrdersStatsDeliveryRegionDTO := _OrdersStatsDeliveryRegionDTO{}
+
+	err = json.Unmarshal(data, &varOrdersStatsDeliveryRegionDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrdersStatsDeliveryRegionDTO(varOrdersStatsDeliveryRegionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrdersStatsDeliveryRegionDTO struct {

@@ -35,6 +35,7 @@ const (
 	ORDERSTATSSTATUSTYPE_UNKNOWN                     OrderStatsStatusType = "UNKNOWN"
 	ORDERSTATSSTATUSTYPE_UNPAID                      OrderStatsStatusType = "UNPAID"
 	ORDERSTATSSTATUSTYPE_LOST                        OrderStatsStatusType = "LOST"
+	ORDERSTATSSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API    OrderStatsStatusType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderStatsStatusType enum
@@ -54,6 +55,7 @@ var AllowedOrderStatsStatusTypeEnumValues = []OrderStatsStatusType{
 	"UNKNOWN",
 	"UNPAID",
 	"LOST",
+	"unknown_default_open_api",
 }
 
 func (v *OrderStatsStatusType) UnmarshalJSON(src []byte) error {
@@ -70,7 +72,8 @@ func (v *OrderStatsStatusType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderStatsStatusType", value)
+	*v = ORDERSTATSSTATUSTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderStatsStatusTypeFromValue returns a pointer to a valid OrderStatsStatusType

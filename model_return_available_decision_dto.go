@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -25,6 +24,7 @@ type ReturnAvailableDecisionDTO struct {
 	// Возможные причины отказа (только для решения DECLINE_REFUND).
 	DecisionReasonTypes       []ReturnRequestDecisionReasonType `json:"decisionReasonTypes,omitempty"`
 	PartialCompensationBounds *PartialCompensationBoundsDTO     `json:"partialCompensationBounds,omitempty"`
+	AdditionalProperties      map[string]interface{}
 }
 
 type _ReturnAvailableDecisionDTO ReturnAvailableDecisionDTO
@@ -153,6 +153,11 @@ func (o ReturnAvailableDecisionDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PartialCompensationBounds) {
 		toSerialize["partialCompensationBounds"] = o.PartialCompensationBounds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -180,15 +185,22 @@ func (o *ReturnAvailableDecisionDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varReturnAvailableDecisionDTO := _ReturnAvailableDecisionDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varReturnAvailableDecisionDTO)
+	err = json.Unmarshal(data, &varReturnAvailableDecisionDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ReturnAvailableDecisionDTO(varReturnAvailableDecisionDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "decisionType")
+		delete(additionalProperties, "decisionReasonTypes")
+		delete(additionalProperties, "partialCompensationBounds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

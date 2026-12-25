@@ -20,10 +20,11 @@ type PriceQuarantineVerdictParamNameType string
 
 // List of PriceQuarantineVerdictParamNameType
 const (
-	PRICEQUARANTINEVERDICTPARAMNAMETYPE_CURRENT_PRICE    PriceQuarantineVerdictParamNameType = "CURRENT_PRICE"
-	PRICEQUARANTINEVERDICTPARAMNAMETYPE_LAST_VALID_PRICE PriceQuarantineVerdictParamNameType = "LAST_VALID_PRICE"
-	PRICEQUARANTINEVERDICTPARAMNAMETYPE_MIN_PRICE        PriceQuarantineVerdictParamNameType = "MIN_PRICE"
-	PRICEQUARANTINEVERDICTPARAMNAMETYPE_CURRENCY         PriceQuarantineVerdictParamNameType = "CURRENCY"
+	PRICEQUARANTINEVERDICTPARAMNAMETYPE_CURRENT_PRICE            PriceQuarantineVerdictParamNameType = "CURRENT_PRICE"
+	PRICEQUARANTINEVERDICTPARAMNAMETYPE_LAST_VALID_PRICE         PriceQuarantineVerdictParamNameType = "LAST_VALID_PRICE"
+	PRICEQUARANTINEVERDICTPARAMNAMETYPE_MIN_PRICE                PriceQuarantineVerdictParamNameType = "MIN_PRICE"
+	PRICEQUARANTINEVERDICTPARAMNAMETYPE_CURRENCY                 PriceQuarantineVerdictParamNameType = "CURRENCY"
+	PRICEQUARANTINEVERDICTPARAMNAMETYPE_UNKNOWN_DEFAULT_OPEN_API PriceQuarantineVerdictParamNameType = "unknown_default_open_api"
 )
 
 // All allowed values of PriceQuarantineVerdictParamNameType enum
@@ -32,6 +33,7 @@ var AllowedPriceQuarantineVerdictParamNameTypeEnumValues = []PriceQuarantineVerd
 	"LAST_VALID_PRICE",
 	"MIN_PRICE",
 	"CURRENCY",
+	"unknown_default_open_api",
 }
 
 func (v *PriceQuarantineVerdictParamNameType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *PriceQuarantineVerdictParamNameType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid PriceQuarantineVerdictParamNameType", value)
+	*v = PRICEQUARANTINEVERDICTPARAMNAMETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewPriceQuarantineVerdictParamNameTypeFromValue returns a pointer to a valid PriceQuarantineVerdictParamNameType

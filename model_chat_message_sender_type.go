@@ -20,10 +20,11 @@ type ChatMessageSenderType string
 
 // List of ChatMessageSenderType
 const (
-	CHATMESSAGESENDERTYPE_PARTNER  ChatMessageSenderType = "PARTNER"
-	CHATMESSAGESENDERTYPE_CUSTOMER ChatMessageSenderType = "CUSTOMER"
-	CHATMESSAGESENDERTYPE_MARKET   ChatMessageSenderType = "MARKET"
-	CHATMESSAGESENDERTYPE_SUPPORT  ChatMessageSenderType = "SUPPORT"
+	CHATMESSAGESENDERTYPE_PARTNER                  ChatMessageSenderType = "PARTNER"
+	CHATMESSAGESENDERTYPE_CUSTOMER                 ChatMessageSenderType = "CUSTOMER"
+	CHATMESSAGESENDERTYPE_MARKET                   ChatMessageSenderType = "MARKET"
+	CHATMESSAGESENDERTYPE_SUPPORT                  ChatMessageSenderType = "SUPPORT"
+	CHATMESSAGESENDERTYPE_UNKNOWN_DEFAULT_OPEN_API ChatMessageSenderType = "unknown_default_open_api"
 )
 
 // All allowed values of ChatMessageSenderType enum
@@ -32,6 +33,7 @@ var AllowedChatMessageSenderTypeEnumValues = []ChatMessageSenderType{
 	"CUSTOMER",
 	"MARKET",
 	"SUPPORT",
+	"unknown_default_open_api",
 }
 
 func (v *ChatMessageSenderType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *ChatMessageSenderType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ChatMessageSenderType", value)
+	*v = CHATMESSAGESENDERTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewChatMessageSenderTypeFromValue returns a pointer to a valid ChatMessageSenderType

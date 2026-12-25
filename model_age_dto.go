@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &AgeDTO{}
 // AgeDTO Возраст в заданных единицах измерения.
 type AgeDTO struct {
 	// Значение.
-	Value   float32     `json:"value"`
-	AgeUnit AgeUnitType `json:"ageUnit"`
+	Value                float32     `json:"value"`
+	AgeUnit              AgeUnitType `json:"ageUnit"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AgeDTO AgeDTO
@@ -107,6 +107,11 @@ func (o AgeDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["value"] = o.Value
 	toSerialize["ageUnit"] = o.AgeUnit
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *AgeDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varAgeDTO := _AgeDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAgeDTO)
+	err = json.Unmarshal(data, &varAgeDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AgeDTO(varAgeDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "ageUnit")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

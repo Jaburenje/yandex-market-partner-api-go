@@ -22,12 +22,14 @@ type OrderItemsModificationRequestReasonType string
 const (
 	ORDERITEMSMODIFICATIONREQUESTREASONTYPE_PARTNER_REQUESTED_REMOVE OrderItemsModificationRequestReasonType = "PARTNER_REQUESTED_REMOVE"
 	ORDERITEMSMODIFICATIONREQUESTREASONTYPE_USER_REQUESTED_REMOVE    OrderItemsModificationRequestReasonType = "USER_REQUESTED_REMOVE"
+	ORDERITEMSMODIFICATIONREQUESTREASONTYPE_UNKNOWN_DEFAULT_OPEN_API OrderItemsModificationRequestReasonType = "unknown_default_open_api"
 )
 
 // All allowed values of OrderItemsModificationRequestReasonType enum
 var AllowedOrderItemsModificationRequestReasonTypeEnumValues = []OrderItemsModificationRequestReasonType{
 	"PARTNER_REQUESTED_REMOVE",
 	"USER_REQUESTED_REMOVE",
+	"unknown_default_open_api",
 }
 
 func (v *OrderItemsModificationRequestReasonType) UnmarshalJSON(src []byte) error {
@@ -44,7 +46,8 @@ func (v *OrderItemsModificationRequestReasonType) UnmarshalJSON(src []byte) erro
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid OrderItemsModificationRequestReasonType", value)
+	*v = ORDERITEMSMODIFICATIONREQUESTREASONTYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewOrderItemsModificationRequestReasonTypeFromValue returns a pointer to a valid OrderItemsModificationRequestReasonType

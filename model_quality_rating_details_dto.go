@@ -11,7 +11,6 @@ API version: LATEST
 package openapi
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &QualityRatingDetailsDTO{}
 // QualityRatingDetailsDTO Информация о заказах, которые повлияли на индекс качества.
 type QualityRatingDetailsDTO struct {
 	// Список заказов, которые повлияли на индекс качества.
-	AffectedOrders []QualityRatingAffectedOrderDTO `json:"affectedOrders"`
+	AffectedOrders       []QualityRatingAffectedOrderDTO `json:"affectedOrders"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _QualityRatingDetailsDTO QualityRatingDetailsDTO
@@ -80,6 +80,11 @@ func (o QualityRatingDetailsDTO) MarshalJSON() ([]byte, error) {
 func (o QualityRatingDetailsDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["affectedOrders"] = o.AffectedOrders
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *QualityRatingDetailsDTO) UnmarshalJSON(data []byte) (err error) {
 
 	varQualityRatingDetailsDTO := _QualityRatingDetailsDTO{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varQualityRatingDetailsDTO)
+	err = json.Unmarshal(data, &varQualityRatingDetailsDTO)
 
 	if err != nil {
 		return err
 	}
 
 	*o = QualityRatingDetailsDTO(varQualityRatingDetailsDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "affectedOrders")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

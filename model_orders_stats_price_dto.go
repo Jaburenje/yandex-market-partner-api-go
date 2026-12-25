@@ -23,8 +23,11 @@ type OrdersStatsPriceDTO struct {
 	// Цена или скидка на единицу товара в заказе.  Точность — два знака после запятой.  Включает НДС.
 	CostPerItem *float32 `json:"costPerItem,omitempty"`
 	// Суммарная цена или скидка на все единицы товара в заказе.  Точность — два знака после запятой.  Включает НДС.
-	Total *float32 `json:"total,omitempty"`
+	Total                *float32 `json:"total,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OrdersStatsPriceDTO OrdersStatsPriceDTO
 
 // NewOrdersStatsPriceDTO instantiates a new OrdersStatsPriceDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -158,7 +161,35 @@ func (o OrdersStatsPriceDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Total) {
 		toSerialize["total"] = o.Total
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OrdersStatsPriceDTO) UnmarshalJSON(data []byte) (err error) {
+	varOrdersStatsPriceDTO := _OrdersStatsPriceDTO{}
+
+	err = json.Unmarshal(data, &varOrdersStatsPriceDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrdersStatsPriceDTO(varOrdersStatsPriceDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "costPerItem")
+		delete(additionalProperties, "total")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOrdersStatsPriceDTO struct {

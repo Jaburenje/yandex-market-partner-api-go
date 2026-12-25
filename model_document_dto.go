@@ -23,8 +23,11 @@ type DocumentDTO struct {
 	// Номер документа.
 	Number *string `json:"number,omitempty"`
 	// Дата создания документа.  Формат даты: `ГГГГ-ММ-ДД`.
-	Date *string `json:"date,omitempty"`
+	Date                 *string `json:"date,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _DocumentDTO DocumentDTO
 
 // NewDocumentDTO instantiates a new DocumentDTO object
 // This constructor will assign default values to properties that have it defined,
@@ -158,7 +161,35 @@ func (o DocumentDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Date) {
 		toSerialize["date"] = o.Date
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *DocumentDTO) UnmarshalJSON(data []byte) (err error) {
+	varDocumentDTO := _DocumentDTO{}
+
+	err = json.Unmarshal(data, &varDocumentDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = DocumentDTO(varDocumentDTO)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "number")
+		delete(additionalProperties, "date")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableDocumentDTO struct {

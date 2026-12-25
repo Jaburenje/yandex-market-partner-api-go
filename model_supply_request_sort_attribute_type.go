@@ -20,10 +20,11 @@ type SupplyRequestSortAttributeType string
 
 // List of SupplyRequestSortAttributeType
 const (
-	SUPPLYREQUESTSORTATTRIBUTETYPE_ID             SupplyRequestSortAttributeType = "ID"
-	SUPPLYREQUESTSORTATTRIBUTETYPE_REQUESTED_DATE SupplyRequestSortAttributeType = "REQUESTED_DATE"
-	SUPPLYREQUESTSORTATTRIBUTETYPE_UPDATED_AT     SupplyRequestSortAttributeType = "UPDATED_AT"
-	SUPPLYREQUESTSORTATTRIBUTETYPE_STATUS         SupplyRequestSortAttributeType = "STATUS"
+	SUPPLYREQUESTSORTATTRIBUTETYPE_ID                       SupplyRequestSortAttributeType = "ID"
+	SUPPLYREQUESTSORTATTRIBUTETYPE_REQUESTED_DATE           SupplyRequestSortAttributeType = "REQUESTED_DATE"
+	SUPPLYREQUESTSORTATTRIBUTETYPE_UPDATED_AT               SupplyRequestSortAttributeType = "UPDATED_AT"
+	SUPPLYREQUESTSORTATTRIBUTETYPE_STATUS                   SupplyRequestSortAttributeType = "STATUS"
+	SUPPLYREQUESTSORTATTRIBUTETYPE_UNKNOWN_DEFAULT_OPEN_API SupplyRequestSortAttributeType = "unknown_default_open_api"
 )
 
 // All allowed values of SupplyRequestSortAttributeType enum
@@ -32,6 +33,7 @@ var AllowedSupplyRequestSortAttributeTypeEnumValues = []SupplyRequestSortAttribu
 	"REQUESTED_DATE",
 	"UPDATED_AT",
 	"STATUS",
+	"unknown_default_open_api",
 }
 
 func (v *SupplyRequestSortAttributeType) UnmarshalJSON(src []byte) error {
@@ -48,7 +50,8 @@ func (v *SupplyRequestSortAttributeType) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid SupplyRequestSortAttributeType", value)
+	*v = SUPPLYREQUESTSORTATTRIBUTETYPE_UNKNOWN_DEFAULT_OPEN_API
+	return nil
 }
 
 // NewSupplyRequestSortAttributeTypeFromValue returns a pointer to a valid SupplyRequestSortAttributeType
