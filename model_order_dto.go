@@ -30,20 +30,20 @@ type OrderDTO struct {
 	UpdatedAt       *string            `json:"updatedAt,omitempty"`
 	Currency        CurrencyType       `json:"currency"`
 	// Платеж покупателя.
-	ItemsTotal float32 `json:"itemsTotal"`
+	ItemsTotal float64 `json:"itemsTotal"`
 	// Стоимость доставки.
-	DeliveryTotal float32 `json:"deliveryTotal"`
+	DeliveryTotal float64 `json:"deliveryTotal"`
 	// {% note warning \"Параметр устарел и будет отключен 05.10.2026.\" %}  Вместо него используйте `itemsTotal`.  {% endnote %}  Стоимость всех товаров в заказе в валюте покупателя после применения скидок и без учета стоимости доставки.
 	// Deprecated
-	BuyerItemsTotal *float32 `json:"buyerItemsTotal,omitempty"`
+	BuyerItemsTotal *float64 `json:"buyerItemsTotal,omitempty"`
 	// {% note warning \"Параметр устарел и будет отключен 05.10.2026.\" %}     {% endnote %}  Стоимость всех товаров в заказе в валюте покупателя после применения скидок и с учетом стоимости доставки.
 	// Deprecated
-	BuyerTotal *float32 `json:"buyerTotal,omitempty"`
+	BuyerTotal *float64 `json:"buyerTotal,omitempty"`
 	// Стоимость всех товаров в заказе в валюте покупателя без учета стоимости доставки и до применения скидок по:  * акциям; * купонам; * промокодам.
-	BuyerItemsTotalBeforeDiscount float32 `json:"buyerItemsTotalBeforeDiscount"`
+	BuyerItemsTotalBeforeDiscount float64 `json:"buyerItemsTotalBeforeDiscount"`
 	// {% note warning \"Параметр устарел и будет отключен 05.10.2026.\" %}     {% endnote %}  Стоимость всех товаров в заказе в валюте покупателя до применения скидок и с учетом стоимости доставки (`buyerItemsTotalBeforeDiscount` + стоимость доставки).
 	// Deprecated
-	BuyerTotalBeforeDiscount *float32               `json:"buyerTotalBeforeDiscount,omitempty"`
+	BuyerTotalBeforeDiscount *float64               `json:"buyerTotalBeforeDiscount,omitempty"`
 	PaymentType              OrderPaymentType       `json:"paymentType"`
 	PaymentMethod            OrderPaymentMethodType `json:"paymentMethod"`
 	// Тип заказа:  * `false` — настоящий заказ покупателя.  * `true` — [тестовый заказ](../../concepts/sandbox.md) Маркета.
@@ -69,7 +69,7 @@ type _OrderDTO OrderDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrderDTO(id int64, status OrderStatusType, substatus OrderSubstatusType, creationDate string, currency CurrencyType, itemsTotal float32, deliveryTotal float32, buyerItemsTotalBeforeDiscount float32, paymentType OrderPaymentType, paymentMethod OrderPaymentMethodType, fake bool, items []OrderItemDTO, delivery OrderDeliveryDTO, buyer OrderBuyerDTO, taxSystem OrderTaxSystemType) *OrderDTO {
+func NewOrderDTO(id int64, status OrderStatusType, substatus OrderSubstatusType, creationDate string, currency CurrencyType, itemsTotal float64, deliveryTotal float64, buyerItemsTotalBeforeDiscount float64, paymentType OrderPaymentType, paymentMethod OrderPaymentMethodType, fake bool, items []OrderItemDTO, delivery OrderDeliveryDTO, buyer OrderBuyerDTO, taxSystem OrderTaxSystemType) *OrderDTO {
 	this := OrderDTO{}
 	this.Id = id
 	this.Status = status
@@ -282,9 +282,9 @@ func (o *OrderDTO) SetCurrency(v CurrencyType) {
 }
 
 // GetItemsTotal returns the ItemsTotal field value
-func (o *OrderDTO) GetItemsTotal() float32 {
+func (o *OrderDTO) GetItemsTotal() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -293,7 +293,7 @@ func (o *OrderDTO) GetItemsTotal() float32 {
 
 // GetItemsTotalOk returns a tuple with the ItemsTotal field value
 // and a boolean to check if the value has been set.
-func (o *OrderDTO) GetItemsTotalOk() (*float32, bool) {
+func (o *OrderDTO) GetItemsTotalOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -301,14 +301,14 @@ func (o *OrderDTO) GetItemsTotalOk() (*float32, bool) {
 }
 
 // SetItemsTotal sets field value
-func (o *OrderDTO) SetItemsTotal(v float32) {
+func (o *OrderDTO) SetItemsTotal(v float64) {
 	o.ItemsTotal = v
 }
 
 // GetDeliveryTotal returns the DeliveryTotal field value
-func (o *OrderDTO) GetDeliveryTotal() float32 {
+func (o *OrderDTO) GetDeliveryTotal() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -317,7 +317,7 @@ func (o *OrderDTO) GetDeliveryTotal() float32 {
 
 // GetDeliveryTotalOk returns a tuple with the DeliveryTotal field value
 // and a boolean to check if the value has been set.
-func (o *OrderDTO) GetDeliveryTotalOk() (*float32, bool) {
+func (o *OrderDTO) GetDeliveryTotalOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -325,15 +325,15 @@ func (o *OrderDTO) GetDeliveryTotalOk() (*float32, bool) {
 }
 
 // SetDeliveryTotal sets field value
-func (o *OrderDTO) SetDeliveryTotal(v float32) {
+func (o *OrderDTO) SetDeliveryTotal(v float64) {
 	o.DeliveryTotal = v
 }
 
 // GetBuyerItemsTotal returns the BuyerItemsTotal field value if set, zero value otherwise.
 // Deprecated
-func (o *OrderDTO) GetBuyerItemsTotal() float32 {
+func (o *OrderDTO) GetBuyerItemsTotal() float64 {
 	if o == nil || IsNil(o.BuyerItemsTotal) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.BuyerItemsTotal
@@ -342,7 +342,7 @@ func (o *OrderDTO) GetBuyerItemsTotal() float32 {
 // GetBuyerItemsTotalOk returns a tuple with the BuyerItemsTotal field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // Deprecated
-func (o *OrderDTO) GetBuyerItemsTotalOk() (*float32, bool) {
+func (o *OrderDTO) GetBuyerItemsTotalOk() (*float64, bool) {
 	if o == nil || IsNil(o.BuyerItemsTotal) {
 		return nil, false
 	}
@@ -358,17 +358,17 @@ func (o *OrderDTO) HasBuyerItemsTotal() bool {
 	return false
 }
 
-// SetBuyerItemsTotal gets a reference to the given float32 and assigns it to the BuyerItemsTotal field.
+// SetBuyerItemsTotal gets a reference to the given float64 and assigns it to the BuyerItemsTotal field.
 // Deprecated
-func (o *OrderDTO) SetBuyerItemsTotal(v float32) {
+func (o *OrderDTO) SetBuyerItemsTotal(v float64) {
 	o.BuyerItemsTotal = &v
 }
 
 // GetBuyerTotal returns the BuyerTotal field value if set, zero value otherwise.
 // Deprecated
-func (o *OrderDTO) GetBuyerTotal() float32 {
+func (o *OrderDTO) GetBuyerTotal() float64 {
 	if o == nil || IsNil(o.BuyerTotal) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.BuyerTotal
@@ -377,7 +377,7 @@ func (o *OrderDTO) GetBuyerTotal() float32 {
 // GetBuyerTotalOk returns a tuple with the BuyerTotal field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // Deprecated
-func (o *OrderDTO) GetBuyerTotalOk() (*float32, bool) {
+func (o *OrderDTO) GetBuyerTotalOk() (*float64, bool) {
 	if o == nil || IsNil(o.BuyerTotal) {
 		return nil, false
 	}
@@ -393,16 +393,16 @@ func (o *OrderDTO) HasBuyerTotal() bool {
 	return false
 }
 
-// SetBuyerTotal gets a reference to the given float32 and assigns it to the BuyerTotal field.
+// SetBuyerTotal gets a reference to the given float64 and assigns it to the BuyerTotal field.
 // Deprecated
-func (o *OrderDTO) SetBuyerTotal(v float32) {
+func (o *OrderDTO) SetBuyerTotal(v float64) {
 	o.BuyerTotal = &v
 }
 
 // GetBuyerItemsTotalBeforeDiscount returns the BuyerItemsTotalBeforeDiscount field value
-func (o *OrderDTO) GetBuyerItemsTotalBeforeDiscount() float32 {
+func (o *OrderDTO) GetBuyerItemsTotalBeforeDiscount() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -411,7 +411,7 @@ func (o *OrderDTO) GetBuyerItemsTotalBeforeDiscount() float32 {
 
 // GetBuyerItemsTotalBeforeDiscountOk returns a tuple with the BuyerItemsTotalBeforeDiscount field value
 // and a boolean to check if the value has been set.
-func (o *OrderDTO) GetBuyerItemsTotalBeforeDiscountOk() (*float32, bool) {
+func (o *OrderDTO) GetBuyerItemsTotalBeforeDiscountOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -419,15 +419,15 @@ func (o *OrderDTO) GetBuyerItemsTotalBeforeDiscountOk() (*float32, bool) {
 }
 
 // SetBuyerItemsTotalBeforeDiscount sets field value
-func (o *OrderDTO) SetBuyerItemsTotalBeforeDiscount(v float32) {
+func (o *OrderDTO) SetBuyerItemsTotalBeforeDiscount(v float64) {
 	o.BuyerItemsTotalBeforeDiscount = v
 }
 
 // GetBuyerTotalBeforeDiscount returns the BuyerTotalBeforeDiscount field value if set, zero value otherwise.
 // Deprecated
-func (o *OrderDTO) GetBuyerTotalBeforeDiscount() float32 {
+func (o *OrderDTO) GetBuyerTotalBeforeDiscount() float64 {
 	if o == nil || IsNil(o.BuyerTotalBeforeDiscount) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.BuyerTotalBeforeDiscount
@@ -436,7 +436,7 @@ func (o *OrderDTO) GetBuyerTotalBeforeDiscount() float32 {
 // GetBuyerTotalBeforeDiscountOk returns a tuple with the BuyerTotalBeforeDiscount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // Deprecated
-func (o *OrderDTO) GetBuyerTotalBeforeDiscountOk() (*float32, bool) {
+func (o *OrderDTO) GetBuyerTotalBeforeDiscountOk() (*float64, bool) {
 	if o == nil || IsNil(o.BuyerTotalBeforeDiscount) {
 		return nil, false
 	}
@@ -452,9 +452,9 @@ func (o *OrderDTO) HasBuyerTotalBeforeDiscount() bool {
 	return false
 }
 
-// SetBuyerTotalBeforeDiscount gets a reference to the given float32 and assigns it to the BuyerTotalBeforeDiscount field.
+// SetBuyerTotalBeforeDiscount gets a reference to the given float64 and assigns it to the BuyerTotalBeforeDiscount field.
 // Deprecated
-func (o *OrderDTO) SetBuyerTotalBeforeDiscount(v float32) {
+func (o *OrderDTO) SetBuyerTotalBeforeDiscount(v float64) {
 	o.BuyerTotalBeforeDiscount = &v
 }
 

@@ -23,7 +23,7 @@ type OrdersStatsSubsidyDTO struct {
 	OperationType OrdersStatsSubsidyOperationType `json:"operationType"`
 	Type          OrdersStatsSubsidyType          `json:"type"`
 	// Количество баллов, которые используются для уменьшения стоимости размещения, с точностью до двух знаков после запятой.
-	Amount               float32 `json:"amount"`
+	Amount               float64 `json:"amount"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,7 +33,7 @@ type _OrdersStatsSubsidyDTO OrdersStatsSubsidyDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrdersStatsSubsidyDTO(operationType OrdersStatsSubsidyOperationType, type_ OrdersStatsSubsidyType, amount float32) *OrdersStatsSubsidyDTO {
+func NewOrdersStatsSubsidyDTO(operationType OrdersStatsSubsidyOperationType, type_ OrdersStatsSubsidyType, amount float64) *OrdersStatsSubsidyDTO {
 	this := OrdersStatsSubsidyDTO{}
 	this.OperationType = operationType
 	this.Type = type_
@@ -98,9 +98,9 @@ func (o *OrdersStatsSubsidyDTO) SetType(v OrdersStatsSubsidyType) {
 }
 
 // GetAmount returns the Amount field value
-func (o *OrdersStatsSubsidyDTO) GetAmount() float32 {
+func (o *OrdersStatsSubsidyDTO) GetAmount() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -109,7 +109,7 @@ func (o *OrdersStatsSubsidyDTO) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value
 // and a boolean to check if the value has been set.
-func (o *OrdersStatsSubsidyDTO) GetAmountOk() (*float32, bool) {
+func (o *OrdersStatsSubsidyDTO) GetAmountOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -117,7 +117,7 @@ func (o *OrdersStatsSubsidyDTO) GetAmountOk() (*float32, bool) {
 }
 
 // SetAmount sets field value
-func (o *OrdersStatsSubsidyDTO) SetAmount(v float32) {
+func (o *OrdersStatsSubsidyDTO) SetAmount(v float64) {
 	o.Amount = v
 }
 

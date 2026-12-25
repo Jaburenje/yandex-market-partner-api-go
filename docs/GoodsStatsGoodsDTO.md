@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **ShopSku** | Pointer to **string** | Ваш SKU — идентификатор товара в вашей системе.  Правила использования SKU:  * У каждого товара SKU должен быть свой.  * Уже заданный SKU нельзя освободить и использовать заново для другого товара. Каждый товар должен получать новый идентификатор, до того никогда не использовавшийся в вашем каталоге.  SKU товара можно изменить в кабинете продавца на Маркете. О том, как это сделать, читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/assortment/operations/edit-sku).  {% note warning %}  Пробельные символы в начале и конце значения автоматически удаляются. Например, &#x60;\&quot;  SKU123  \&quot;&#x60; и &#x60;\&quot;SKU123\&quot;&#x60; будут обработаны как одинаковые значения.  {% endnote %}  [Что такое SKU и как его назначать](https://yandex.ru/support/marketplace/assortment/add/index.html#fields)  | [optional] 
 **MarketSku** | Pointer to **int64** | Идентификатор карточки товара на Маркете. | [optional] 
 **Name** | Pointer to **string** | Название товара. | [optional] 
-**Price** | Pointer to **float32** | Цена товара в валюте, которая установлена [в кабинете продавца на Маркете](https://partner.market.yandex.ru/). | [optional] 
+**Price** | Pointer to **float64** | Цена товара в валюте, которая установлена [в кабинете продавца на Маркете](https://partner.market.yandex.ru/). | [optional] 
 **CategoryId** | Pointer to **int64** | Идентификатор категории товара на Маркете. | [optional] 
 **CategoryName** | Pointer to **string** | Название категории товара на Маркете. | [optional] 
 **WeightDimensions** | Pointer to [**GoodsStatsWeightDimensionsDTO**](GoodsStatsWeightDimensionsDTO.md) |  | [optional] 
@@ -111,20 +111,20 @@ HasName returns a boolean if a field has been set.
 
 ### GetPrice
 
-`func (o *GoodsStatsGoodsDTO) GetPrice() float32`
+`func (o *GoodsStatsGoodsDTO) GetPrice() float64`
 
 GetPrice returns the Price field if non-nil, zero value otherwise.
 
 ### GetPriceOk
 
-`func (o *GoodsStatsGoodsDTO) GetPriceOk() (*float32, bool)`
+`func (o *GoodsStatsGoodsDTO) GetPriceOk() (*float64, bool)`
 
 GetPriceOk returns a tuple with the Price field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrice
 
-`func (o *GoodsStatsGoodsDTO) SetPrice(v float32)`
+`func (o *GoodsStatsGoodsDTO) SetPrice(v float64)`
 
 SetPrice sets Price field to given value.
 

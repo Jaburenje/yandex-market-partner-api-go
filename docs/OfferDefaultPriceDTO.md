@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MinimumForBestseller** | Pointer to **float32** | Минимальная цена товара для попадания в акцию «Бестселлеры Маркета». Подробнее об этом способе участия читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/ru/marketing/promos/market/bestsellers#minimum).  Чтобы установить минимум, передайте &#x60;price.minimumForBestseller&#x60; вместе с общей ценой товара методом [POST v3/businesses/{businessId}/offer-prices/update](../../reference/prices/updateOfferPrices.md).  | [optional] 
+**MinimumForBestseller** | Pointer to **float64** | Минимальная цена товара для попадания в акцию «Бестселлеры Маркета». Подробнее об этом способе участия читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/ru/marketing/promos/market/bestsellers#minimum).  Чтобы установить минимум, передайте &#x60;price.minimumForBestseller&#x60; вместе с общей ценой товара методом [POST v3/businesses/{businessId}/offer-prices/update](../../reference/prices/updateOfferPrices.md).  | [optional] 
 **ExcludedFromBestsellers** | Pointer to **bool** | Признак того, что товар не попадает в акцию «Бестселлеры Маркета». Подробнее об акции читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/marketing/promos/market/bestsellers).  Если значение &#x60;true&#x60;, в ответе этого метода поле &#x60;minimumForBestseller&#x60; отсутствует, даже если вы передали минимальную цену для товара.  | [optional] 
-**Value** | Pointer to **float32** | Цена товара. | [optional] 
+**Value** | Pointer to **float64** | Цена товара. | [optional] 
 **CurrencyId** | Pointer to [**CurrencyType**](CurrencyType.md) |  | [optional] 
-**DiscountBase** | Pointer to **float32** | Зачеркнутая цена.  Число должно быть целым. Вы можете указать цену со скидкой от 5 до 99%.  Передавайте этот параметр при каждом обновлении цены, если предоставляете скидку на товар.  | [optional] 
+**DiscountBase** | Pointer to **float64** | Зачеркнутая цена.  Число должно быть целым. Вы можете указать цену со скидкой от 5 до 99%.  Передавайте этот параметр при каждом обновлении цены, если предоставляете скидку на товар.  | [optional] 
 **UpdatedAt** | Pointer to **time.Time** | Время последнего обновления. | [optional] 
 
 ## Methods
@@ -32,20 +32,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetMinimumForBestseller
 
-`func (o *OfferDefaultPriceDTO) GetMinimumForBestseller() float32`
+`func (o *OfferDefaultPriceDTO) GetMinimumForBestseller() float64`
 
 GetMinimumForBestseller returns the MinimumForBestseller field if non-nil, zero value otherwise.
 
 ### GetMinimumForBestsellerOk
 
-`func (o *OfferDefaultPriceDTO) GetMinimumForBestsellerOk() (*float32, bool)`
+`func (o *OfferDefaultPriceDTO) GetMinimumForBestsellerOk() (*float64, bool)`
 
 GetMinimumForBestsellerOk returns a tuple with the MinimumForBestseller field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMinimumForBestseller
 
-`func (o *OfferDefaultPriceDTO) SetMinimumForBestseller(v float32)`
+`func (o *OfferDefaultPriceDTO) SetMinimumForBestseller(v float64)`
 
 SetMinimumForBestseller sets MinimumForBestseller field to given value.
 
@@ -82,20 +82,20 @@ HasExcludedFromBestsellers returns a boolean if a field has been set.
 
 ### GetValue
 
-`func (o *OfferDefaultPriceDTO) GetValue() float32`
+`func (o *OfferDefaultPriceDTO) GetValue() float64`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *OfferDefaultPriceDTO) GetValueOk() (*float32, bool)`
+`func (o *OfferDefaultPriceDTO) GetValueOk() (*float64, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *OfferDefaultPriceDTO) SetValue(v float32)`
+`func (o *OfferDefaultPriceDTO) SetValue(v float64)`
 
 SetValue sets Value field to given value.
 
@@ -132,20 +132,20 @@ HasCurrencyId returns a boolean if a field has been set.
 
 ### GetDiscountBase
 
-`func (o *OfferDefaultPriceDTO) GetDiscountBase() float32`
+`func (o *OfferDefaultPriceDTO) GetDiscountBase() float64`
 
 GetDiscountBase returns the DiscountBase field if non-nil, zero value otherwise.
 
 ### GetDiscountBaseOk
 
-`func (o *OfferDefaultPriceDTO) GetDiscountBaseOk() (*float32, bool)`
+`func (o *OfferDefaultPriceDTO) GetDiscountBaseOk() (*float64, bool)`
 
 GetDiscountBaseOk returns a tuple with the DiscountBase field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDiscountBase
 
-`func (o *OfferDefaultPriceDTO) SetDiscountBase(v float32)`
+`func (o *OfferDefaultPriceDTO) SetDiscountBase(v float64)`
 
 SetDiscountBase sets DiscountBase field to given value.
 

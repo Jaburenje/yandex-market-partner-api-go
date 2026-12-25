@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | Pointer to [**OrdersStatsCommissionType**](OrdersStatsCommissionType.md) |  | [optional] 
-**Actual** | Pointer to **float32** | Сумма начисления или корректировки.  Корректировки размещения услуг магазина (&#x60;SHOP_SERVICE_PLACEMENT&#x60;) возвращаются отдельными элементами и могут быть отрицательными.  Точность — два знака после запятой.  | [optional] 
+**Actual** | Pointer to **float64** | Сумма начисления или корректировки.  Корректировки размещения услуг магазина (&#x60;SHOP_SERVICE_PLACEMENT&#x60;) возвращаются отдельными элементами и могут быть отрицательными.  Точность — два знака после запятой.  | [optional] 
 
 ## Methods
 
@@ -53,20 +53,20 @@ HasType returns a boolean if a field has been set.
 
 ### GetActual
 
-`func (o *OrdersStatsCommissionDTO) GetActual() float32`
+`func (o *OrdersStatsCommissionDTO) GetActual() float64`
 
 GetActual returns the Actual field if non-nil, zero value otherwise.
 
 ### GetActualOk
 
-`func (o *OrdersStatsCommissionDTO) GetActualOk() (*float32, bool)`
+`func (o *OrdersStatsCommissionDTO) GetActualOk() (*float64, bool)`
 
 GetActualOk returns a tuple with the Actual field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetActual
 
-`func (o *OrdersStatsCommissionDTO) SetActual(v float32)`
+`func (o *OrdersStatsCommissionDTO) SetActual(v float64)`
 
 SetActual sets Actual field to given value.
 

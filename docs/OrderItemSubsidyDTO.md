@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | [**OrderItemSubsidyType**](OrderItemSubsidyType.md) |  | 
-**Amount** | **float32** | Сумма субсидии. | 
+**Amount** | **float64** | Сумма субсидии. | 
 
 ## Methods
 
 ### NewOrderItemSubsidyDTO
 
-`func NewOrderItemSubsidyDTO(type_ OrderItemSubsidyType, amount float32, ) *OrderItemSubsidyDTO`
+`func NewOrderItemSubsidyDTO(type_ OrderItemSubsidyType, amount float64, ) *OrderItemSubsidyDTO`
 
 NewOrderItemSubsidyDTO instantiates a new OrderItemSubsidyDTO object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetType sets Type field to given value.
 
 ### GetAmount
 
-`func (o *OrderItemSubsidyDTO) GetAmount() float32`
+`func (o *OrderItemSubsidyDTO) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *OrderItemSubsidyDTO) GetAmountOk() (*float32, bool)`
+`func (o *OrderItemSubsidyDTO) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *OrderItemSubsidyDTO) SetAmount(v float32)`
+`func (o *OrderItemSubsidyDTO) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

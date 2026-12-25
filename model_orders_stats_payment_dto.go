@@ -26,7 +26,7 @@ type OrdersStatsPaymentDTO struct {
 	Type   *OrdersStatsPaymentType       `json:"type,omitempty"`
 	Source *OrdersStatsPaymentSourceType `json:"source,omitempty"`
 	// Сумма денежного перевода.  Точность — два знака после запятой.
-	Total                *float32                    `json:"total,omitempty"`
+	Total                *float64                    `json:"total,omitempty"`
 	PaymentOrder         *OrdersStatsPaymentOrderDTO `json:"paymentOrder,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -179,9 +179,9 @@ func (o *OrdersStatsPaymentDTO) SetSource(v OrdersStatsPaymentSourceType) {
 }
 
 // GetTotal returns the Total field value if set, zero value otherwise.
-func (o *OrdersStatsPaymentDTO) GetTotal() float32 {
+func (o *OrdersStatsPaymentDTO) GetTotal() float64 {
 	if o == nil || IsNil(o.Total) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Total
@@ -189,7 +189,7 @@ func (o *OrdersStatsPaymentDTO) GetTotal() float32 {
 
 // GetTotalOk returns a tuple with the Total field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OrdersStatsPaymentDTO) GetTotalOk() (*float32, bool) {
+func (o *OrdersStatsPaymentDTO) GetTotalOk() (*float64, bool) {
 	if o == nil || IsNil(o.Total) {
 		return nil, false
 	}
@@ -205,8 +205,8 @@ func (o *OrdersStatsPaymentDTO) HasTotal() bool {
 	return false
 }
 
-// SetTotal gets a reference to the given float32 and assigns it to the Total field.
-func (o *OrdersStatsPaymentDTO) SetTotal(v float32) {
+// SetTotal gets a reference to the given float64 and assigns it to the Total field.
+func (o *OrdersStatsPaymentDTO) SetTotal(v float64) {
 	o.Total = &v
 }
 

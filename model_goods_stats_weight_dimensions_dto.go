@@ -20,13 +20,13 @@ var _ MappedNullable = &GoodsStatsWeightDimensionsDTO{}
 // GoodsStatsWeightDimensionsDTO Информация о весе и габаритах товара.  Если товар уже привязан к карточке (`marketSku`), в ответе вернутся габариты из карточки Маркета, а не размеры, которые вы передаете.
 type GoodsStatsWeightDimensionsDTO struct {
 	// Длина товара в сантиметрах.
-	Length *float32 `json:"length,omitempty"`
+	Length *float64 `json:"length,omitempty"`
 	// Ширина товара в сантиметрах.
-	Width *float32 `json:"width,omitempty"`
+	Width *float64 `json:"width,omitempty"`
 	// Высота товара в сантиметрах.
-	Height *float32 `json:"height,omitempty"`
+	Height *float64 `json:"height,omitempty"`
 	// Вес товара в килограммах.
-	Weight               *float32 `json:"weight,omitempty"`
+	Weight               *float64 `json:"weight,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -50,9 +50,9 @@ func NewGoodsStatsWeightDimensionsDTOWithDefaults() *GoodsStatsWeightDimensionsD
 }
 
 // GetLength returns the Length field value if set, zero value otherwise.
-func (o *GoodsStatsWeightDimensionsDTO) GetLength() float32 {
+func (o *GoodsStatsWeightDimensionsDTO) GetLength() float64 {
 	if o == nil || IsNil(o.Length) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Length
@@ -60,7 +60,7 @@ func (o *GoodsStatsWeightDimensionsDTO) GetLength() float32 {
 
 // GetLengthOk returns a tuple with the Length field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GoodsStatsWeightDimensionsDTO) GetLengthOk() (*float32, bool) {
+func (o *GoodsStatsWeightDimensionsDTO) GetLengthOk() (*float64, bool) {
 	if o == nil || IsNil(o.Length) {
 		return nil, false
 	}
@@ -76,15 +76,15 @@ func (o *GoodsStatsWeightDimensionsDTO) HasLength() bool {
 	return false
 }
 
-// SetLength gets a reference to the given float32 and assigns it to the Length field.
-func (o *GoodsStatsWeightDimensionsDTO) SetLength(v float32) {
+// SetLength gets a reference to the given float64 and assigns it to the Length field.
+func (o *GoodsStatsWeightDimensionsDTO) SetLength(v float64) {
 	o.Length = &v
 }
 
 // GetWidth returns the Width field value if set, zero value otherwise.
-func (o *GoodsStatsWeightDimensionsDTO) GetWidth() float32 {
+func (o *GoodsStatsWeightDimensionsDTO) GetWidth() float64 {
 	if o == nil || IsNil(o.Width) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Width
@@ -92,7 +92,7 @@ func (o *GoodsStatsWeightDimensionsDTO) GetWidth() float32 {
 
 // GetWidthOk returns a tuple with the Width field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GoodsStatsWeightDimensionsDTO) GetWidthOk() (*float32, bool) {
+func (o *GoodsStatsWeightDimensionsDTO) GetWidthOk() (*float64, bool) {
 	if o == nil || IsNil(o.Width) {
 		return nil, false
 	}
@@ -108,15 +108,15 @@ func (o *GoodsStatsWeightDimensionsDTO) HasWidth() bool {
 	return false
 }
 
-// SetWidth gets a reference to the given float32 and assigns it to the Width field.
-func (o *GoodsStatsWeightDimensionsDTO) SetWidth(v float32) {
+// SetWidth gets a reference to the given float64 and assigns it to the Width field.
+func (o *GoodsStatsWeightDimensionsDTO) SetWidth(v float64) {
 	o.Width = &v
 }
 
 // GetHeight returns the Height field value if set, zero value otherwise.
-func (o *GoodsStatsWeightDimensionsDTO) GetHeight() float32 {
+func (o *GoodsStatsWeightDimensionsDTO) GetHeight() float64 {
 	if o == nil || IsNil(o.Height) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Height
@@ -124,7 +124,7 @@ func (o *GoodsStatsWeightDimensionsDTO) GetHeight() float32 {
 
 // GetHeightOk returns a tuple with the Height field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GoodsStatsWeightDimensionsDTO) GetHeightOk() (*float32, bool) {
+func (o *GoodsStatsWeightDimensionsDTO) GetHeightOk() (*float64, bool) {
 	if o == nil || IsNil(o.Height) {
 		return nil, false
 	}
@@ -140,15 +140,15 @@ func (o *GoodsStatsWeightDimensionsDTO) HasHeight() bool {
 	return false
 }
 
-// SetHeight gets a reference to the given float32 and assigns it to the Height field.
-func (o *GoodsStatsWeightDimensionsDTO) SetHeight(v float32) {
+// SetHeight gets a reference to the given float64 and assigns it to the Height field.
+func (o *GoodsStatsWeightDimensionsDTO) SetHeight(v float64) {
 	o.Height = &v
 }
 
 // GetWeight returns the Weight field value if set, zero value otherwise.
-func (o *GoodsStatsWeightDimensionsDTO) GetWeight() float32 {
+func (o *GoodsStatsWeightDimensionsDTO) GetWeight() float64 {
 	if o == nil || IsNil(o.Weight) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Weight
@@ -156,7 +156,7 @@ func (o *GoodsStatsWeightDimensionsDTO) GetWeight() float32 {
 
 // GetWeightOk returns a tuple with the Weight field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GoodsStatsWeightDimensionsDTO) GetWeightOk() (*float32, bool) {
+func (o *GoodsStatsWeightDimensionsDTO) GetWeightOk() (*float64, bool) {
 	if o == nil || IsNil(o.Weight) {
 		return nil, false
 	}
@@ -172,8 +172,8 @@ func (o *GoodsStatsWeightDimensionsDTO) HasWeight() bool {
 	return false
 }
 
-// SetWeight gets a reference to the given float32 and assigns it to the Weight field.
-func (o *GoodsStatsWeightDimensionsDTO) SetWeight(v float32) {
+// SetWeight gets a reference to the given float64 and assigns it to the Weight field.
+func (o *GoodsStatsWeightDimensionsDTO) SetWeight(v float64) {
 	o.Weight = &v
 }
 

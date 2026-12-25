@@ -16,8 +16,8 @@ Name | Type | Description | Notes
 **CisList** | Pointer to **[]string** | Список кодов идентификации товара в системе [«Честный ЗНАК»](https://честныйзнак.рф/) или [«ASL BELGISI»](https://aslbelgisi.uz) (для продавцов :no-translate[Market Yandex Go]). | [optional] 
 **InitialCount** | Pointer to **int32** | Первоначальное количество единиц товара или услуги магазина. | [optional] 
 **BidFee** | Pointer to **int32** | Списанная ставка ближайшего конкурента.  Указывается в процентах от стоимости товара и умножается на 100. Например, ставка 5% обозначается как 500.  | [optional] 
-**CofinanceThreshold** | Pointer to **float32** | Порог для скидок с Маркетом на момент оформления заказа. [Что это такое?](https://yandex.ru/support/marketplace/marketing/smart-pricing.html#sponsored-discounts)  Точность — два знака после запятой.  | [optional] 
-**CofinanceValue** | Pointer to **float32** | Скидка с Маркетом. [Что это такое?](https://yandex.ru/support/marketplace/marketing/smart-pricing.html#sponsored-discounts)  Точность — два знака после запятой.  | [optional] 
+**CofinanceThreshold** | Pointer to **float64** | Порог для скидок с Маркетом на момент оформления заказа. [Что это такое?](https://yandex.ru/support/marketplace/marketing/smart-pricing.html#sponsored-discounts)  Точность — два знака после запятой.  | [optional] 
+**CofinanceValue** | Pointer to **float64** | Скидка с Маркетом. [Что это такое?](https://yandex.ru/support/marketplace/marketing/smart-pricing.html#sponsored-discounts)  Точность — два знака после запятой.  | [optional] 
 
 ## Methods
 
@@ -370,20 +370,20 @@ HasBidFee returns a boolean if a field has been set.
 
 ### GetCofinanceThreshold
 
-`func (o *OrdersStatsItemDTO) GetCofinanceThreshold() float32`
+`func (o *OrdersStatsItemDTO) GetCofinanceThreshold() float64`
 
 GetCofinanceThreshold returns the CofinanceThreshold field if non-nil, zero value otherwise.
 
 ### GetCofinanceThresholdOk
 
-`func (o *OrdersStatsItemDTO) GetCofinanceThresholdOk() (*float32, bool)`
+`func (o *OrdersStatsItemDTO) GetCofinanceThresholdOk() (*float64, bool)`
 
 GetCofinanceThresholdOk returns a tuple with the CofinanceThreshold field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCofinanceThreshold
 
-`func (o *OrdersStatsItemDTO) SetCofinanceThreshold(v float32)`
+`func (o *OrdersStatsItemDTO) SetCofinanceThreshold(v float64)`
 
 SetCofinanceThreshold sets CofinanceThreshold field to given value.
 
@@ -395,20 +395,20 @@ HasCofinanceThreshold returns a boolean if a field has been set.
 
 ### GetCofinanceValue
 
-`func (o *OrdersStatsItemDTO) GetCofinanceValue() float32`
+`func (o *OrdersStatsItemDTO) GetCofinanceValue() float64`
 
 GetCofinanceValue returns the CofinanceValue field if non-nil, zero value otherwise.
 
 ### GetCofinanceValueOk
 
-`func (o *OrdersStatsItemDTO) GetCofinanceValueOk() (*float32, bool)`
+`func (o *OrdersStatsItemDTO) GetCofinanceValueOk() (*float64, bool)`
 
 GetCofinanceValueOk returns a tuple with the CofinanceValue field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCofinanceValue
 
-`func (o *OrdersStatsItemDTO) SetCofinanceValue(v float32)`
+`func (o *OrdersStatsItemDTO) SetCofinanceValue(v float64)`
 
 SetCofinanceValue sets CofinanceValue field to given value.
 

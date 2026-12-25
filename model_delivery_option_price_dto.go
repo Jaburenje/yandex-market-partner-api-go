@@ -21,7 +21,7 @@ var _ MappedNullable = &DeliveryOptionPriceDTO{}
 // DeliveryOptionPriceDTO Стоимость, которую магазин должен заплатить за доставку с выбранным вариантом.
 type DeliveryOptionPriceDTO struct {
 	// Значение.
-	Value                float32      `json:"value"`
+	Value                float64      `json:"value"`
 	CurrencyId           CurrencyType `json:"currencyId"`
 	AdditionalProperties map[string]interface{}
 }
@@ -32,7 +32,7 @@ type _DeliveryOptionPriceDTO DeliveryOptionPriceDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDeliveryOptionPriceDTO(value float32, currencyId CurrencyType) *DeliveryOptionPriceDTO {
+func NewDeliveryOptionPriceDTO(value float64, currencyId CurrencyType) *DeliveryOptionPriceDTO {
 	this := DeliveryOptionPriceDTO{}
 	this.Value = value
 	this.CurrencyId = currencyId
@@ -48,9 +48,9 @@ func NewDeliveryOptionPriceDTOWithDefaults() *DeliveryOptionPriceDTO {
 }
 
 // GetValue returns the Value field value
-func (o *DeliveryOptionPriceDTO) GetValue() float32 {
+func (o *DeliveryOptionPriceDTO) GetValue() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -59,7 +59,7 @@ func (o *DeliveryOptionPriceDTO) GetValue() float32 {
 
 // GetValueOk returns a tuple with the Value field value
 // and a boolean to check if the value has been set.
-func (o *DeliveryOptionPriceDTO) GetValueOk() (*float32, bool) {
+func (o *DeliveryOptionPriceDTO) GetValueOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -67,7 +67,7 @@ func (o *DeliveryOptionPriceDTO) GetValueOk() (*float32, bool) {
 }
 
 // SetValue sets field value
-func (o *DeliveryOptionPriceDTO) SetValue(v float32) {
+func (o *DeliveryOptionPriceDTO) SetValue(v float64) {
 	o.Value = v
 }
 

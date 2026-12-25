@@ -11,12 +11,12 @@ Name | Type | Description | Notes
 **CreationDate** | **string** |  | 
 **UpdatedAt** | Pointer to **string** |  | [optional] 
 **Currency** | [**CurrencyType**](CurrencyType.md) |  | 
-**ItemsTotal** | **float32** | Платеж покупателя.  | 
-**DeliveryTotal** | **float32** | Стоимость доставки.  | 
-**BuyerItemsTotal** | Pointer to **float32** | {% note warning \&quot;Параметр устарел и будет отключен 05.10.2026.\&quot; %}  Вместо него используйте &#x60;itemsTotal&#x60;.  {% endnote %}  Стоимость всех товаров в заказе в валюте покупателя после применения скидок и без учета стоимости доставки.  | [optional] 
-**BuyerTotal** | Pointer to **float32** | {% note warning \&quot;Параметр устарел и будет отключен 05.10.2026.\&quot; %}     {% endnote %}  Стоимость всех товаров в заказе в валюте покупателя после применения скидок и с учетом стоимости доставки.  | [optional] 
-**BuyerItemsTotalBeforeDiscount** | **float32** | Стоимость всех товаров в заказе в валюте покупателя без учета стоимости доставки и до применения скидок по:  * акциям; * купонам; * промокодам.  | 
-**BuyerTotalBeforeDiscount** | Pointer to **float32** | {% note warning \&quot;Параметр устарел и будет отключен 05.10.2026.\&quot; %}     {% endnote %}  Стоимость всех товаров в заказе в валюте покупателя до применения скидок и с учетом стоимости доставки (&#x60;buyerItemsTotalBeforeDiscount&#x60; + стоимость доставки).  | [optional] 
+**ItemsTotal** | **float64** | Платеж покупателя.  | 
+**DeliveryTotal** | **float64** | Стоимость доставки.  | 
+**BuyerItemsTotal** | Pointer to **float64** | {% note warning \&quot;Параметр устарел и будет отключен 05.10.2026.\&quot; %}  Вместо него используйте &#x60;itemsTotal&#x60;.  {% endnote %}  Стоимость всех товаров в заказе в валюте покупателя после применения скидок и без учета стоимости доставки.  | [optional] 
+**BuyerTotal** | Pointer to **float64** | {% note warning \&quot;Параметр устарел и будет отключен 05.10.2026.\&quot; %}     {% endnote %}  Стоимость всех товаров в заказе в валюте покупателя после применения скидок и с учетом стоимости доставки.  | [optional] 
+**BuyerItemsTotalBeforeDiscount** | **float64** | Стоимость всех товаров в заказе в валюте покупателя без учета стоимости доставки и до применения скидок по:  * акциям; * купонам; * промокодам.  | 
+**BuyerTotalBeforeDiscount** | Pointer to **float64** | {% note warning \&quot;Параметр устарел и будет отключен 05.10.2026.\&quot; %}     {% endnote %}  Стоимость всех товаров в заказе в валюте покупателя до применения скидок и с учетом стоимости доставки (&#x60;buyerItemsTotalBeforeDiscount&#x60; + стоимость доставки).  | [optional] 
 **PaymentType** | [**OrderPaymentType**](OrderPaymentType.md) |  | 
 **PaymentMethod** | [**OrderPaymentMethodType**](OrderPaymentMethodType.md) |  | 
 **Fake** | **bool** | Тип заказа:  * &#x60;false&#x60; — настоящий заказ покупателя.  * &#x60;true&#x60; — [тестовый заказ](../../concepts/sandbox.md) Маркета.  | 
@@ -33,7 +33,7 @@ Name | Type | Description | Notes
 
 ### NewOrderDTO
 
-`func NewOrderDTO(id int64, status OrderStatusType, substatus OrderSubstatusType, creationDate string, currency CurrencyType, itemsTotal float32, deliveryTotal float32, buyerItemsTotalBeforeDiscount float32, paymentType OrderPaymentType, paymentMethod OrderPaymentMethodType, fake bool, items []OrderItemDTO, delivery OrderDeliveryDTO, buyer OrderBuyerDTO, taxSystem OrderTaxSystemType, ) *OrderDTO`
+`func NewOrderDTO(id int64, status OrderStatusType, substatus OrderSubstatusType, creationDate string, currency CurrencyType, itemsTotal float64, deliveryTotal float64, buyerItemsTotalBeforeDiscount float64, paymentType OrderPaymentType, paymentMethod OrderPaymentMethodType, fake bool, items []OrderItemDTO, delivery OrderDeliveryDTO, buyer OrderBuyerDTO, taxSystem OrderTaxSystemType, ) *OrderDTO`
 
 NewOrderDTO instantiates a new OrderDTO object
 This constructor will assign default values to properties that have it defined,
@@ -200,60 +200,60 @@ SetCurrency sets Currency field to given value.
 
 ### GetItemsTotal
 
-`func (o *OrderDTO) GetItemsTotal() float32`
+`func (o *OrderDTO) GetItemsTotal() float64`
 
 GetItemsTotal returns the ItemsTotal field if non-nil, zero value otherwise.
 
 ### GetItemsTotalOk
 
-`func (o *OrderDTO) GetItemsTotalOk() (*float32, bool)`
+`func (o *OrderDTO) GetItemsTotalOk() (*float64, bool)`
 
 GetItemsTotalOk returns a tuple with the ItemsTotal field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetItemsTotal
 
-`func (o *OrderDTO) SetItemsTotal(v float32)`
+`func (o *OrderDTO) SetItemsTotal(v float64)`
 
 SetItemsTotal sets ItemsTotal field to given value.
 
 
 ### GetDeliveryTotal
 
-`func (o *OrderDTO) GetDeliveryTotal() float32`
+`func (o *OrderDTO) GetDeliveryTotal() float64`
 
 GetDeliveryTotal returns the DeliveryTotal field if non-nil, zero value otherwise.
 
 ### GetDeliveryTotalOk
 
-`func (o *OrderDTO) GetDeliveryTotalOk() (*float32, bool)`
+`func (o *OrderDTO) GetDeliveryTotalOk() (*float64, bool)`
 
 GetDeliveryTotalOk returns a tuple with the DeliveryTotal field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeliveryTotal
 
-`func (o *OrderDTO) SetDeliveryTotal(v float32)`
+`func (o *OrderDTO) SetDeliveryTotal(v float64)`
 
 SetDeliveryTotal sets DeliveryTotal field to given value.
 
 
 ### GetBuyerItemsTotal
 
-`func (o *OrderDTO) GetBuyerItemsTotal() float32`
+`func (o *OrderDTO) GetBuyerItemsTotal() float64`
 
 GetBuyerItemsTotal returns the BuyerItemsTotal field if non-nil, zero value otherwise.
 
 ### GetBuyerItemsTotalOk
 
-`func (o *OrderDTO) GetBuyerItemsTotalOk() (*float32, bool)`
+`func (o *OrderDTO) GetBuyerItemsTotalOk() (*float64, bool)`
 
 GetBuyerItemsTotalOk returns a tuple with the BuyerItemsTotal field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBuyerItemsTotal
 
-`func (o *OrderDTO) SetBuyerItemsTotal(v float32)`
+`func (o *OrderDTO) SetBuyerItemsTotal(v float64)`
 
 SetBuyerItemsTotal sets BuyerItemsTotal field to given value.
 
@@ -265,20 +265,20 @@ HasBuyerItemsTotal returns a boolean if a field has been set.
 
 ### GetBuyerTotal
 
-`func (o *OrderDTO) GetBuyerTotal() float32`
+`func (o *OrderDTO) GetBuyerTotal() float64`
 
 GetBuyerTotal returns the BuyerTotal field if non-nil, zero value otherwise.
 
 ### GetBuyerTotalOk
 
-`func (o *OrderDTO) GetBuyerTotalOk() (*float32, bool)`
+`func (o *OrderDTO) GetBuyerTotalOk() (*float64, bool)`
 
 GetBuyerTotalOk returns a tuple with the BuyerTotal field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBuyerTotal
 
-`func (o *OrderDTO) SetBuyerTotal(v float32)`
+`func (o *OrderDTO) SetBuyerTotal(v float64)`
 
 SetBuyerTotal sets BuyerTotal field to given value.
 
@@ -290,40 +290,40 @@ HasBuyerTotal returns a boolean if a field has been set.
 
 ### GetBuyerItemsTotalBeforeDiscount
 
-`func (o *OrderDTO) GetBuyerItemsTotalBeforeDiscount() float32`
+`func (o *OrderDTO) GetBuyerItemsTotalBeforeDiscount() float64`
 
 GetBuyerItemsTotalBeforeDiscount returns the BuyerItemsTotalBeforeDiscount field if non-nil, zero value otherwise.
 
 ### GetBuyerItemsTotalBeforeDiscountOk
 
-`func (o *OrderDTO) GetBuyerItemsTotalBeforeDiscountOk() (*float32, bool)`
+`func (o *OrderDTO) GetBuyerItemsTotalBeforeDiscountOk() (*float64, bool)`
 
 GetBuyerItemsTotalBeforeDiscountOk returns a tuple with the BuyerItemsTotalBeforeDiscount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBuyerItemsTotalBeforeDiscount
 
-`func (o *OrderDTO) SetBuyerItemsTotalBeforeDiscount(v float32)`
+`func (o *OrderDTO) SetBuyerItemsTotalBeforeDiscount(v float64)`
 
 SetBuyerItemsTotalBeforeDiscount sets BuyerItemsTotalBeforeDiscount field to given value.
 
 
 ### GetBuyerTotalBeforeDiscount
 
-`func (o *OrderDTO) GetBuyerTotalBeforeDiscount() float32`
+`func (o *OrderDTO) GetBuyerTotalBeforeDiscount() float64`
 
 GetBuyerTotalBeforeDiscount returns the BuyerTotalBeforeDiscount field if non-nil, zero value otherwise.
 
 ### GetBuyerTotalBeforeDiscountOk
 
-`func (o *OrderDTO) GetBuyerTotalBeforeDiscountOk() (*float32, bool)`
+`func (o *OrderDTO) GetBuyerTotalBeforeDiscountOk() (*float64, bool)`
 
 GetBuyerTotalBeforeDiscountOk returns a tuple with the BuyerTotalBeforeDiscount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBuyerTotalBeforeDiscount
 
-`func (o *OrderDTO) SetBuyerTotalBeforeDiscount(v float32)`
+`func (o *OrderDTO) SetBuyerTotalBeforeDiscount(v float64)`
 
 SetBuyerTotalBeforeDiscount sets BuyerTotalBeforeDiscount field to given value.
 

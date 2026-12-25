@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Date** | Pointer to **string** | Дата денежного перевода.  Формат даты: &#x60;ГГГГ-ММ-ДД&#x60;.  | [optional] 
 **Type** | Pointer to [**OrdersStatsPaymentType**](OrdersStatsPaymentType.md) |  | [optional] 
 **Source** | Pointer to [**OrdersStatsPaymentSourceType**](OrdersStatsPaymentSourceType.md) |  | [optional] 
-**Total** | Pointer to **float32** | Сумма денежного перевода.  Точность — два знака после запятой.  | [optional] 
+**Total** | Pointer to **float64** | Сумма денежного перевода.  Точность — два знака после запятой.  | [optional] 
 **PaymentOrder** | Pointer to [**OrdersStatsPaymentOrderDTO**](OrdersStatsPaymentOrderDTO.md) |  | [optional] 
 
 ## Methods
@@ -132,20 +132,20 @@ HasSource returns a boolean if a field has been set.
 
 ### GetTotal
 
-`func (o *OrdersStatsPaymentDTO) GetTotal() float32`
+`func (o *OrdersStatsPaymentDTO) GetTotal() float64`
 
 GetTotal returns the Total field if non-nil, zero value otherwise.
 
 ### GetTotalOk
 
-`func (o *OrdersStatsPaymentDTO) GetTotalOk() (*float32, bool)`
+`func (o *OrdersStatsPaymentDTO) GetTotalOk() (*float64, bool)`
 
 GetTotalOk returns a tuple with the Total field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotal
 
-`func (o *OrdersStatsPaymentDTO) SetTotal(v float32)`
+`func (o *OrdersStatsPaymentDTO) SetTotal(v float64)`
 
 SetTotal sets Total field to given value.
 

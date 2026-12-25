@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | Pointer to **float32** | Цена товара. | [optional] 
-**DiscountBase** | Pointer to **float32** | Зачеркнутая цена.  Число должно быть целым. Вы можете указать цену со скидкой от 5 до 99%.  Передавайте этот параметр при каждом обновлении цены, если предоставляете скидку на товар.  | [optional] 
+**Value** | Pointer to **float64** | Цена товара. | [optional] 
+**DiscountBase** | Pointer to **float64** | Зачеркнутая цена.  Число должно быть целым. Вы можете указать цену со скидкой от 5 до 99%.  Передавайте этот параметр при каждом обновлении цены, если предоставляете скидку на товар.  | [optional] 
 **CurrencyId** | Pointer to [**CurrencyType**](CurrencyType.md) |  | [optional] 
 **Vat** | Pointer to **int32** | Идентификатор НДС, применяемый для товара:  * &#x60;2&#x60; — НДС 10%. Например, используется при реализации отдельных продовольственных и медицинских товаров. * &#x60;5&#x60; — НДС 0%. Например, используется при продаже товаров, вывезенных в таможенной процедуре экспорта, или при оказании услуг по международной перевозке товаров. * &#x60;6&#x60; — НДС не облагается, используется только для отдельных видов услуг. * &#x60;7&#x60; — НДС 20%. Основной НДС с 2019 года до 1 января 2026 года. При передаче автоматически заменяется на НДС 22% (14). С 1 июля 2026 года значение будет больше недоступно для передачи. * &#x60;10&#x60; — НДС 5%. НДС для упрощенной системы налогообложения (УСН). * &#x60;11&#x60; — НДС 7%. НДС для упрощенной системы налогообложения (УСН). * &#x60;14&#x60; — НДС 22%. Основной НДС с 1 января 2026 года.  Если параметр не указан, используется НДС, установленный в кабинете.  **Для продавцов :no-translate[Market Yandex Go]** недоступна передача и получение НДС.  | [optional] 
 
@@ -30,20 +30,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetValue
 
-`func (o *PriceDTO) GetValue() float32`
+`func (o *PriceDTO) GetValue() float64`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *PriceDTO) GetValueOk() (*float32, bool)`
+`func (o *PriceDTO) GetValueOk() (*float64, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *PriceDTO) SetValue(v float32)`
+`func (o *PriceDTO) SetValue(v float64)`
 
 SetValue sets Value field to given value.
 
@@ -55,20 +55,20 @@ HasValue returns a boolean if a field has been set.
 
 ### GetDiscountBase
 
-`func (o *PriceDTO) GetDiscountBase() float32`
+`func (o *PriceDTO) GetDiscountBase() float64`
 
 GetDiscountBase returns the DiscountBase field if non-nil, zero value otherwise.
 
 ### GetDiscountBaseOk
 
-`func (o *PriceDTO) GetDiscountBaseOk() (*float32, bool)`
+`func (o *PriceDTO) GetDiscountBaseOk() (*float64, bool)`
 
 GetDiscountBaseOk returns a tuple with the DiscountBase field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDiscountBase
 
-`func (o *PriceDTO) SetDiscountBase(v float32)`
+`func (o *PriceDTO) SetDiscountBase(v float64)`
 
 SetDiscountBase sets DiscountBase field to given value.
 

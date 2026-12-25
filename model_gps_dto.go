@@ -21,9 +21,9 @@ var _ MappedNullable = &GpsDTO{}
 // GpsDTO GPS-координаты широты и долготы.
 type GpsDTO struct {
 	// Широта.
-	Latitude float32 `json:"latitude"`
+	Latitude float64 `json:"latitude"`
 	// Долгота.
-	Longitude            float32 `json:"longitude"`
+	Longitude            float64 `json:"longitude"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,7 +33,7 @@ type _GpsDTO GpsDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGpsDTO(latitude float32, longitude float32) *GpsDTO {
+func NewGpsDTO(latitude float64, longitude float64) *GpsDTO {
 	this := GpsDTO{}
 	this.Latitude = latitude
 	this.Longitude = longitude
@@ -49,9 +49,9 @@ func NewGpsDTOWithDefaults() *GpsDTO {
 }
 
 // GetLatitude returns the Latitude field value
-func (o *GpsDTO) GetLatitude() float32 {
+func (o *GpsDTO) GetLatitude() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *GpsDTO) GetLatitude() float32 {
 
 // GetLatitudeOk returns a tuple with the Latitude field value
 // and a boolean to check if the value has been set.
-func (o *GpsDTO) GetLatitudeOk() (*float32, bool) {
+func (o *GpsDTO) GetLatitudeOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,14 +68,14 @@ func (o *GpsDTO) GetLatitudeOk() (*float32, bool) {
 }
 
 // SetLatitude sets field value
-func (o *GpsDTO) SetLatitude(v float32) {
+func (o *GpsDTO) SetLatitude(v float64) {
 	o.Latitude = v
 }
 
 // GetLongitude returns the Longitude field value
-func (o *GpsDTO) GetLongitude() float32 {
+func (o *GpsDTO) GetLongitude() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *GpsDTO) GetLongitude() float32 {
 
 // GetLongitudeOk returns a tuple with the Longitude field value
 // and a boolean to check if the value has been set.
-func (o *GpsDTO) GetLongitudeOk() (*float32, bool) {
+func (o *GpsDTO) GetLongitudeOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *GpsDTO) GetLongitudeOk() (*float32, bool) {
 }
 
 // SetLongitude sets field value
-func (o *GpsDTO) SetLongitude(v float32) {
+func (o *GpsDTO) SetLongitude(v float64) {
 	o.Longitude = v
 }
 

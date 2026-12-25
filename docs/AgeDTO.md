@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | **float32** | Значение.  | 
+**Value** | **float64** | Значение.  | 
 **AgeUnit** | [**AgeUnitType**](AgeUnitType.md) |  | 
 
 ## Methods
 
 ### NewAgeDTO
 
-`func NewAgeDTO(value float32, ageUnit AgeUnitType, ) *AgeDTO`
+`func NewAgeDTO(value float64, ageUnit AgeUnitType, ) *AgeDTO`
 
 NewAgeDTO instantiates a new AgeDTO object
 This constructor will assign default values to properties that have it defined,
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetValue
 
-`func (o *AgeDTO) GetValue() float32`
+`func (o *AgeDTO) GetValue() float64`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *AgeDTO) GetValueOk() (*float32, bool)`
+`func (o *AgeDTO) GetValueOk() (*float64, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *AgeDTO) SetValue(v float32)`
+`func (o *AgeDTO) SetValue(v float64)`
 
 SetValue sets Value field to given value.
 

@@ -25,7 +25,7 @@ type BriefOrderItemDTO struct {
 	// Количество единиц товара.
 	Count *int32 `json:"count,omitempty"`
 	// Цена товара. Указана в той валюте, которая была задана в каталоге. Разделитель целой и дробной части — точка.
-	Price *float32 `json:"price,omitempty"`
+	Price *float64 `json:"price,omitempty"`
 	// Название товара.
 	OfferName *string `json:"offerName,omitempty"`
 	// Ваш SKU — идентификатор товара в вашей системе.  Правила использования SKU:  * У каждого товара SKU должен быть свой.  * Уже заданный SKU нельзя освободить и использовать заново для другого товара. Каждый товар должен получать новый идентификатор, до того никогда не использовавшийся в вашем каталоге.  SKU товара можно изменить в кабинете продавца на Маркете. О том, как это сделать, читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/assortment/operations/edit-sku).  {% note warning %}  Пробельные символы в начале и конце значения автоматически удаляются. Например, `\"  SKU123  \"` и `\"SKU123\"` будут обработаны как одинаковые значения.  {% endnote %}  [Что такое SKU и как его назначать](https://yandex.ru/support/marketplace/assortment/add/index.html#fields)
@@ -151,9 +151,9 @@ func (o *BriefOrderItemDTO) SetCount(v int32) {
 }
 
 // GetPrice returns the Price field value if set, zero value otherwise.
-func (o *BriefOrderItemDTO) GetPrice() float32 {
+func (o *BriefOrderItemDTO) GetPrice() float64 {
 	if o == nil || IsNil(o.Price) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Price
@@ -161,7 +161,7 @@ func (o *BriefOrderItemDTO) GetPrice() float32 {
 
 // GetPriceOk returns a tuple with the Price field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BriefOrderItemDTO) GetPriceOk() (*float32, bool) {
+func (o *BriefOrderItemDTO) GetPriceOk() (*float64, bool) {
 	if o == nil || IsNil(o.Price) {
 		return nil, false
 	}
@@ -177,8 +177,8 @@ func (o *BriefOrderItemDTO) HasPrice() bool {
 	return false
 }
 
-// SetPrice gets a reference to the given float32 and assigns it to the Price field.
-func (o *BriefOrderItemDTO) SetPrice(v float32) {
+// SetPrice gets a reference to the given float64 and assigns it to the Price field.
+func (o *BriefOrderItemDTO) SetPrice(v float64) {
 	o.Price = &v
 }
 

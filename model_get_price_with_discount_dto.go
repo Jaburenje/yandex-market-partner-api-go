@@ -22,10 +22,10 @@ var _ MappedNullable = &GetPriceWithDiscountDTO{}
 // GetPriceWithDiscountDTO Цена с указанием валюты, скидки и времени последнего обновления.
 type GetPriceWithDiscountDTO struct {
 	// Цена товара.
-	Value      float32      `json:"value"`
+	Value      float64      `json:"value"`
 	CurrencyId CurrencyType `json:"currencyId"`
 	// Зачеркнутая цена.  Число должно быть целым. Вы можете указать цену со скидкой от 5 до 99%.  Передавайте этот параметр при каждом обновлении цены, если предоставляете скидку на товар.
-	DiscountBase *float32 `json:"discountBase,omitempty"`
+	DiscountBase *float64 `json:"discountBase,omitempty"`
 	// Время последнего обновления.
 	UpdatedAt            time.Time `json:"updatedAt"`
 	AdditionalProperties map[string]interface{}
@@ -37,7 +37,7 @@ type _GetPriceWithDiscountDTO GetPriceWithDiscountDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetPriceWithDiscountDTO(value float32, currencyId CurrencyType, updatedAt time.Time) *GetPriceWithDiscountDTO {
+func NewGetPriceWithDiscountDTO(value float64, currencyId CurrencyType, updatedAt time.Time) *GetPriceWithDiscountDTO {
 	this := GetPriceWithDiscountDTO{}
 	this.Value = value
 	this.CurrencyId = currencyId
@@ -54,9 +54,9 @@ func NewGetPriceWithDiscountDTOWithDefaults() *GetPriceWithDiscountDTO {
 }
 
 // GetValue returns the Value field value
-func (o *GetPriceWithDiscountDTO) GetValue() float32 {
+func (o *GetPriceWithDiscountDTO) GetValue() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -65,7 +65,7 @@ func (o *GetPriceWithDiscountDTO) GetValue() float32 {
 
 // GetValueOk returns a tuple with the Value field value
 // and a boolean to check if the value has been set.
-func (o *GetPriceWithDiscountDTO) GetValueOk() (*float32, bool) {
+func (o *GetPriceWithDiscountDTO) GetValueOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -73,7 +73,7 @@ func (o *GetPriceWithDiscountDTO) GetValueOk() (*float32, bool) {
 }
 
 // SetValue sets field value
-func (o *GetPriceWithDiscountDTO) SetValue(v float32) {
+func (o *GetPriceWithDiscountDTO) SetValue(v float64) {
 	o.Value = v
 }
 
@@ -102,9 +102,9 @@ func (o *GetPriceWithDiscountDTO) SetCurrencyId(v CurrencyType) {
 }
 
 // GetDiscountBase returns the DiscountBase field value if set, zero value otherwise.
-func (o *GetPriceWithDiscountDTO) GetDiscountBase() float32 {
+func (o *GetPriceWithDiscountDTO) GetDiscountBase() float64 {
 	if o == nil || IsNil(o.DiscountBase) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.DiscountBase
@@ -112,7 +112,7 @@ func (o *GetPriceWithDiscountDTO) GetDiscountBase() float32 {
 
 // GetDiscountBaseOk returns a tuple with the DiscountBase field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetPriceWithDiscountDTO) GetDiscountBaseOk() (*float32, bool) {
+func (o *GetPriceWithDiscountDTO) GetDiscountBaseOk() (*float64, bool) {
 	if o == nil || IsNil(o.DiscountBase) {
 		return nil, false
 	}
@@ -128,8 +128,8 @@ func (o *GetPriceWithDiscountDTO) HasDiscountBase() bool {
 	return false
 }
 
-// SetDiscountBase gets a reference to the given float32 and assigns it to the DiscountBase field.
-func (o *GetPriceWithDiscountDTO) SetDiscountBase(v float32) {
+// SetDiscountBase gets a reference to the given float64 and assigns it to the DiscountBase field.
+func (o *GetPriceWithDiscountDTO) SetDiscountBase(v float64) {
 	o.DiscountBase = &v
 }
 

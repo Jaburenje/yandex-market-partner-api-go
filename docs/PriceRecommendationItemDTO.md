@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CampaignId** | **int64** | Идентификатор кампании (магазина) — технический идентификатор, который представляет ваш магазин в системе Яндекс Маркета при работе через API. Он однозначно связывается с вашим магазином, но предназначен только для автоматизированного взаимодействия.  Его можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете. Нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:  * блок **Идентификатор кампании**; * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не путайте его с: - идентификатором магазина, который отображается в личном кабинете продавца; - рекламными кампаниями.  | 
-**Price** | **float32** | Рекомендованная цена товара. Чтобы продвижение хорошо работало, цена товара должна быть не выше этого значения. [Подробно о рекомендованных ценах](https://yandex.ru/support/marketplace/marketing/campaigns.html#prices)  | 
+**Price** | **float64** | Рекомендованная цена товара. Чтобы продвижение хорошо работало, цена товара должна быть не выше этого значения. [Подробно о рекомендованных ценах](https://yandex.ru/support/marketplace/marketing/campaigns.html#prices)  | 
 
 ## Methods
 
 ### NewPriceRecommendationItemDTO
 
-`func NewPriceRecommendationItemDTO(campaignId int64, price float32, ) *PriceRecommendationItemDTO`
+`func NewPriceRecommendationItemDTO(campaignId int64, price float64, ) *PriceRecommendationItemDTO`
 
 NewPriceRecommendationItemDTO instantiates a new PriceRecommendationItemDTO object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetCampaignId sets CampaignId field to given value.
 
 ### GetPrice
 
-`func (o *PriceRecommendationItemDTO) GetPrice() float32`
+`func (o *PriceRecommendationItemDTO) GetPrice() float64`
 
 GetPrice returns the Price field if non-nil, zero value otherwise.
 
 ### GetPriceOk
 
-`func (o *PriceRecommendationItemDTO) GetPriceOk() (*float32, bool)`
+`func (o *PriceRecommendationItemDTO) GetPriceOk() (*float64, bool)`
 
 GetPriceOk returns a tuple with the Price field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrice
 
-`func (o *PriceRecommendationItemDTO) SetPrice(v float32)`
+`func (o *PriceRecommendationItemDTO) SetPrice(v float64)`
 
 SetPrice sets Price field to given value.
 

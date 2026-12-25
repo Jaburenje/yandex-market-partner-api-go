@@ -5,18 +5,18 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CategoryId** | **int64** | Идентификатор категории товара на Маркете.  Для расчета стоимости услуг необходимо указать идентификатор [листовой категории](*list-category) товара.  Чтобы узнать идентификатор категории, к которой относится товар, воспользуйтесь запросом [POST v2/categories/tree](../../reference/categories/getCategoriesTree.md).  | 
-**Price** | **float32** | Цена товара в валюте расчета. | 
-**Length** | **float32** | Длина товара в сантиметрах. | 
-**Width** | **float32** | Ширина товара в сантиметрах. | 
-**Height** | **float32** | Высота товара в сантиметрах. | 
-**Weight** | **float32** | Вес товара в килограммах. | 
+**Price** | **float64** | Цена товара в валюте расчета. | 
+**Length** | **float64** | Длина товара в сантиметрах. | 
+**Width** | **float64** | Ширина товара в сантиметрах. | 
+**Height** | **float64** | Высота товара в сантиметрах. | 
+**Weight** | **float64** | Вес товара в килограммах. | 
 **Quantity** | Pointer to **int32** | Квант продажи — количество единиц товара в одном товарном предложении. | [optional] [default to 1]
 
 ## Methods
 
 ### NewCalculateTariffsOfferDTO
 
-`func NewCalculateTariffsOfferDTO(categoryId int64, price float32, length float32, width float32, height float32, weight float32, ) *CalculateTariffsOfferDTO`
+`func NewCalculateTariffsOfferDTO(categoryId int64, price float64, length float64, width float64, height float64, weight float64, ) *CalculateTariffsOfferDTO`
 
 NewCalculateTariffsOfferDTO instantiates a new CalculateTariffsOfferDTO object
 This constructor will assign default values to properties that have it defined,
@@ -53,100 +53,100 @@ SetCategoryId sets CategoryId field to given value.
 
 ### GetPrice
 
-`func (o *CalculateTariffsOfferDTO) GetPrice() float32`
+`func (o *CalculateTariffsOfferDTO) GetPrice() float64`
 
 GetPrice returns the Price field if non-nil, zero value otherwise.
 
 ### GetPriceOk
 
-`func (o *CalculateTariffsOfferDTO) GetPriceOk() (*float32, bool)`
+`func (o *CalculateTariffsOfferDTO) GetPriceOk() (*float64, bool)`
 
 GetPriceOk returns a tuple with the Price field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrice
 
-`func (o *CalculateTariffsOfferDTO) SetPrice(v float32)`
+`func (o *CalculateTariffsOfferDTO) SetPrice(v float64)`
 
 SetPrice sets Price field to given value.
 
 
 ### GetLength
 
-`func (o *CalculateTariffsOfferDTO) GetLength() float32`
+`func (o *CalculateTariffsOfferDTO) GetLength() float64`
 
 GetLength returns the Length field if non-nil, zero value otherwise.
 
 ### GetLengthOk
 
-`func (o *CalculateTariffsOfferDTO) GetLengthOk() (*float32, bool)`
+`func (o *CalculateTariffsOfferDTO) GetLengthOk() (*float64, bool)`
 
 GetLengthOk returns a tuple with the Length field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLength
 
-`func (o *CalculateTariffsOfferDTO) SetLength(v float32)`
+`func (o *CalculateTariffsOfferDTO) SetLength(v float64)`
 
 SetLength sets Length field to given value.
 
 
 ### GetWidth
 
-`func (o *CalculateTariffsOfferDTO) GetWidth() float32`
+`func (o *CalculateTariffsOfferDTO) GetWidth() float64`
 
 GetWidth returns the Width field if non-nil, zero value otherwise.
 
 ### GetWidthOk
 
-`func (o *CalculateTariffsOfferDTO) GetWidthOk() (*float32, bool)`
+`func (o *CalculateTariffsOfferDTO) GetWidthOk() (*float64, bool)`
 
 GetWidthOk returns a tuple with the Width field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWidth
 
-`func (o *CalculateTariffsOfferDTO) SetWidth(v float32)`
+`func (o *CalculateTariffsOfferDTO) SetWidth(v float64)`
 
 SetWidth sets Width field to given value.
 
 
 ### GetHeight
 
-`func (o *CalculateTariffsOfferDTO) GetHeight() float32`
+`func (o *CalculateTariffsOfferDTO) GetHeight() float64`
 
 GetHeight returns the Height field if non-nil, zero value otherwise.
 
 ### GetHeightOk
 
-`func (o *CalculateTariffsOfferDTO) GetHeightOk() (*float32, bool)`
+`func (o *CalculateTariffsOfferDTO) GetHeightOk() (*float64, bool)`
 
 GetHeightOk returns a tuple with the Height field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetHeight
 
-`func (o *CalculateTariffsOfferDTO) SetHeight(v float32)`
+`func (o *CalculateTariffsOfferDTO) SetHeight(v float64)`
 
 SetHeight sets Height field to given value.
 
 
 ### GetWeight
 
-`func (o *CalculateTariffsOfferDTO) GetWeight() float32`
+`func (o *CalculateTariffsOfferDTO) GetWeight() float64`
 
 GetWeight returns the Weight field if non-nil, zero value otherwise.
 
 ### GetWeightOk
 
-`func (o *CalculateTariffsOfferDTO) GetWeightOk() (*float32, bool)`
+`func (o *CalculateTariffsOfferDTO) GetWeightOk() (*float64, bool)`
 
 GetWeightOk returns a tuple with the Weight field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWeight
 
-`func (o *CalculateTariffsOfferDTO) SetWeight(v float32)`
+`func (o *CalculateTariffsOfferDTO) SetWeight(v float64)`
 
 SetWeight sets Weight field to given value.
 

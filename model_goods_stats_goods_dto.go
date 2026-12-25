@@ -26,7 +26,7 @@ type GoodsStatsGoodsDTO struct {
 	// Название товара.
 	Name *string `json:"name,omitempty"`
 	// Цена товара в валюте, которая установлена [в кабинете продавца на Маркете](https://partner.market.yandex.ru/).
-	Price *float32 `json:"price,omitempty"`
+	Price *float64 `json:"price,omitempty"`
 	// Идентификатор категории товара на Маркете.
 	CategoryId *int64 `json:"categoryId,omitempty"`
 	// Название категории товара на Маркете.
@@ -157,9 +157,9 @@ func (o *GoodsStatsGoodsDTO) SetName(v string) {
 }
 
 // GetPrice returns the Price field value if set, zero value otherwise.
-func (o *GoodsStatsGoodsDTO) GetPrice() float32 {
+func (o *GoodsStatsGoodsDTO) GetPrice() float64 {
 	if o == nil || IsNil(o.Price) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Price
@@ -167,7 +167,7 @@ func (o *GoodsStatsGoodsDTO) GetPrice() float32 {
 
 // GetPriceOk returns a tuple with the Price field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GoodsStatsGoodsDTO) GetPriceOk() (*float32, bool) {
+func (o *GoodsStatsGoodsDTO) GetPriceOk() (*float64, bool) {
 	if o == nil || IsNil(o.Price) {
 		return nil, false
 	}
@@ -183,8 +183,8 @@ func (o *GoodsStatsGoodsDTO) HasPrice() bool {
 	return false
 }
 
-// SetPrice gets a reference to the given float32 and assigns it to the Price field.
-func (o *GoodsStatsGoodsDTO) SetPrice(v float32) {
+// SetPrice gets a reference to the given float64 and assigns it to the Price field.
+func (o *GoodsStatsGoodsDTO) SetPrice(v float64) {
 	o.Price = &v
 }
 

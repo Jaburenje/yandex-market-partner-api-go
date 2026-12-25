@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | **float32** | Значение. | 
+**Value** | **float64** | Значение. | 
 **CurrencyId** | [**CurrencyType**](CurrencyType.md) |  | 
 
 ## Methods
 
 ### NewCurrencyValueDTO
 
-`func NewCurrencyValueDTO(value float32, currencyId CurrencyType, ) *CurrencyValueDTO`
+`func NewCurrencyValueDTO(value float64, currencyId CurrencyType, ) *CurrencyValueDTO`
 
 NewCurrencyValueDTO instantiates a new CurrencyValueDTO object
 This constructor will assign default values to properties that have it defined,
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetValue
 
-`func (o *CurrencyValueDTO) GetValue() float32`
+`func (o *CurrencyValueDTO) GetValue() float64`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *CurrencyValueDTO) GetValueOk() (*float32, bool)`
+`func (o *CurrencyValueDTO) GetValueOk() (*float64, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *CurrencyValueDTO) SetValue(v float32)`
+`func (o *CurrencyValueDTO) SetValue(v float64)`
 
 SetValue sets Value field to given value.
 

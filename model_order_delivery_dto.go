@@ -28,7 +28,7 @@ type OrderDeliveryDTO struct {
 	ServiceName string `json:"serviceName"`
 	// {% note warning \"Параметр устарел и будет отключен 05.10.2026.\" %}  Стоимость доставки смотрите в параметре `deliveryTotal`.  {% endnote %}  Стоимость доставки в валюте заказа.
 	// Deprecated
-	Price               *float32                 `json:"price,omitempty"`
+	Price               *float64                 `json:"price,omitempty"`
 	DeliveryPartnerType OrderDeliveryPartnerType `json:"deliveryPartnerType"`
 	Courier             *OrderCourierDTO         `json:"courier,omitempty"`
 	Dates               *OrderDeliveryDatesDTO   `json:"dates,omitempty"`
@@ -39,7 +39,7 @@ type OrderDeliveryDTO struct {
 	DeliveryServiceId int64          `json:"deliveryServiceId"`
 	LiftType          *OrderLiftType `json:"liftType,omitempty"`
 	// Стоимость подъема на этаж.
-	LiftPrice *float32 `json:"liftPrice,omitempty"`
+	LiftPrice *float64 `json:"liftPrice,omitempty"`
 	// Идентификатор пункта выдачи, присвоенный магазином.
 	OutletCode *string `json:"outletCode,omitempty"`
 	// Формат даты: `ДД-ММ-ГГГГ`.
@@ -167,9 +167,9 @@ func (o *OrderDeliveryDTO) SetServiceName(v string) {
 
 // GetPrice returns the Price field value if set, zero value otherwise.
 // Deprecated
-func (o *OrderDeliveryDTO) GetPrice() float32 {
+func (o *OrderDeliveryDTO) GetPrice() float64 {
 	if o == nil || IsNil(o.Price) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Price
@@ -178,7 +178,7 @@ func (o *OrderDeliveryDTO) GetPrice() float32 {
 // GetPriceOk returns a tuple with the Price field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // Deprecated
-func (o *OrderDeliveryDTO) GetPriceOk() (*float32, bool) {
+func (o *OrderDeliveryDTO) GetPriceOk() (*float64, bool) {
 	if o == nil || IsNil(o.Price) {
 		return nil, false
 	}
@@ -194,9 +194,9 @@ func (o *OrderDeliveryDTO) HasPrice() bool {
 	return false
 }
 
-// SetPrice gets a reference to the given float32 and assigns it to the Price field.
+// SetPrice gets a reference to the given float64 and assigns it to the Price field.
 // Deprecated
-func (o *OrderDeliveryDTO) SetPrice(v float32) {
+func (o *OrderDeliveryDTO) SetPrice(v float64) {
 	o.Price = &v
 }
 
@@ -441,9 +441,9 @@ func (o *OrderDeliveryDTO) SetLiftType(v OrderLiftType) {
 }
 
 // GetLiftPrice returns the LiftPrice field value if set, zero value otherwise.
-func (o *OrderDeliveryDTO) GetLiftPrice() float32 {
+func (o *OrderDeliveryDTO) GetLiftPrice() float64 {
 	if o == nil || IsNil(o.LiftPrice) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.LiftPrice
@@ -451,7 +451,7 @@ func (o *OrderDeliveryDTO) GetLiftPrice() float32 {
 
 // GetLiftPriceOk returns a tuple with the LiftPrice field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OrderDeliveryDTO) GetLiftPriceOk() (*float32, bool) {
+func (o *OrderDeliveryDTO) GetLiftPriceOk() (*float64, bool) {
 	if o == nil || IsNil(o.LiftPrice) {
 		return nil, false
 	}
@@ -467,8 +467,8 @@ func (o *OrderDeliveryDTO) HasLiftPrice() bool {
 	return false
 }
 
-// SetLiftPrice gets a reference to the given float32 and assigns it to the LiftPrice field.
-func (o *OrderDeliveryDTO) SetLiftPrice(v float32) {
+// SetLiftPrice gets a reference to the given float64 and assigns it to the LiftPrice field.
+func (o *OrderDeliveryDTO) SetLiftPrice(v float64) {
 	o.LiftPrice = &v
 }
 

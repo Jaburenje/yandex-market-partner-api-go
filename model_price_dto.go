@@ -20,9 +20,9 @@ var _ MappedNullable = &PriceDTO{}
 // PriceDTO Цена с указанием скидки, валюты и времени последнего обновления.
 type PriceDTO struct {
 	// Цена товара.
-	Value *float32 `json:"value,omitempty"`
+	Value *float64 `json:"value,omitempty"`
 	// Зачеркнутая цена.  Число должно быть целым. Вы можете указать цену со скидкой от 5 до 99%.  Передавайте этот параметр при каждом обновлении цены, если предоставляете скидку на товар.
-	DiscountBase *float32      `json:"discountBase,omitempty"`
+	DiscountBase *float64      `json:"discountBase,omitempty"`
 	CurrencyId   *CurrencyType `json:"currencyId,omitempty"`
 	// Идентификатор НДС, применяемый для товара:  * `2` — НДС 10%. Например, используется при реализации отдельных продовольственных и медицинских товаров. * `5` — НДС 0%. Например, используется при продаже товаров, вывезенных в таможенной процедуре экспорта, или при оказании услуг по международной перевозке товаров. * `6` — НДС не облагается, используется только для отдельных видов услуг. * `7` — НДС 20%. Основной НДС с 2019 года до 1 января 2026 года. При передаче автоматически заменяется на НДС 22% (14). С 1 июля 2026 года значение будет больше недоступно для передачи. * `10` — НДС 5%. НДС для упрощенной системы налогообложения (УСН). * `11` — НДС 7%. НДС для упрощенной системы налогообложения (УСН). * `14` — НДС 22%. Основной НДС с 1 января 2026 года.  Если параметр не указан, используется НДС, установленный в кабинете.  **Для продавцов :no-translate[Market Yandex Go]** недоступна передача и получение НДС.
 	Vat                  *int32 `json:"vat,omitempty"`
@@ -49,9 +49,9 @@ func NewPriceDTOWithDefaults() *PriceDTO {
 }
 
 // GetValue returns the Value field value if set, zero value otherwise.
-func (o *PriceDTO) GetValue() float32 {
+func (o *PriceDTO) GetValue() float64 {
 	if o == nil || IsNil(o.Value) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Value
@@ -59,7 +59,7 @@ func (o *PriceDTO) GetValue() float32 {
 
 // GetValueOk returns a tuple with the Value field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PriceDTO) GetValueOk() (*float32, bool) {
+func (o *PriceDTO) GetValueOk() (*float64, bool) {
 	if o == nil || IsNil(o.Value) {
 		return nil, false
 	}
@@ -75,15 +75,15 @@ func (o *PriceDTO) HasValue() bool {
 	return false
 }
 
-// SetValue gets a reference to the given float32 and assigns it to the Value field.
-func (o *PriceDTO) SetValue(v float32) {
+// SetValue gets a reference to the given float64 and assigns it to the Value field.
+func (o *PriceDTO) SetValue(v float64) {
 	o.Value = &v
 }
 
 // GetDiscountBase returns the DiscountBase field value if set, zero value otherwise.
-func (o *PriceDTO) GetDiscountBase() float32 {
+func (o *PriceDTO) GetDiscountBase() float64 {
 	if o == nil || IsNil(o.DiscountBase) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.DiscountBase
@@ -91,7 +91,7 @@ func (o *PriceDTO) GetDiscountBase() float32 {
 
 // GetDiscountBaseOk returns a tuple with the DiscountBase field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PriceDTO) GetDiscountBaseOk() (*float32, bool) {
+func (o *PriceDTO) GetDiscountBaseOk() (*float64, bool) {
 	if o == nil || IsNil(o.DiscountBase) {
 		return nil, false
 	}
@@ -107,8 +107,8 @@ func (o *PriceDTO) HasDiscountBase() bool {
 	return false
 }
 
-// SetDiscountBase gets a reference to the given float32 and assigns it to the DiscountBase field.
-func (o *PriceDTO) SetDiscountBase(v float32) {
+// SetDiscountBase gets a reference to the given float64 and assigns it to the DiscountBase field.
+func (o *PriceDTO) SetDiscountBase(v float64) {
 	o.DiscountBase = &v
 }
 

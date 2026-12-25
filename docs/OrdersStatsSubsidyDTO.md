@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **OperationType** | [**OrdersStatsSubsidyOperationType**](OrdersStatsSubsidyOperationType.md) |  | 
 **Type** | [**OrdersStatsSubsidyType**](OrdersStatsSubsidyType.md) |  | 
-**Amount** | **float32** | Количество баллов, которые используются для уменьшения стоимости размещения, с точностью до двух знаков после запятой.  | 
+**Amount** | **float64** | Количество баллов, которые используются для уменьшения стоимости размещения, с точностью до двух знаков после запятой.  | 
 
 ## Methods
 
 ### NewOrdersStatsSubsidyDTO
 
-`func NewOrdersStatsSubsidyDTO(operationType OrdersStatsSubsidyOperationType, type_ OrdersStatsSubsidyType, amount float32, ) *OrdersStatsSubsidyDTO`
+`func NewOrdersStatsSubsidyDTO(operationType OrdersStatsSubsidyOperationType, type_ OrdersStatsSubsidyType, amount float64, ) *OrdersStatsSubsidyDTO`
 
 NewOrdersStatsSubsidyDTO instantiates a new OrdersStatsSubsidyDTO object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetType sets Type field to given value.
 
 ### GetAmount
 
-`func (o *OrdersStatsSubsidyDTO) GetAmount() float32`
+`func (o *OrdersStatsSubsidyDTO) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *OrdersStatsSubsidyDTO) GetAmountOk() (*float32, bool)`
+`func (o *OrdersStatsSubsidyDTO) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *OrdersStatsSubsidyDTO) SetAmount(v float32)`
+`func (o *OrdersStatsSubsidyDTO) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

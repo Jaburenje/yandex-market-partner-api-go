@@ -28,7 +28,7 @@ type OutletDeliveryRuleDTO struct {
 	// Час, до которого покупателю нужно сделать заказ, чтобы он был доставлен в точку продаж в сроки от `minDeliveryDays` до `maxDeliveryDays`.  Если покупатель оформит заказ после указанного часа, он будет доставлен в сроки от `minDeliveryDays` + 1 рабочий день до `maxDeliveryDays` + 1 рабочий день.  Значение по умолчанию: `24`.
 	OrderBefore *int32 `json:"orderBefore,omitempty"`
 	// Цена товара, начиная с которой действует бесплатный самовывоз товара из точки продаж.
-	PriceFreePickup *float32 `json:"priceFreePickup,omitempty"`
+	PriceFreePickup *float64 `json:"priceFreePickup,omitempty"`
 	// Признак доставки товаров в точку продаж на заказ.  Признак выставлен, если:  * точный срок доставки в точку продаж заранее неизвестен (например, если магазин собирает несколько заказов для отправки в точку или населенный пункт); * все товары изготавливаются или поставляются на заказ.  Возможные значения: * `true` — товары доставляются в точку продаж на заказ.  Параметр указывается только со значением `true`.  Взаимоисключающий с параметрами `minDeliveryDays` и `maxDeliveryDays`.
 	UnspecifiedDeliveryInterval *bool `json:"unspecifiedDeliveryInterval,omitempty"`
 	AdditionalProperties        map[string]interface{}
@@ -182,9 +182,9 @@ func (o *OutletDeliveryRuleDTO) SetOrderBefore(v int32) {
 }
 
 // GetPriceFreePickup returns the PriceFreePickup field value if set, zero value otherwise.
-func (o *OutletDeliveryRuleDTO) GetPriceFreePickup() float32 {
+func (o *OutletDeliveryRuleDTO) GetPriceFreePickup() float64 {
 	if o == nil || IsNil(o.PriceFreePickup) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.PriceFreePickup
@@ -192,7 +192,7 @@ func (o *OutletDeliveryRuleDTO) GetPriceFreePickup() float32 {
 
 // GetPriceFreePickupOk returns a tuple with the PriceFreePickup field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OutletDeliveryRuleDTO) GetPriceFreePickupOk() (*float32, bool) {
+func (o *OutletDeliveryRuleDTO) GetPriceFreePickupOk() (*float64, bool) {
 	if o == nil || IsNil(o.PriceFreePickup) {
 		return nil, false
 	}
@@ -208,8 +208,8 @@ func (o *OutletDeliveryRuleDTO) HasPriceFreePickup() bool {
 	return false
 }
 
-// SetPriceFreePickup gets a reference to the given float32 and assigns it to the PriceFreePickup field.
-func (o *OutletDeliveryRuleDTO) SetPriceFreePickup(v float32) {
+// SetPriceFreePickup gets a reference to the given float64 and assigns it to the PriceFreePickup field.
+func (o *OutletDeliveryRuleDTO) SetPriceFreePickup(v float64) {
 	o.PriceFreePickup = &v
 }
 

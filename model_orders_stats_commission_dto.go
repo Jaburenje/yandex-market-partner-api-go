@@ -21,7 +21,7 @@ var _ MappedNullable = &OrdersStatsCommissionDTO{}
 type OrdersStatsCommissionDTO struct {
 	Type *OrdersStatsCommissionType `json:"type,omitempty"`
 	// Сумма начисления или корректировки.  Корректировки размещения услуг магазина (`SHOP_SERVICE_PLACEMENT`) возвращаются отдельными элементами и могут быть отрицательными.  Точность — два знака после запятой.
-	Actual               *float32 `json:"actual,omitempty"`
+	Actual               *float64 `json:"actual,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -77,9 +77,9 @@ func (o *OrdersStatsCommissionDTO) SetType(v OrdersStatsCommissionType) {
 }
 
 // GetActual returns the Actual field value if set, zero value otherwise.
-func (o *OrdersStatsCommissionDTO) GetActual() float32 {
+func (o *OrdersStatsCommissionDTO) GetActual() float64 {
 	if o == nil || IsNil(o.Actual) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Actual
@@ -87,7 +87,7 @@ func (o *OrdersStatsCommissionDTO) GetActual() float32 {
 
 // GetActualOk returns a tuple with the Actual field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OrdersStatsCommissionDTO) GetActualOk() (*float32, bool) {
+func (o *OrdersStatsCommissionDTO) GetActualOk() (*float64, bool) {
 	if o == nil || IsNil(o.Actual) {
 		return nil, false
 	}
@@ -103,8 +103,8 @@ func (o *OrdersStatsCommissionDTO) HasActual() bool {
 	return false
 }
 
-// SetActual gets a reference to the given float32 and assigns it to the Actual field.
-func (o *OrdersStatsCommissionDTO) SetActual(v float32) {
+// SetActual gets a reference to the given float64 and assigns it to the Actual field.
+func (o *OrdersStatsCommissionDTO) SetActual(v float64) {
 	o.Actual = &v
 }
 

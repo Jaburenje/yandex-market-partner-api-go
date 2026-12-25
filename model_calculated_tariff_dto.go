@@ -22,7 +22,7 @@ var _ MappedNullable = &CalculatedTariffDTO{}
 type CalculatedTariffDTO struct {
 	Type CalculatedTariffType `json:"type"`
 	// Стоимость услуги. Валюта указана в `currency`.
-	Amount   *float32      `json:"amount,omitempty"`
+	Amount   *float64      `json:"amount,omitempty"`
 	Currency *CurrencyType `json:"currency,omitempty"`
 	// Параметры расчета тарифа.
 	Parameters           []TariffParameterDTO `json:"parameters"`
@@ -75,9 +75,9 @@ func (o *CalculatedTariffDTO) SetType(v CalculatedTariffType) {
 }
 
 // GetAmount returns the Amount field value if set, zero value otherwise.
-func (o *CalculatedTariffDTO) GetAmount() float32 {
+func (o *CalculatedTariffDTO) GetAmount() float64 {
 	if o == nil || IsNil(o.Amount) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Amount
@@ -85,7 +85,7 @@ func (o *CalculatedTariffDTO) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CalculatedTariffDTO) GetAmountOk() (*float32, bool) {
+func (o *CalculatedTariffDTO) GetAmountOk() (*float64, bool) {
 	if o == nil || IsNil(o.Amount) {
 		return nil, false
 	}
@@ -101,8 +101,8 @@ func (o *CalculatedTariffDTO) HasAmount() bool {
 	return false
 }
 
-// SetAmount gets a reference to the given float32 and assigns it to the Amount field.
-func (o *CalculatedTariffDTO) SetAmount(v float32) {
+// SetAmount gets a reference to the given float64 and assigns it to the Amount field.
+func (o *CalculatedTariffDTO) SetAmount(v float64) {
 	o.Amount = &v
 }
 

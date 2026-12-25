@@ -22,7 +22,7 @@ var _ MappedNullable = &TariffDTO{}
 type TariffDTO struct {
 	Type TariffType `json:"type"`
 	// Значение тарифа.
-	Amount   float32      `json:"amount"`
+	Amount   float64      `json:"amount"`
 	Currency CurrencyType `json:"currency"`
 	// Параметры расчета тарифа.
 	Parameters           []TariffParameterDTO `json:"parameters"`
@@ -35,7 +35,7 @@ type _TariffDTO TariffDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTariffDTO(type_ TariffType, amount float32, currency CurrencyType, parameters []TariffParameterDTO) *TariffDTO {
+func NewTariffDTO(type_ TariffType, amount float64, currency CurrencyType, parameters []TariffParameterDTO) *TariffDTO {
 	this := TariffDTO{}
 	this.Type = type_
 	this.Amount = amount
@@ -77,9 +77,9 @@ func (o *TariffDTO) SetType(v TariffType) {
 }
 
 // GetAmount returns the Amount field value
-func (o *TariffDTO) GetAmount() float32 {
+func (o *TariffDTO) GetAmount() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -88,7 +88,7 @@ func (o *TariffDTO) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value
 // and a boolean to check if the value has been set.
-func (o *TariffDTO) GetAmountOk() (*float32, bool) {
+func (o *TariffDTO) GetAmountOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -96,7 +96,7 @@ func (o *TariffDTO) GetAmountOk() (*float32, bool) {
 }
 
 // SetAmount sets field value
-func (o *TariffDTO) SetAmount(v float32) {
+func (o *TariffDTO) SetAmount(v float64) {
 	o.Amount = v
 }
 

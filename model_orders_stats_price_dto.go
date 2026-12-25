@@ -21,9 +21,9 @@ var _ MappedNullable = &OrdersStatsPriceDTO{}
 type OrdersStatsPriceDTO struct {
 	Type *OrdersStatsPriceType `json:"type,omitempty"`
 	// Цена или скидка на единицу товара в заказе.  Точность — два знака после запятой.  Включает НДС.
-	CostPerItem *float32 `json:"costPerItem,omitempty"`
+	CostPerItem *float64 `json:"costPerItem,omitempty"`
 	// Суммарная цена или скидка на все единицы товара в заказе.  Точность — два знака после запятой.  Включает НДС.
-	Total                *float32 `json:"total,omitempty"`
+	Total                *float64 `json:"total,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -79,9 +79,9 @@ func (o *OrdersStatsPriceDTO) SetType(v OrdersStatsPriceType) {
 }
 
 // GetCostPerItem returns the CostPerItem field value if set, zero value otherwise.
-func (o *OrdersStatsPriceDTO) GetCostPerItem() float32 {
+func (o *OrdersStatsPriceDTO) GetCostPerItem() float64 {
 	if o == nil || IsNil(o.CostPerItem) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CostPerItem
@@ -89,7 +89,7 @@ func (o *OrdersStatsPriceDTO) GetCostPerItem() float32 {
 
 // GetCostPerItemOk returns a tuple with the CostPerItem field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OrdersStatsPriceDTO) GetCostPerItemOk() (*float32, bool) {
+func (o *OrdersStatsPriceDTO) GetCostPerItemOk() (*float64, bool) {
 	if o == nil || IsNil(o.CostPerItem) {
 		return nil, false
 	}
@@ -105,15 +105,15 @@ func (o *OrdersStatsPriceDTO) HasCostPerItem() bool {
 	return false
 }
 
-// SetCostPerItem gets a reference to the given float32 and assigns it to the CostPerItem field.
-func (o *OrdersStatsPriceDTO) SetCostPerItem(v float32) {
+// SetCostPerItem gets a reference to the given float64 and assigns it to the CostPerItem field.
+func (o *OrdersStatsPriceDTO) SetCostPerItem(v float64) {
 	o.CostPerItem = &v
 }
 
 // GetTotal returns the Total field value if set, zero value otherwise.
-func (o *OrdersStatsPriceDTO) GetTotal() float32 {
+func (o *OrdersStatsPriceDTO) GetTotal() float64 {
 	if o == nil || IsNil(o.Total) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Total
@@ -121,7 +121,7 @@ func (o *OrdersStatsPriceDTO) GetTotal() float32 {
 
 // GetTotalOk returns a tuple with the Total field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OrdersStatsPriceDTO) GetTotalOk() (*float32, bool) {
+func (o *OrdersStatsPriceDTO) GetTotalOk() (*float64, bool) {
 	if o == nil || IsNil(o.Total) {
 		return nil, false
 	}
@@ -137,8 +137,8 @@ func (o *OrdersStatsPriceDTO) HasTotal() bool {
 	return false
 }
 
-// SetTotal gets a reference to the given float32 and assigns it to the Total field.
-func (o *OrdersStatsPriceDTO) SetTotal(v float32) {
+// SetTotal gets a reference to the given float64 and assigns it to the Total field.
+func (o *OrdersStatsPriceDTO) SetTotal(v float64) {
 	o.Total = &v
 }
 

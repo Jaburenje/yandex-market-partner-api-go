@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Length** | Pointer to **float32** | Длина товара в сантиметрах. | [optional] 
-**Width** | Pointer to **float32** | Ширина товара в сантиметрах. | [optional] 
-**Height** | Pointer to **float32** | Высота товара в сантиметрах. | [optional] 
-**Weight** | Pointer to **float32** | Вес товара в килограммах. | [optional] 
+**Length** | Pointer to **float64** | Длина товара в сантиметрах. | [optional] 
+**Width** | Pointer to **float64** | Ширина товара в сантиметрах. | [optional] 
+**Height** | Pointer to **float64** | Высота товара в сантиметрах. | [optional] 
+**Weight** | Pointer to **float64** | Вес товара в килограммах. | [optional] 
 
 ## Methods
 
@@ -30,20 +30,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetLength
 
-`func (o *GoodsStatsWeightDimensionsDTO) GetLength() float32`
+`func (o *GoodsStatsWeightDimensionsDTO) GetLength() float64`
 
 GetLength returns the Length field if non-nil, zero value otherwise.
 
 ### GetLengthOk
 
-`func (o *GoodsStatsWeightDimensionsDTO) GetLengthOk() (*float32, bool)`
+`func (o *GoodsStatsWeightDimensionsDTO) GetLengthOk() (*float64, bool)`
 
 GetLengthOk returns a tuple with the Length field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLength
 
-`func (o *GoodsStatsWeightDimensionsDTO) SetLength(v float32)`
+`func (o *GoodsStatsWeightDimensionsDTO) SetLength(v float64)`
 
 SetLength sets Length field to given value.
 
@@ -55,20 +55,20 @@ HasLength returns a boolean if a field has been set.
 
 ### GetWidth
 
-`func (o *GoodsStatsWeightDimensionsDTO) GetWidth() float32`
+`func (o *GoodsStatsWeightDimensionsDTO) GetWidth() float64`
 
 GetWidth returns the Width field if non-nil, zero value otherwise.
 
 ### GetWidthOk
 
-`func (o *GoodsStatsWeightDimensionsDTO) GetWidthOk() (*float32, bool)`
+`func (o *GoodsStatsWeightDimensionsDTO) GetWidthOk() (*float64, bool)`
 
 GetWidthOk returns a tuple with the Width field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWidth
 
-`func (o *GoodsStatsWeightDimensionsDTO) SetWidth(v float32)`
+`func (o *GoodsStatsWeightDimensionsDTO) SetWidth(v float64)`
 
 SetWidth sets Width field to given value.
 
@@ -80,20 +80,20 @@ HasWidth returns a boolean if a field has been set.
 
 ### GetHeight
 
-`func (o *GoodsStatsWeightDimensionsDTO) GetHeight() float32`
+`func (o *GoodsStatsWeightDimensionsDTO) GetHeight() float64`
 
 GetHeight returns the Height field if non-nil, zero value otherwise.
 
 ### GetHeightOk
 
-`func (o *GoodsStatsWeightDimensionsDTO) GetHeightOk() (*float32, bool)`
+`func (o *GoodsStatsWeightDimensionsDTO) GetHeightOk() (*float64, bool)`
 
 GetHeightOk returns a tuple with the Height field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetHeight
 
-`func (o *GoodsStatsWeightDimensionsDTO) SetHeight(v float32)`
+`func (o *GoodsStatsWeightDimensionsDTO) SetHeight(v float64)`
 
 SetHeight sets Height field to given value.
 
@@ -105,20 +105,20 @@ HasHeight returns a boolean if a field has been set.
 
 ### GetWeight
 
-`func (o *GoodsStatsWeightDimensionsDTO) GetWeight() float32`
+`func (o *GoodsStatsWeightDimensionsDTO) GetWeight() float64`
 
 GetWeight returns the Weight field if non-nil, zero value otherwise.
 
 ### GetWeightOk
 
-`func (o *GoodsStatsWeightDimensionsDTO) GetWeightOk() (*float32, bool)`
+`func (o *GoodsStatsWeightDimensionsDTO) GetWeightOk() (*float64, bool)`
 
 GetWeightOk returns a tuple with the Weight field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWeight
 
-`func (o *GoodsStatsWeightDimensionsDTO) SetWeight(v float32)`
+`func (o *GoodsStatsWeightDimensionsDTO) SetWeight(v float64)`
 
 SetWeight sets Weight field to given value.
 

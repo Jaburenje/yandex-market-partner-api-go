@@ -21,13 +21,13 @@ var _ MappedNullable = &OfferWeightDimensionsDTO{}
 // OfferWeightDimensionsDTO Габариты упаковки и вес товара.  Если товар занимает несколько коробок, перед измерением размеров сложите их компактно.  ![Схема измерения многоместных грузов](../../_images/reference/boxes-measure.png)
 type OfferWeightDimensionsDTO struct {
 	// Длина упаковки в см.
-	Length float32 `json:"length"`
+	Length float64 `json:"length"`
 	// Ширина упаковки в см.
-	Width float32 `json:"width"`
+	Width float64 `json:"width"`
 	// Высота упаковки в см.
-	Height float32 `json:"height"`
+	Height float64 `json:"height"`
 	// Вес товара в кг с учетом упаковки (брутто).
-	Weight               float32 `json:"weight"`
+	Weight               float64 `json:"weight"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,7 +37,7 @@ type _OfferWeightDimensionsDTO OfferWeightDimensionsDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOfferWeightDimensionsDTO(length float32, width float32, height float32, weight float32) *OfferWeightDimensionsDTO {
+func NewOfferWeightDimensionsDTO(length float64, width float64, height float64, weight float64) *OfferWeightDimensionsDTO {
 	this := OfferWeightDimensionsDTO{}
 	this.Length = length
 	this.Width = width
@@ -55,9 +55,9 @@ func NewOfferWeightDimensionsDTOWithDefaults() *OfferWeightDimensionsDTO {
 }
 
 // GetLength returns the Length field value
-func (o *OfferWeightDimensionsDTO) GetLength() float32 {
+func (o *OfferWeightDimensionsDTO) GetLength() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -66,7 +66,7 @@ func (o *OfferWeightDimensionsDTO) GetLength() float32 {
 
 // GetLengthOk returns a tuple with the Length field value
 // and a boolean to check if the value has been set.
-func (o *OfferWeightDimensionsDTO) GetLengthOk() (*float32, bool) {
+func (o *OfferWeightDimensionsDTO) GetLengthOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -74,14 +74,14 @@ func (o *OfferWeightDimensionsDTO) GetLengthOk() (*float32, bool) {
 }
 
 // SetLength sets field value
-func (o *OfferWeightDimensionsDTO) SetLength(v float32) {
+func (o *OfferWeightDimensionsDTO) SetLength(v float64) {
 	o.Length = v
 }
 
 // GetWidth returns the Width field value
-func (o *OfferWeightDimensionsDTO) GetWidth() float32 {
+func (o *OfferWeightDimensionsDTO) GetWidth() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -90,7 +90,7 @@ func (o *OfferWeightDimensionsDTO) GetWidth() float32 {
 
 // GetWidthOk returns a tuple with the Width field value
 // and a boolean to check if the value has been set.
-func (o *OfferWeightDimensionsDTO) GetWidthOk() (*float32, bool) {
+func (o *OfferWeightDimensionsDTO) GetWidthOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -98,14 +98,14 @@ func (o *OfferWeightDimensionsDTO) GetWidthOk() (*float32, bool) {
 }
 
 // SetWidth sets field value
-func (o *OfferWeightDimensionsDTO) SetWidth(v float32) {
+func (o *OfferWeightDimensionsDTO) SetWidth(v float64) {
 	o.Width = v
 }
 
 // GetHeight returns the Height field value
-func (o *OfferWeightDimensionsDTO) GetHeight() float32 {
+func (o *OfferWeightDimensionsDTO) GetHeight() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -114,7 +114,7 @@ func (o *OfferWeightDimensionsDTO) GetHeight() float32 {
 
 // GetHeightOk returns a tuple with the Height field value
 // and a boolean to check if the value has been set.
-func (o *OfferWeightDimensionsDTO) GetHeightOk() (*float32, bool) {
+func (o *OfferWeightDimensionsDTO) GetHeightOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -122,14 +122,14 @@ func (o *OfferWeightDimensionsDTO) GetHeightOk() (*float32, bool) {
 }
 
 // SetHeight sets field value
-func (o *OfferWeightDimensionsDTO) SetHeight(v float32) {
+func (o *OfferWeightDimensionsDTO) SetHeight(v float64) {
 	o.Height = v
 }
 
 // GetWeight returns the Weight field value
-func (o *OfferWeightDimensionsDTO) GetWeight() float32 {
+func (o *OfferWeightDimensionsDTO) GetWeight() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -138,7 +138,7 @@ func (o *OfferWeightDimensionsDTO) GetWeight() float32 {
 
 // GetWeightOk returns a tuple with the Weight field value
 // and a boolean to check if the value has been set.
-func (o *OfferWeightDimensionsDTO) GetWeightOk() (*float32, bool) {
+func (o *OfferWeightDimensionsDTO) GetWeightOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -146,7 +146,7 @@ func (o *OfferWeightDimensionsDTO) GetWeightOk() (*float32, bool) {
 }
 
 // SetWeight sets field value
-func (o *OfferWeightDimensionsDTO) SetWeight(v float32) {
+func (o *OfferWeightDimensionsDTO) SetWeight(v float64) {
 	o.Weight = v
 }
 

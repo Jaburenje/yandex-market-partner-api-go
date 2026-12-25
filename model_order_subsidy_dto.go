@@ -22,7 +22,7 @@ var _ MappedNullable = &OrderSubsidyDTO{}
 type OrderSubsidyDTO struct {
 	Type OrderSubsidyType `json:"type"`
 	// Сумма субсидии.
-	Amount               float32 `json:"amount"`
+	Amount               float64 `json:"amount"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _OrderSubsidyDTO OrderSubsidyDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrderSubsidyDTO(type_ OrderSubsidyType, amount float32) *OrderSubsidyDTO {
+func NewOrderSubsidyDTO(type_ OrderSubsidyType, amount float64) *OrderSubsidyDTO {
 	this := OrderSubsidyDTO{}
 	this.Type = type_
 	this.Amount = amount
@@ -72,9 +72,9 @@ func (o *OrderSubsidyDTO) SetType(v OrderSubsidyType) {
 }
 
 // GetAmount returns the Amount field value
-func (o *OrderSubsidyDTO) GetAmount() float32 {
+func (o *OrderSubsidyDTO) GetAmount() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -83,7 +83,7 @@ func (o *OrderSubsidyDTO) GetAmount() float32 {
 
 // GetAmountOk returns a tuple with the Amount field value
 // and a boolean to check if the value has been set.
-func (o *OrderSubsidyDTO) GetAmountOk() (*float32, bool) {
+func (o *OrderSubsidyDTO) GetAmountOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -91,7 +91,7 @@ func (o *OrderSubsidyDTO) GetAmountOk() (*float32, bool) {
 }
 
 // SetAmount sets field value
-func (o *OrderSubsidyDTO) SetAmount(v float32) {
+func (o *OrderSubsidyDTO) SetAmount(v float64) {
 	o.Amount = v
 }
 

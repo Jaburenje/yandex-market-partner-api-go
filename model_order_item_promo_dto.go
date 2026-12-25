@@ -22,9 +22,9 @@ var _ MappedNullable = &OrderItemPromoDTO{}
 type OrderItemPromoDTO struct {
 	Type OrderPromoType `json:"type"`
 	// Размер пользовательской скидки в валюте покупателя.
-	Discount *float32 `json:"discount,omitempty"`
+	Discount *float64 `json:"discount,omitempty"`
 	// Вознаграждение продавцу от Маркета за товар, проданный в рамках акции.
-	Subsidy float32 `json:"subsidy"`
+	Subsidy float64 `json:"subsidy"`
 	// Идентификатор акции поставщика.
 	ShopPromoId *string `json:"shopPromoId,omitempty"`
 	// Идентификатор акции в рамках соглашения на оказание услуг по продвижению сервиса между Маркетом и продавцом.
@@ -38,7 +38,7 @@ type _OrderItemPromoDTO OrderItemPromoDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrderItemPromoDTO(type_ OrderPromoType, subsidy float32) *OrderItemPromoDTO {
+func NewOrderItemPromoDTO(type_ OrderPromoType, subsidy float64) *OrderItemPromoDTO {
 	this := OrderItemPromoDTO{}
 	this.Type = type_
 	this.Subsidy = subsidy
@@ -78,9 +78,9 @@ func (o *OrderItemPromoDTO) SetType(v OrderPromoType) {
 }
 
 // GetDiscount returns the Discount field value if set, zero value otherwise.
-func (o *OrderItemPromoDTO) GetDiscount() float32 {
+func (o *OrderItemPromoDTO) GetDiscount() float64 {
 	if o == nil || IsNil(o.Discount) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Discount
@@ -88,7 +88,7 @@ func (o *OrderItemPromoDTO) GetDiscount() float32 {
 
 // GetDiscountOk returns a tuple with the Discount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OrderItemPromoDTO) GetDiscountOk() (*float32, bool) {
+func (o *OrderItemPromoDTO) GetDiscountOk() (*float64, bool) {
 	if o == nil || IsNil(o.Discount) {
 		return nil, false
 	}
@@ -104,15 +104,15 @@ func (o *OrderItemPromoDTO) HasDiscount() bool {
 	return false
 }
 
-// SetDiscount gets a reference to the given float32 and assigns it to the Discount field.
-func (o *OrderItemPromoDTO) SetDiscount(v float32) {
+// SetDiscount gets a reference to the given float64 and assigns it to the Discount field.
+func (o *OrderItemPromoDTO) SetDiscount(v float64) {
 	o.Discount = &v
 }
 
 // GetSubsidy returns the Subsidy field value
-func (o *OrderItemPromoDTO) GetSubsidy() float32 {
+func (o *OrderItemPromoDTO) GetSubsidy() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -121,7 +121,7 @@ func (o *OrderItemPromoDTO) GetSubsidy() float32 {
 
 // GetSubsidyOk returns a tuple with the Subsidy field value
 // and a boolean to check if the value has been set.
-func (o *OrderItemPromoDTO) GetSubsidyOk() (*float32, bool) {
+func (o *OrderItemPromoDTO) GetSubsidyOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -129,7 +129,7 @@ func (o *OrderItemPromoDTO) GetSubsidyOk() (*float32, bool) {
 }
 
 // SetSubsidy sets field value
-func (o *OrderItemPromoDTO) SetSubsidy(v float32) {
+func (o *OrderItemPromoDTO) SetSubsidy(v float64) {
 	o.Subsidy = v
 }
 

@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | [**OrderPromoType**](OrderPromoType.md) |  | 
-**Discount** | Pointer to **float32** | Размер пользовательской скидки в валюте покупателя.  | [optional] 
-**Subsidy** | **float32** | Вознаграждение продавцу от Маркета за товар, проданный в рамках акции.  | 
+**Discount** | Pointer to **float64** | Размер пользовательской скидки в валюте покупателя.  | [optional] 
+**Subsidy** | **float64** | Вознаграждение продавцу от Маркета за товар, проданный в рамках акции.  | 
 **ShopPromoId** | Pointer to **string** | Идентификатор акции поставщика.  | [optional] 
 **MarketPromoId** | Pointer to **string** | Идентификатор акции в рамках соглашения на оказание услуг по продвижению сервиса между Маркетом и продавцом.  | [optional] 
 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewOrderItemPromoDTO
 
-`func NewOrderItemPromoDTO(type_ OrderPromoType, subsidy float32, ) *OrderItemPromoDTO`
+`func NewOrderItemPromoDTO(type_ OrderPromoType, subsidy float64, ) *OrderItemPromoDTO`
 
 NewOrderItemPromoDTO instantiates a new OrderItemPromoDTO object
 This constructor will assign default values to properties that have it defined,
@@ -51,20 +51,20 @@ SetType sets Type field to given value.
 
 ### GetDiscount
 
-`func (o *OrderItemPromoDTO) GetDiscount() float32`
+`func (o *OrderItemPromoDTO) GetDiscount() float64`
 
 GetDiscount returns the Discount field if non-nil, zero value otherwise.
 
 ### GetDiscountOk
 
-`func (o *OrderItemPromoDTO) GetDiscountOk() (*float32, bool)`
+`func (o *OrderItemPromoDTO) GetDiscountOk() (*float64, bool)`
 
 GetDiscountOk returns a tuple with the Discount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDiscount
 
-`func (o *OrderItemPromoDTO) SetDiscount(v float32)`
+`func (o *OrderItemPromoDTO) SetDiscount(v float64)`
 
 SetDiscount sets Discount field to given value.
 
@@ -76,20 +76,20 @@ HasDiscount returns a boolean if a field has been set.
 
 ### GetSubsidy
 
-`func (o *OrderItemPromoDTO) GetSubsidy() float32`
+`func (o *OrderItemPromoDTO) GetSubsidy() float64`
 
 GetSubsidy returns the Subsidy field if non-nil, zero value otherwise.
 
 ### GetSubsidyOk
 
-`func (o *OrderItemPromoDTO) GetSubsidyOk() (*float32, bool)`
+`func (o *OrderItemPromoDTO) GetSubsidyOk() (*float64, bool)`
 
 GetSubsidyOk returns a tuple with the Subsidy field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSubsidy
 
-`func (o *OrderItemPromoDTO) SetSubsidy(v float32)`
+`func (o *OrderItemPromoDTO) SetSubsidy(v float64)`
 
 SetSubsidy sets Subsidy field to given value.
 

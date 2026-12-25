@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | Pointer to [**OrdersStatsPriceType**](OrdersStatsPriceType.md) |  | [optional] 
-**CostPerItem** | Pointer to **float32** | Цена или скидка на единицу товара в заказе.  Точность — два знака после запятой.  Включает НДС.  | [optional] 
-**Total** | Pointer to **float32** | Суммарная цена или скидка на все единицы товара в заказе.  Точность — два знака после запятой.  Включает НДС.  | [optional] 
+**CostPerItem** | Pointer to **float64** | Цена или скидка на единицу товара в заказе.  Точность — два знака после запятой.  Включает НДС.  | [optional] 
+**Total** | Pointer to **float64** | Суммарная цена или скидка на все единицы товара в заказе.  Точность — два знака после запятой.  Включает НДС.  | [optional] 
 
 ## Methods
 
@@ -54,20 +54,20 @@ HasType returns a boolean if a field has been set.
 
 ### GetCostPerItem
 
-`func (o *OrdersStatsPriceDTO) GetCostPerItem() float32`
+`func (o *OrdersStatsPriceDTO) GetCostPerItem() float64`
 
 GetCostPerItem returns the CostPerItem field if non-nil, zero value otherwise.
 
 ### GetCostPerItemOk
 
-`func (o *OrdersStatsPriceDTO) GetCostPerItemOk() (*float32, bool)`
+`func (o *OrdersStatsPriceDTO) GetCostPerItemOk() (*float64, bool)`
 
 GetCostPerItemOk returns a tuple with the CostPerItem field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCostPerItem
 
-`func (o *OrdersStatsPriceDTO) SetCostPerItem(v float32)`
+`func (o *OrdersStatsPriceDTO) SetCostPerItem(v float64)`
 
 SetCostPerItem sets CostPerItem field to given value.
 
@@ -79,20 +79,20 @@ HasCostPerItem returns a boolean if a field has been set.
 
 ### GetTotal
 
-`func (o *OrdersStatsPriceDTO) GetTotal() float32`
+`func (o *OrdersStatsPriceDTO) GetTotal() float64`
 
 GetTotal returns the Total field if non-nil, zero value otherwise.
 
 ### GetTotalOk
 
-`func (o *OrdersStatsPriceDTO) GetTotalOk() (*float32, bool)`
+`func (o *OrdersStatsPriceDTO) GetTotalOk() (*float64, bool)`
 
 GetTotalOk returns a tuple with the Total field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotal
 
-`func (o *OrdersStatsPriceDTO) SetTotal(v float32)`
+`func (o *OrdersStatsPriceDTO) SetTotal(v float64)`
 
 SetTotal sets Total field to given value.
 

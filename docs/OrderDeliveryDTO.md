@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | {% note warning \&quot;Параметр устарел и будет отключен 05.10.2026.\&quot; %}     {% endnote %}  Идентификатор доставки, присвоенный магазином.  Указывается, только если магазин передал данный идентификатор в ответе на запрос методом &#x60;POST cart&#x60;.  | [optional] 
 **Type** | [**OrderDeliveryType**](OrderDeliveryType.md) |  | 
 **ServiceName** | **string** | Название службы доставки. | 
-**Price** | Pointer to **float32** | {% note warning \&quot;Параметр устарел и будет отключен 05.10.2026.\&quot; %}  Стоимость доставки смотрите в параметре &#x60;deliveryTotal&#x60;.  {% endnote %}  Стоимость доставки в валюте заказа.  | [optional] 
+**Price** | Pointer to **float64** | {% note warning \&quot;Параметр устарел и будет отключен 05.10.2026.\&quot; %}  Стоимость доставки смотрите в параметре &#x60;deliveryTotal&#x60;.  {% endnote %}  Стоимость доставки в валюте заказа.  | [optional] 
 **DeliveryPartnerType** | [**OrderDeliveryPartnerType**](OrderDeliveryPartnerType.md) |  | 
 **Courier** | Pointer to [**OrderCourierDTO**](OrderCourierDTO.md) |  | [optional] 
 **Dates** | Pointer to [**OrderDeliveryDatesDTO**](OrderDeliveryDatesDTO.md) |  | [optional] 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **Vat** | Pointer to [**OrderVatType**](OrderVatType.md) |  | [optional] 
 **DeliveryServiceId** | **int64** | Идентификатор службы доставки. | 
 **LiftType** | Pointer to [**OrderLiftType**](OrderLiftType.md) |  | [optional] 
-**LiftPrice** | Pointer to **float32** | Стоимость подъема на этаж. | [optional] 
+**LiftPrice** | Pointer to **float64** | Стоимость подъема на этаж. | [optional] 
 **OutletCode** | Pointer to **string** | Идентификатор пункта выдачи, присвоенный магазином. | [optional] 
 **OutletStorageLimitDate** | Pointer to **string** | Формат даты: &#x60;ДД-ММ-ГГГГ&#x60;.  | [optional] 
 **DispatchType** | Pointer to [**OrderDeliveryDispatchType**](OrderDeliveryDispatchType.md) |  | [optional] 
@@ -113,20 +113,20 @@ SetServiceName sets ServiceName field to given value.
 
 ### GetPrice
 
-`func (o *OrderDeliveryDTO) GetPrice() float32`
+`func (o *OrderDeliveryDTO) GetPrice() float64`
 
 GetPrice returns the Price field if non-nil, zero value otherwise.
 
 ### GetPriceOk
 
-`func (o *OrderDeliveryDTO) GetPriceOk() (*float32, bool)`
+`func (o *OrderDeliveryDTO) GetPriceOk() (*float64, bool)`
 
 GetPriceOk returns a tuple with the Price field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrice
 
-`func (o *OrderDeliveryDTO) SetPrice(v float32)`
+`func (o *OrderDeliveryDTO) SetPrice(v float64)`
 
 SetPrice sets Price field to given value.
 
@@ -328,20 +328,20 @@ HasLiftType returns a boolean if a field has been set.
 
 ### GetLiftPrice
 
-`func (o *OrderDeliveryDTO) GetLiftPrice() float32`
+`func (o *OrderDeliveryDTO) GetLiftPrice() float64`
 
 GetLiftPrice returns the LiftPrice field if non-nil, zero value otherwise.
 
 ### GetLiftPriceOk
 
-`func (o *OrderDeliveryDTO) GetLiftPriceOk() (*float32, bool)`
+`func (o *OrderDeliveryDTO) GetLiftPriceOk() (*float64, bool)`
 
 GetLiftPriceOk returns a tuple with the LiftPrice field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLiftPrice
 
-`func (o *OrderDeliveryDTO) SetLiftPrice(v float32)`
+`func (o *OrderDeliveryDTO) SetLiftPrice(v float64)`
 
 SetLiftPrice sets LiftPrice field to given value.
 

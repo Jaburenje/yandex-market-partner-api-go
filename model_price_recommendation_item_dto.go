@@ -23,7 +23,7 @@ type PriceRecommendationItemDTO struct {
 	// Идентификатор кампании (магазина) — технический идентификатор, который представляет ваш магазин в системе Яндекс Маркета при работе через API. Он однозначно связывается с вашим магазином, но предназначен только для автоматизированного взаимодействия.  Его можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете. Нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:  * блок **Идентификатор кампании**; * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не путайте его с: - идентификатором магазина, который отображается в личном кабинете продавца; - рекламными кампаниями.
 	CampaignId int64 `json:"campaignId"`
 	// Рекомендованная цена товара. Чтобы продвижение хорошо работало, цена товара должна быть не выше этого значения. [Подробно о рекомендованных ценах](https://yandex.ru/support/marketplace/marketing/campaigns.html#prices)
-	Price                float32 `json:"price"`
+	Price                float64 `json:"price"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,7 +33,7 @@ type _PriceRecommendationItemDTO PriceRecommendationItemDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPriceRecommendationItemDTO(campaignId int64, price float32) *PriceRecommendationItemDTO {
+func NewPriceRecommendationItemDTO(campaignId int64, price float64) *PriceRecommendationItemDTO {
 	this := PriceRecommendationItemDTO{}
 	this.CampaignId = campaignId
 	this.Price = price
@@ -73,9 +73,9 @@ func (o *PriceRecommendationItemDTO) SetCampaignId(v int64) {
 }
 
 // GetPrice returns the Price field value
-func (o *PriceRecommendationItemDTO) GetPrice() float32 {
+func (o *PriceRecommendationItemDTO) GetPrice() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *PriceRecommendationItemDTO) GetPrice() float32 {
 
 // GetPriceOk returns a tuple with the Price field value
 // and a boolean to check if the value has been set.
-func (o *PriceRecommendationItemDTO) GetPriceOk() (*float32, bool) {
+func (o *PriceRecommendationItemDTO) GetPriceOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *PriceRecommendationItemDTO) GetPriceOk() (*float32, bool) {
 }
 
 // SetPrice sets field value
-func (o *PriceRecommendationItemDTO) SetPrice(v float32) {
+func (o *PriceRecommendationItemDTO) SetPrice(v float64) {
 	o.Price = v
 }
 

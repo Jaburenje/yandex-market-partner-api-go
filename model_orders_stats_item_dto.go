@@ -41,9 +41,9 @@ type OrdersStatsItemDTO struct {
 	// Списанная ставка ближайшего конкурента.  Указывается в процентах от стоимости товара и умножается на 100. Например, ставка 5% обозначается как 500.
 	BidFee *int32 `json:"bidFee,omitempty"`
 	// Порог для скидок с Маркетом на момент оформления заказа. [Что это такое?](https://yandex.ru/support/marketplace/marketing/smart-pricing.html#sponsored-discounts)  Точность — два знака после запятой.
-	CofinanceThreshold *float32 `json:"cofinanceThreshold,omitempty"`
+	CofinanceThreshold *float64 `json:"cofinanceThreshold,omitempty"`
 	// Скидка с Маркетом. [Что это такое?](https://yandex.ru/support/marketplace/marketing/smart-pricing.html#sponsored-discounts)  Точность — два знака после запятой.
-	CofinanceValue       *float32 `json:"cofinanceValue,omitempty"`
+	CofinanceValue       *float64 `json:"cofinanceValue,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -454,9 +454,9 @@ func (o *OrdersStatsItemDTO) SetBidFee(v int32) {
 }
 
 // GetCofinanceThreshold returns the CofinanceThreshold field value if set, zero value otherwise.
-func (o *OrdersStatsItemDTO) GetCofinanceThreshold() float32 {
+func (o *OrdersStatsItemDTO) GetCofinanceThreshold() float64 {
 	if o == nil || IsNil(o.CofinanceThreshold) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CofinanceThreshold
@@ -464,7 +464,7 @@ func (o *OrdersStatsItemDTO) GetCofinanceThreshold() float32 {
 
 // GetCofinanceThresholdOk returns a tuple with the CofinanceThreshold field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OrdersStatsItemDTO) GetCofinanceThresholdOk() (*float32, bool) {
+func (o *OrdersStatsItemDTO) GetCofinanceThresholdOk() (*float64, bool) {
 	if o == nil || IsNil(o.CofinanceThreshold) {
 		return nil, false
 	}
@@ -480,15 +480,15 @@ func (o *OrdersStatsItemDTO) HasCofinanceThreshold() bool {
 	return false
 }
 
-// SetCofinanceThreshold gets a reference to the given float32 and assigns it to the CofinanceThreshold field.
-func (o *OrdersStatsItemDTO) SetCofinanceThreshold(v float32) {
+// SetCofinanceThreshold gets a reference to the given float64 and assigns it to the CofinanceThreshold field.
+func (o *OrdersStatsItemDTO) SetCofinanceThreshold(v float64) {
 	o.CofinanceThreshold = &v
 }
 
 // GetCofinanceValue returns the CofinanceValue field value if set, zero value otherwise.
-func (o *OrdersStatsItemDTO) GetCofinanceValue() float32 {
+func (o *OrdersStatsItemDTO) GetCofinanceValue() float64 {
 	if o == nil || IsNil(o.CofinanceValue) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CofinanceValue
@@ -496,7 +496,7 @@ func (o *OrdersStatsItemDTO) GetCofinanceValue() float32 {
 
 // GetCofinanceValueOk returns a tuple with the CofinanceValue field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OrdersStatsItemDTO) GetCofinanceValueOk() (*float32, bool) {
+func (o *OrdersStatsItemDTO) GetCofinanceValueOk() (*float64, bool) {
 	if o == nil || IsNil(o.CofinanceValue) {
 		return nil, false
 	}
@@ -512,8 +512,8 @@ func (o *OrdersStatsItemDTO) HasCofinanceValue() bool {
 	return false
 }
 
-// SetCofinanceValue gets a reference to the given float32 and assigns it to the CofinanceValue field.
-func (o *OrdersStatsItemDTO) SetCofinanceValue(v float32) {
+// SetCofinanceValue gets a reference to the given float64 and assigns it to the CofinanceValue field.
+func (o *OrdersStatsItemDTO) SetCofinanceValue(v float64) {
 	o.CofinanceValue = &v
 }
 

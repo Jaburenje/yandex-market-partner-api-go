@@ -27,14 +27,14 @@ type OrderItemDTO struct {
 	// Название товара.
 	OfferName string `json:"offerName"`
 	// Цена товара в валюте заказа без учета вознаграждения продавцу за скидки по промокодам, купонам и акциям (параметр `subsidies`).  Включает НДС.
-	Price float32 `json:"price"`
+	Price float64 `json:"price"`
 	// Цена товара в валюте покупателя. В цене уже учтены скидки по:  * акциям; * купонам; * промокодам.
-	BuyerPrice float32 `json:"buyerPrice"`
+	BuyerPrice float64 `json:"buyerPrice"`
 	// Стоимость товара в валюте покупателя до применения скидок по:  * акциям; * купонам; * промокодам.  Это зачеркнутая цена, которая отображается покупателю на карточке товара до применения скидок.
-	BuyerPriceBeforeDiscount float32 `json:"buyerPriceBeforeDiscount"`
+	BuyerPriceBeforeDiscount float64 `json:"buyerPriceBeforeDiscount"`
 	// {% note warning \"Параметр устарел и будет отключен 05.10.2026.\" %}     {% endnote %}  Стоимость товара в валюте магазина до применения скидок.
 	// Deprecated
-	PriceBeforeDiscount *float32 `json:"priceBeforeDiscount,omitempty"`
+	PriceBeforeDiscount *float64 `json:"priceBeforeDiscount,omitempty"`
 	// Количество единиц товара.
 	Count int32         `json:"count"`
 	Vat   *OrderVatType `json:"vat,omitempty"`
@@ -42,7 +42,7 @@ type OrderItemDTO struct {
 	ShopSku *string `json:"shopSku,omitempty" validate:"regexp=^(?=.*\\S.*)[^\\x00-\\x08\\x0A-\\x1f\\x7f]{1\\,255}$"`
 	// {% note warning \"Параметр устарел и будет отключен 05.10.2026.\" %}  Вместо него используйте `subsidies`.  {% endnote %}  Общее вознаграждение продавцу за DBS-доставку и все скидки на товар:  * по промокодам; * по купонам; * по баллам Плюса; * по акциям.
 	// Deprecated
-	Subsidy *float32 `json:"subsidy,omitempty"`
+	Subsidy *float64 `json:"subsidy,omitempty"`
 	// **Только для моделей FBY и LaaS**  Идентификатор склада, на который сформирован заказ.
 	PartnerWarehouseId *string `json:"partnerWarehouseId,omitempty"`
 	// Информация о вознаграждении продавцу за скидки на товар по промокодам, купонам и акциям.
@@ -67,7 +67,7 @@ type _OrderItemDTO OrderItemDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrderItemDTO(id int64, offerId string, offerName string, price float32, buyerPrice float32, buyerPriceBeforeDiscount float32, count int32) *OrderItemDTO {
+func NewOrderItemDTO(id int64, offerId string, offerName string, price float64, buyerPrice float64, buyerPriceBeforeDiscount float64, count int32) *OrderItemDTO {
 	this := OrderItemDTO{}
 	this.Id = id
 	this.OfferId = offerId
@@ -160,9 +160,9 @@ func (o *OrderItemDTO) SetOfferName(v string) {
 }
 
 // GetPrice returns the Price field value
-func (o *OrderItemDTO) GetPrice() float32 {
+func (o *OrderItemDTO) GetPrice() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -171,7 +171,7 @@ func (o *OrderItemDTO) GetPrice() float32 {
 
 // GetPriceOk returns a tuple with the Price field value
 // and a boolean to check if the value has been set.
-func (o *OrderItemDTO) GetPriceOk() (*float32, bool) {
+func (o *OrderItemDTO) GetPriceOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -179,14 +179,14 @@ func (o *OrderItemDTO) GetPriceOk() (*float32, bool) {
 }
 
 // SetPrice sets field value
-func (o *OrderItemDTO) SetPrice(v float32) {
+func (o *OrderItemDTO) SetPrice(v float64) {
 	o.Price = v
 }
 
 // GetBuyerPrice returns the BuyerPrice field value
-func (o *OrderItemDTO) GetBuyerPrice() float32 {
+func (o *OrderItemDTO) GetBuyerPrice() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -195,7 +195,7 @@ func (o *OrderItemDTO) GetBuyerPrice() float32 {
 
 // GetBuyerPriceOk returns a tuple with the BuyerPrice field value
 // and a boolean to check if the value has been set.
-func (o *OrderItemDTO) GetBuyerPriceOk() (*float32, bool) {
+func (o *OrderItemDTO) GetBuyerPriceOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -203,14 +203,14 @@ func (o *OrderItemDTO) GetBuyerPriceOk() (*float32, bool) {
 }
 
 // SetBuyerPrice sets field value
-func (o *OrderItemDTO) SetBuyerPrice(v float32) {
+func (o *OrderItemDTO) SetBuyerPrice(v float64) {
 	o.BuyerPrice = v
 }
 
 // GetBuyerPriceBeforeDiscount returns the BuyerPriceBeforeDiscount field value
-func (o *OrderItemDTO) GetBuyerPriceBeforeDiscount() float32 {
+func (o *OrderItemDTO) GetBuyerPriceBeforeDiscount() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -219,7 +219,7 @@ func (o *OrderItemDTO) GetBuyerPriceBeforeDiscount() float32 {
 
 // GetBuyerPriceBeforeDiscountOk returns a tuple with the BuyerPriceBeforeDiscount field value
 // and a boolean to check if the value has been set.
-func (o *OrderItemDTO) GetBuyerPriceBeforeDiscountOk() (*float32, bool) {
+func (o *OrderItemDTO) GetBuyerPriceBeforeDiscountOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -227,15 +227,15 @@ func (o *OrderItemDTO) GetBuyerPriceBeforeDiscountOk() (*float32, bool) {
 }
 
 // SetBuyerPriceBeforeDiscount sets field value
-func (o *OrderItemDTO) SetBuyerPriceBeforeDiscount(v float32) {
+func (o *OrderItemDTO) SetBuyerPriceBeforeDiscount(v float64) {
 	o.BuyerPriceBeforeDiscount = v
 }
 
 // GetPriceBeforeDiscount returns the PriceBeforeDiscount field value if set, zero value otherwise.
 // Deprecated
-func (o *OrderItemDTO) GetPriceBeforeDiscount() float32 {
+func (o *OrderItemDTO) GetPriceBeforeDiscount() float64 {
 	if o == nil || IsNil(o.PriceBeforeDiscount) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.PriceBeforeDiscount
@@ -244,7 +244,7 @@ func (o *OrderItemDTO) GetPriceBeforeDiscount() float32 {
 // GetPriceBeforeDiscountOk returns a tuple with the PriceBeforeDiscount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // Deprecated
-func (o *OrderItemDTO) GetPriceBeforeDiscountOk() (*float32, bool) {
+func (o *OrderItemDTO) GetPriceBeforeDiscountOk() (*float64, bool) {
 	if o == nil || IsNil(o.PriceBeforeDiscount) {
 		return nil, false
 	}
@@ -260,9 +260,9 @@ func (o *OrderItemDTO) HasPriceBeforeDiscount() bool {
 	return false
 }
 
-// SetPriceBeforeDiscount gets a reference to the given float32 and assigns it to the PriceBeforeDiscount field.
+// SetPriceBeforeDiscount gets a reference to the given float64 and assigns it to the PriceBeforeDiscount field.
 // Deprecated
-func (o *OrderItemDTO) SetPriceBeforeDiscount(v float32) {
+func (o *OrderItemDTO) SetPriceBeforeDiscount(v float64) {
 	o.PriceBeforeDiscount = &v
 }
 
@@ -356,9 +356,9 @@ func (o *OrderItemDTO) SetShopSku(v string) {
 
 // GetSubsidy returns the Subsidy field value if set, zero value otherwise.
 // Deprecated
-func (o *OrderItemDTO) GetSubsidy() float32 {
+func (o *OrderItemDTO) GetSubsidy() float64 {
 	if o == nil || IsNil(o.Subsidy) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Subsidy
@@ -367,7 +367,7 @@ func (o *OrderItemDTO) GetSubsidy() float32 {
 // GetSubsidyOk returns a tuple with the Subsidy field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // Deprecated
-func (o *OrderItemDTO) GetSubsidyOk() (*float32, bool) {
+func (o *OrderItemDTO) GetSubsidyOk() (*float64, bool) {
 	if o == nil || IsNil(o.Subsidy) {
 		return nil, false
 	}
@@ -383,9 +383,9 @@ func (o *OrderItemDTO) HasSubsidy() bool {
 	return false
 }
 
-// SetSubsidy gets a reference to the given float32 and assigns it to the Subsidy field.
+// SetSubsidy gets a reference to the given float64 and assigns it to the Subsidy field.
 // Deprecated
-func (o *OrderItemDTO) SetSubsidy(v float32) {
+func (o *OrderItemDTO) SetSubsidy(v float64) {
 	o.Subsidy = &v
 }
 

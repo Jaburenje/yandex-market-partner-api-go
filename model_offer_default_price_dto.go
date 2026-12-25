@@ -21,14 +21,14 @@ var _ MappedNullable = &OfferDefaultPriceDTO{}
 // OfferDefaultPriceDTO Цена с указанием валюты, скидки и времени последнего обновления, а также минимальная цена для попадания в акцию «Бестселлеры Маркета».
 type OfferDefaultPriceDTO struct {
 	// Минимальная цена товара для попадания в акцию «Бестселлеры Маркета». Подробнее об этом способе участия читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/ru/marketing/promos/market/bestsellers#minimum).  Чтобы установить минимум, передайте `price.minimumForBestseller` вместе с общей ценой товара методом [POST v3/businesses/{businessId}/offer-prices/update](../../reference/prices/updateOfferPrices.md).
-	MinimumForBestseller *float32 `json:"minimumForBestseller,omitempty"`
+	MinimumForBestseller *float64 `json:"minimumForBestseller,omitempty"`
 	// Признак того, что товар не попадает в акцию «Бестселлеры Маркета». Подробнее об акции читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/marketing/promos/market/bestsellers).  Если значение `true`, в ответе этого метода поле `minimumForBestseller` отсутствует, даже если вы передали минимальную цену для товара.
 	ExcludedFromBestsellers *bool `json:"excludedFromBestsellers,omitempty"`
 	// Цена товара.
-	Value      *float32      `json:"value,omitempty"`
+	Value      *float64      `json:"value,omitempty"`
 	CurrencyId *CurrencyType `json:"currencyId,omitempty"`
 	// Зачеркнутая цена.  Число должно быть целым. Вы можете указать цену со скидкой от 5 до 99%.  Передавайте этот параметр при каждом обновлении цены, если предоставляете скидку на товар.
-	DiscountBase *float32 `json:"discountBase,omitempty"`
+	DiscountBase *float64 `json:"discountBase,omitempty"`
 	// Время последнего обновления.
 	UpdatedAt            *time.Time `json:"updatedAt,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -54,9 +54,9 @@ func NewOfferDefaultPriceDTOWithDefaults() *OfferDefaultPriceDTO {
 }
 
 // GetMinimumForBestseller returns the MinimumForBestseller field value if set, zero value otherwise.
-func (o *OfferDefaultPriceDTO) GetMinimumForBestseller() float32 {
+func (o *OfferDefaultPriceDTO) GetMinimumForBestseller() float64 {
 	if o == nil || IsNil(o.MinimumForBestseller) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.MinimumForBestseller
@@ -64,7 +64,7 @@ func (o *OfferDefaultPriceDTO) GetMinimumForBestseller() float32 {
 
 // GetMinimumForBestsellerOk returns a tuple with the MinimumForBestseller field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OfferDefaultPriceDTO) GetMinimumForBestsellerOk() (*float32, bool) {
+func (o *OfferDefaultPriceDTO) GetMinimumForBestsellerOk() (*float64, bool) {
 	if o == nil || IsNil(o.MinimumForBestseller) {
 		return nil, false
 	}
@@ -80,8 +80,8 @@ func (o *OfferDefaultPriceDTO) HasMinimumForBestseller() bool {
 	return false
 }
 
-// SetMinimumForBestseller gets a reference to the given float32 and assigns it to the MinimumForBestseller field.
-func (o *OfferDefaultPriceDTO) SetMinimumForBestseller(v float32) {
+// SetMinimumForBestseller gets a reference to the given float64 and assigns it to the MinimumForBestseller field.
+func (o *OfferDefaultPriceDTO) SetMinimumForBestseller(v float64) {
 	o.MinimumForBestseller = &v
 }
 
@@ -118,9 +118,9 @@ func (o *OfferDefaultPriceDTO) SetExcludedFromBestsellers(v bool) {
 }
 
 // GetValue returns the Value field value if set, zero value otherwise.
-func (o *OfferDefaultPriceDTO) GetValue() float32 {
+func (o *OfferDefaultPriceDTO) GetValue() float64 {
 	if o == nil || IsNil(o.Value) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Value
@@ -128,7 +128,7 @@ func (o *OfferDefaultPriceDTO) GetValue() float32 {
 
 // GetValueOk returns a tuple with the Value field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OfferDefaultPriceDTO) GetValueOk() (*float32, bool) {
+func (o *OfferDefaultPriceDTO) GetValueOk() (*float64, bool) {
 	if o == nil || IsNil(o.Value) {
 		return nil, false
 	}
@@ -144,8 +144,8 @@ func (o *OfferDefaultPriceDTO) HasValue() bool {
 	return false
 }
 
-// SetValue gets a reference to the given float32 and assigns it to the Value field.
-func (o *OfferDefaultPriceDTO) SetValue(v float32) {
+// SetValue gets a reference to the given float64 and assigns it to the Value field.
+func (o *OfferDefaultPriceDTO) SetValue(v float64) {
 	o.Value = &v
 }
 
@@ -182,9 +182,9 @@ func (o *OfferDefaultPriceDTO) SetCurrencyId(v CurrencyType) {
 }
 
 // GetDiscountBase returns the DiscountBase field value if set, zero value otherwise.
-func (o *OfferDefaultPriceDTO) GetDiscountBase() float32 {
+func (o *OfferDefaultPriceDTO) GetDiscountBase() float64 {
 	if o == nil || IsNil(o.DiscountBase) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.DiscountBase
@@ -192,7 +192,7 @@ func (o *OfferDefaultPriceDTO) GetDiscountBase() float32 {
 
 // GetDiscountBaseOk returns a tuple with the DiscountBase field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OfferDefaultPriceDTO) GetDiscountBaseOk() (*float32, bool) {
+func (o *OfferDefaultPriceDTO) GetDiscountBaseOk() (*float64, bool) {
 	if o == nil || IsNil(o.DiscountBase) {
 		return nil, false
 	}
@@ -208,8 +208,8 @@ func (o *OfferDefaultPriceDTO) HasDiscountBase() bool {
 	return false
 }
 
-// SetDiscountBase gets a reference to the given float32 and assigns it to the DiscountBase field.
-func (o *OfferDefaultPriceDTO) SetDiscountBase(v float32) {
+// SetDiscountBase gets a reference to the given float64 and assigns it to the DiscountBase field.
+func (o *OfferDefaultPriceDTO) SetDiscountBase(v float64) {
 	o.DiscountBase = &v
 }
 

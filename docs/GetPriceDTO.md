@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | **float32** | Цена товара. | 
+**Value** | **float64** | Цена товара. | 
 **CurrencyId** | [**CurrencyType**](CurrencyType.md) |  | 
 **UpdatedAt** | **time.Time** | Время последнего обновления. | 
 
@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewGetPriceDTO
 
-`func NewGetPriceDTO(value float32, currencyId CurrencyType, updatedAt time.Time, ) *GetPriceDTO`
+`func NewGetPriceDTO(value float64, currencyId CurrencyType, updatedAt time.Time, ) *GetPriceDTO`
 
 NewGetPriceDTO instantiates a new GetPriceDTO object
 This constructor will assign default values to properties that have it defined,
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetValue
 
-`func (o *GetPriceDTO) GetValue() float32`
+`func (o *GetPriceDTO) GetValue() float64`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *GetPriceDTO) GetValueOk() (*float32, bool)`
+`func (o *GetPriceDTO) GetValueOk() (*float64, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *GetPriceDTO) SetValue(v float32)`
+`func (o *GetPriceDTO) SetValue(v float64)`
 
 SetValue sets Value field to given value.
 

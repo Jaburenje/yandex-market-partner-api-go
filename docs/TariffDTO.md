@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | [**TariffType**](TariffType.md) |  | 
-**Amount** | **float32** | Значение тарифа. | 
+**Amount** | **float64** | Значение тарифа. | 
 **Currency** | [**CurrencyType**](CurrencyType.md) |  | 
 **Parameters** | [**[]TariffParameterDTO**](TariffParameterDTO.md) | Параметры расчета тарифа. | 
 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewTariffDTO
 
-`func NewTariffDTO(type_ TariffType, amount float32, currency CurrencyType, parameters []TariffParameterDTO, ) *TariffDTO`
+`func NewTariffDTO(type_ TariffType, amount float64, currency CurrencyType, parameters []TariffParameterDTO, ) *TariffDTO`
 
 NewTariffDTO instantiates a new TariffDTO object
 This constructor will assign default values to properties that have it defined,
@@ -50,20 +50,20 @@ SetType sets Type field to given value.
 
 ### GetAmount
 
-`func (o *TariffDTO) GetAmount() float32`
+`func (o *TariffDTO) GetAmount() float64`
 
 GetAmount returns the Amount field if non-nil, zero value otherwise.
 
 ### GetAmountOk
 
-`func (o *TariffDTO) GetAmountOk() (*float32, bool)`
+`func (o *TariffDTO) GetAmountOk() (*float64, bool)`
 
 GetAmountOk returns a tuple with the Amount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAmount
 
-`func (o *TariffDTO) SetAmount(v float32)`
+`func (o *TariffDTO) SetAmount(v float64)`
 
 SetAmount sets Amount field to given value.
 

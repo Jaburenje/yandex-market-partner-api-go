@@ -23,15 +23,15 @@ type CalculateTariffsOfferDTO struct {
 	// Идентификатор категории товара на Маркете.  Для расчета стоимости услуг необходимо указать идентификатор [листовой категории](*list-category) товара.  Чтобы узнать идентификатор категории, к которой относится товар, воспользуйтесь запросом [POST v2/categories/tree](../../reference/categories/getCategoriesTree.md).
 	CategoryId int64 `json:"categoryId"`
 	// Цена товара в валюте расчета.
-	Price float32 `json:"price"`
+	Price float64 `json:"price"`
 	// Длина товара в сантиметрах.
-	Length float32 `json:"length"`
+	Length float64 `json:"length"`
 	// Ширина товара в сантиметрах.
-	Width float32 `json:"width"`
+	Width float64 `json:"width"`
 	// Высота товара в сантиметрах.
-	Height float32 `json:"height"`
+	Height float64 `json:"height"`
 	// Вес товара в килограммах.
-	Weight float32 `json:"weight"`
+	Weight float64 `json:"weight"`
 	// Квант продажи — количество единиц товара в одном товарном предложении.
 	Quantity             *int32 `json:"quantity,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -43,7 +43,7 @@ type _CalculateTariffsOfferDTO CalculateTariffsOfferDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCalculateTariffsOfferDTO(categoryId int64, price float32, length float32, width float32, height float32, weight float32) *CalculateTariffsOfferDTO {
+func NewCalculateTariffsOfferDTO(categoryId int64, price float64, length float64, width float64, height float64, weight float64) *CalculateTariffsOfferDTO {
 	this := CalculateTariffsOfferDTO{}
 	this.CategoryId = categoryId
 	this.Price = price
@@ -91,9 +91,9 @@ func (o *CalculateTariffsOfferDTO) SetCategoryId(v int64) {
 }
 
 // GetPrice returns the Price field value
-func (o *CalculateTariffsOfferDTO) GetPrice() float32 {
+func (o *CalculateTariffsOfferDTO) GetPrice() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -102,7 +102,7 @@ func (o *CalculateTariffsOfferDTO) GetPrice() float32 {
 
 // GetPriceOk returns a tuple with the Price field value
 // and a boolean to check if the value has been set.
-func (o *CalculateTariffsOfferDTO) GetPriceOk() (*float32, bool) {
+func (o *CalculateTariffsOfferDTO) GetPriceOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -110,14 +110,14 @@ func (o *CalculateTariffsOfferDTO) GetPriceOk() (*float32, bool) {
 }
 
 // SetPrice sets field value
-func (o *CalculateTariffsOfferDTO) SetPrice(v float32) {
+func (o *CalculateTariffsOfferDTO) SetPrice(v float64) {
 	o.Price = v
 }
 
 // GetLength returns the Length field value
-func (o *CalculateTariffsOfferDTO) GetLength() float32 {
+func (o *CalculateTariffsOfferDTO) GetLength() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -126,7 +126,7 @@ func (o *CalculateTariffsOfferDTO) GetLength() float32 {
 
 // GetLengthOk returns a tuple with the Length field value
 // and a boolean to check if the value has been set.
-func (o *CalculateTariffsOfferDTO) GetLengthOk() (*float32, bool) {
+func (o *CalculateTariffsOfferDTO) GetLengthOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -134,14 +134,14 @@ func (o *CalculateTariffsOfferDTO) GetLengthOk() (*float32, bool) {
 }
 
 // SetLength sets field value
-func (o *CalculateTariffsOfferDTO) SetLength(v float32) {
+func (o *CalculateTariffsOfferDTO) SetLength(v float64) {
 	o.Length = v
 }
 
 // GetWidth returns the Width field value
-func (o *CalculateTariffsOfferDTO) GetWidth() float32 {
+func (o *CalculateTariffsOfferDTO) GetWidth() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -150,7 +150,7 @@ func (o *CalculateTariffsOfferDTO) GetWidth() float32 {
 
 // GetWidthOk returns a tuple with the Width field value
 // and a boolean to check if the value has been set.
-func (o *CalculateTariffsOfferDTO) GetWidthOk() (*float32, bool) {
+func (o *CalculateTariffsOfferDTO) GetWidthOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -158,14 +158,14 @@ func (o *CalculateTariffsOfferDTO) GetWidthOk() (*float32, bool) {
 }
 
 // SetWidth sets field value
-func (o *CalculateTariffsOfferDTO) SetWidth(v float32) {
+func (o *CalculateTariffsOfferDTO) SetWidth(v float64) {
 	o.Width = v
 }
 
 // GetHeight returns the Height field value
-func (o *CalculateTariffsOfferDTO) GetHeight() float32 {
+func (o *CalculateTariffsOfferDTO) GetHeight() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -174,7 +174,7 @@ func (o *CalculateTariffsOfferDTO) GetHeight() float32 {
 
 // GetHeightOk returns a tuple with the Height field value
 // and a boolean to check if the value has been set.
-func (o *CalculateTariffsOfferDTO) GetHeightOk() (*float32, bool) {
+func (o *CalculateTariffsOfferDTO) GetHeightOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -182,14 +182,14 @@ func (o *CalculateTariffsOfferDTO) GetHeightOk() (*float32, bool) {
 }
 
 // SetHeight sets field value
-func (o *CalculateTariffsOfferDTO) SetHeight(v float32) {
+func (o *CalculateTariffsOfferDTO) SetHeight(v float64) {
 	o.Height = v
 }
 
 // GetWeight returns the Weight field value
-func (o *CalculateTariffsOfferDTO) GetWeight() float32 {
+func (o *CalculateTariffsOfferDTO) GetWeight() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -198,7 +198,7 @@ func (o *CalculateTariffsOfferDTO) GetWeight() float32 {
 
 // GetWeightOk returns a tuple with the Weight field value
 // and a boolean to check if the value has been set.
-func (o *CalculateTariffsOfferDTO) GetWeightOk() (*float32, bool) {
+func (o *CalculateTariffsOfferDTO) GetWeightOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -206,7 +206,7 @@ func (o *CalculateTariffsOfferDTO) GetWeightOk() (*float32, bool) {
 }
 
 // SetWeight sets field value
-func (o *CalculateTariffsOfferDTO) SetWeight(v float32) {
+func (o *CalculateTariffsOfferDTO) SetWeight(v float64) {
 	o.Weight = v
 }
 
